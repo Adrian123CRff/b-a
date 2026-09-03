@@ -93,7 +93,7 @@ Un commit = una feature que funciona. No se commitea codigo que no corre.
 godot                                  # abrir el editor en este proyecto
 godot --headless --import              # reimportar assets sin abrir el editor
 godot --headless --quit-after 120      # arrancar el juego y detectar errores
-godot res://tests/MiPrueba.tscn        # correr una escena de prueba aislada
+godot --headless res://tests/CombatSmokeTest.tscn   # prueba de humo del combate
 ```
 
 ## 9. Resolucion base

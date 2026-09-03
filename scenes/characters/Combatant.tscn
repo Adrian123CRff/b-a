@@ -1,0 +1,42 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/Combatant.gd" id="1_combatant"]
+[ext_resource type="Script" path="res://scripts/combat/HealthComponent.gd" id="2_health"]
+[ext_resource type="Script" path="res://scripts/movement/TapMovementController.gd" id="3_movement"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 20.0
+
+[node name="Combatant" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_combatant")
+
+[node name="Body" type="Polygon2D" parent="."]
+unique_name_in_owner = true
+color = Color(0.360784, 0.580392, 0.960784, 1)
+polygon = PackedVector2Array(-22, -64, 22, -64, 22, 0, -22, 0)
+
+[node name="FacingIndicator" type="Polygon2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -30)
+color = Color(0.6, 0.780392, 1, 1)
+polygon = PackedVector2Array(0, -11, 9, 8, -9, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -18)
+shape = SubResource("CircleShape2D_body")
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+offset_left = -32.0
+offset_top = -92.0
+offset_right = 32.0
+offset_bottom = -80.0
+value = 100.0
+show_percentage = false
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+
+[node name="TapMovementController" type="Node" parent="."]
+script = ExtResource("3_movement")
