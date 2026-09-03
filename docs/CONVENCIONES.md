@@ -1,0 +1,103 @@
+# Convenciones de Codigo y Nombres - Nexus Arena
+
+Documento vivo. Toda regla aqui existe para que el proyecto siga siendo
+legible cuando tenga 200 scripts y dos personas trabajando en paralelo.
+
+## 1. Nombres de archivos y carpetas
+
+| Elemento | Convencion | Ejemplo |
+| --- | --- | --- |
+| Carpetas | `snake_case` | `scripts/combat/` |
+| Escenas `.tscn` | `PascalCase` | `ArenaTest.tscn` |
+| Scripts `.gd` | `PascalCase`, igual al nodo o clase | `HealthComponent.gd` |
+| Recursos `.tres` | `snake_case` | `shadow_mage.tres` |
+| Arte | `snake_case` | `shadow_mage_idle.png` |
+
+Un script y la escena que lo usa comparten nombre: `Lobby.tscn` / `Lobby.gd`.
+
+## 2. Estructura del proyecto
+
+```
+scenes/     escenas por area de juego (main, lobby, arena, characters, ui)
+scripts/    logica por dominio (core, combat, movement, data, ai, ui)
+data/       recursos .tres de balance (classes, abilities, talents, gear)
+art/        sprites, vfx y assets de UI
+tests/      escenas y scripts de prueba aislados
+docs/       plan, convenciones y documentacion tecnica
+```
+
+Regla: `scenes/` no contiene logica y `scripts/` no contiene datos de balance.
+Si hay que tocar un numero para balancear, ese numero vive en `data/`.
+
+## 3. Estilo GDScript
+
+- Indentacion con tabuladores.
+- Tipado estatico siempre que sea posible: `var hp: int = 100`.
+- `snake_case` para variables y funciones, `PascalCase` para clases y nodos,
+  `SCREAMING_SNAKE_CASE` para constantes.
+- Prefijo `_` para miembros privados: `_current_target`.
+- `StringName` (`&"nombre"`) para ids e input actions, no `String`.
+- Comentarios de documentacion con `##` sobre la declaracion.
+
+Orden dentro de un script:
+
+1. `class_name` / `extends`
+2. Comentario de documentacion `##`
+3. `signal`
+4. `enum`, `const`
+5. `@export`
+6. Variables publicas, luego privadas, luego `@onready`
+7. `_ready`, `_process`, `_physics_process`, `_input`
+8. Metodos publicos
+9. Metodos privados
+
+## 4. Nodos y escenas
+
+- El nodo raiz de una escena lleva el nombre de la escena.
+- Referencias a nodos propios con nombre unico (`%Nodo`), no rutas largas
+  (`$VBox/HBox/Label`), que se rompen al reorganizar.
+- Componentes reutilizables (vida, cooldowns, estados) son nodos hijos
+  independientes, no codigo dentro del personaje.
+- Cada sistema debe poder probarse en una escena aislada dentro de `tests/`.
+
+## 5. Datos separados de logica
+
+Clases, habilidades, talentos y gear son `Resource` en `data/`.
+Cambiar un cooldown, un dano o un rango nunca debe requerir editar un `.gd`.
+Si para balancear hay que tocar codigo, el diseno del dato esta mal.
+
+## 6. Input
+
+Acciones definidas en el Input Map, nunca teclas literales en el codigo.
+
+| Accion | PC | Movil |
+| --- | --- | --- |
+| `move_command` | Click izquierdo | Tap (emulado desde touch) |
+| `ability_1` | Q | Boton de HUD |
+| `ability_2` | W | Boton de HUD |
+| `ability_3` | E | Boton de HUD |
+
+El juego se disena para mouse y touch a la vez desde el primer dia.
+
+## 7. Commits
+
+Formato: `tipo: descripcion corta en minusculas`.
+
+Tipos: `feat`, `fix`, `refactor`, `chore`, `docs`, `test`, `art`, `balance`.
+
+Un commit = una feature que funciona. No se commitea codigo que no corre.
+
+## 8. Comandos utiles
+
+```bash
+godot                                  # abrir el editor en este proyecto
+godot --headless --import              # reimportar assets sin abrir el editor
+godot --headless --quit-after 120      # arrancar el juego y detectar errores
+godot res://tests/MiPrueba.tscn        # correr una escena de prueba aislada
+```
+
+## 9. Resolucion base
+
+1280x720, estiramiento `canvas_items` con aspecto `expand`.
+El filtro de texturas por defecto es `Nearest` para conservar el pixel art nitido.
+Toda UI debe revisarse en una relacion de aspecto movil antes de darse por hecha.
