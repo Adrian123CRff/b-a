@@ -1,0 +1,15 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Builds exportados
+/build/
+/exports/
+
+# Archivos temporales de trabajo
+/tmp/
+
+# Sistema operativo
+Thumbs.db
+desktop.ini
+.DS_Store
