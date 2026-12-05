@@ -20,7 +20,7 @@ Un script y la escena que lo usa comparten nombre: `Lobby.tscn` / `Lobby.gd`.
 ```
 scenes/     escenas por area de juego (main, lobby, arena, characters, ui)
 scripts/    logica por dominio (core, combat, movement, data, ai, ui)
-data/       recursos .tres de balance (classes, abilities, talents, gear)
+data/       recursos .tres de balance (classes, abilities, effects, talents, gear)
 art/        sprites, vfx y assets de UI
 tests/      escenas y scripts de prueba aislados
 docs/       plan, convenciones y documentacion tecnica
@@ -69,15 +69,24 @@ Si para balancear hay que tocar codigo, el diseno del dato esta mal.
 ## 6. Input
 
 Acciones definidas en el Input Map, nunca teclas literales en el codigo.
+La plataforma principal es movil (horizontal); PC sirve para probar rapido.
 
 | Accion | PC | Movil |
 | --- | --- | --- |
-| `move_command` | Click izquierdo | Tap (emulado desde touch) |
-| `ability_1` | Q | Boton de HUD |
-| `ability_2` | W | Boton de HUD |
-| `ability_3` | E | Boton de HUD |
+| `move_left/right/up/down` | WASD o flechas | Joystick virtual (pulgar izquierdo) |
+| `ability_1` | Q o 1 | Boton grande de la barra |
+| `ability_2` | E o 2 | Boton de la barra |
+| `ability_3` | R o 3 | Boton de la barra |
+| `ui_cancel` | Esc | Boton "Salir" |
 
-El juego se disena para mouse y touch a la vez desde el primer dia.
+Botones de habilidad: toque corto = apuntado automatico al enemigo mas
+cercano; mantener y arrastrar = apuntado manual, se lanza al soltar;
+volver al centro del boton y soltar = cancelar.
+
+`InputRouter` es la unica capa que conoce teclado, raton o touch. Los
+controles tactiles siguen su propio indice de toque (multitouch), y
+descartan los eventos de raton emulados desde touch
+(`InputEvent.DEVICE_ID_EMULATION`) para no procesar un toque dos veces.
 
 ## 7. Commits
 

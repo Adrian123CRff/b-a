@@ -1,11 +1,13 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/ArenaController.gd" id="1_arena"]
 [ext_resource type="PackedScene" path="res://scenes/characters/Combatant.tscn" id="2_combatant"]
-[ext_resource type="Script" path="res://scripts/ui/MoveMarker.gd" id="3_marker"]
+[ext_resource type="Script" path="res://scripts/ui/AimIndicator.gd" id="3_aim"]
 [ext_resource type="Script" path="res://scripts/core/InputRouter.gd" id="4_input"]
 [ext_resource type="Resource" path="res://data/classes/shadow_mage.tres" id="5_class"]
 [ext_resource type="Script" path="res://scripts/ui/AbilityBar.gd" id="6_ability_bar"]
+[ext_resource type="Script" path="res://scripts/ui/VirtualJoystick.gd" id="7_joystick"]
+[ext_resource type="Script" path="res://scripts/ai/SimpleBotController.gd" id="8_bot"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
 size = Vector2(1064, 24)
@@ -19,6 +21,27 @@ size = Vector2(24, 608)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_right"]
 size = Vector2(24, 608)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(0.05, 0.05, 0.08, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_player_fill"]
+bg_color = Color(0.35, 0.85, 0.45, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_enemy_fill"]
+bg_color = Color(0.92, 0.35, 0.38, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
 [node name="ArenaTest" type="Node2D"]
 script = ExtResource("1_arena")
 
@@ -27,8 +50,8 @@ offset_left = 120.0
 offset_top = 80.0
 offset_right = 1160.0
 offset_bottom = 640.0
-color = Color(0.137255, 0.145098, 0.192157, 1)
 mouse_filter = 2
+color = Color(0.137255, 0.145098, 0.192157, 1)
 
 [node name="Walls" type="StaticBody2D" parent="."]
 
@@ -48,67 +71,185 @@ shape = SubResource("RectangleShape2D_left")
 position = Vector2(1172, 360)
 shape = SubResource("RectangleShape2D_right")
 
-[node name="MoveMarker" type="Node2D" parent="."]
+[node name="AimIndicator" type="Node2D" parent="."]
 unique_name_in_owner = true
-script = ExtResource("3_marker")
-
-[node name="Diamond" type="Polygon2D" parent="MoveMarker"]
-color = Color(1, 0.882353, 0.541176, 1)
-polygon = PackedVector2Array(0, -11, 15, 0, 0, 11, -15, 0)
+script = ExtResource("3_aim")
 
 [node name="Player" parent="." instance=ExtResource("2_combatant")]
 unique_name_in_owner = true
-position = Vector2(400, 470)
-display_name = "Jugador"
-body_color = Color(0.360784, 0.580392, 0.960784, 1)
+position = Vector2(360, 470)
+display_name = "Tu"
 class_data = ExtResource("5_class")
 
-[node name="Dummy" parent="." instance=ExtResource("2_combatant")]
+[node name="Bot" parent="." instance=ExtResource("2_combatant")]
 unique_name_in_owner = true
-position = Vector2(720, 360)
+position = Vector2(920, 280)
 team = 1
-display_name = "Muneco"
+display_name = "Bot"
 body_color = Color(0.898039, 0.352941, 0.380392, 1)
+class_data = ExtResource("5_class")
+use_class_color = false
 
-[node name="InputRouter" type="Node" parent="."]
+[node name="Effects" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="BotController" type="Node" parent="." node_paths=PackedStringArray("combatant", "opponent")]
+script = ExtResource("8_bot")
+combatant = NodePath("../Bot")
+opponent = NodePath("../Player")
+
+[node name="InputRouter" type="Node" parent="." node_paths=PackedStringArray("combatant", "joystick", "ability_bar", "aim_indicator")]
 script = ExtResource("4_input")
 combatant = NodePath("../Player")
-arena = NodePath("..")
+joystick = NodePath("../HUD/SafeArea/Joystick")
+ability_bar = NodePath("../HUD/SafeArea/AbilityBar")
+aim_indicator = NodePath("../AimIndicator")
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
-[node name="StatusLabel" type="Label" parent="HUD"]
+[node name="SafeArea" type="Control" parent="HUD"]
 unique_name_in_owner = true
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+
+[node name="Joystick" type="Control" parent="HUD/SafeArea"]
+layout_mode = 1
+anchor_top = 0.3
+anchor_right = 0.45
+anchor_bottom = 1.0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("7_joystick")
+
+[node name="AbilityBar" type="Control" parent="HUD/SafeArea"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_ability_bar")
+
+[node name="PlayerName" type="Label" parent="HUD/SafeArea"]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 20.0
+offset_top = 12.0
+offset_right = 300.0
+offset_bottom = 38.0
+theme_override_font_sizes/font_size = 18
+text = "Tu"
+
+[node name="PlayerHealth" type="ProgressBar" parent="HUD/SafeArea"]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 20.0
+offset_top = 40.0
+offset_right = 320.0
+offset_bottom = 62.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_player_fill")
+value = 100.0
+show_percentage = false
+
+[node name="EnemyName" type="Label" parent="HUD/SafeArea"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -320.0
+offset_top = 12.0
+offset_right = -20.0
+offset_bottom = 38.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 18
+text = "Bot"
+horizontal_alignment = 2
+
+[node name="EnemyHealth" type="ProgressBar" parent="HUD/SafeArea"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -320.0
+offset_top = 40.0
+offset_right = -20.0
+offset_bottom = 62.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_enemy_fill")
+value = 100.0
+fill_mode = 1
+show_percentage = false
+
+[node name="BackButton" type="Button" parent="HUD/SafeArea"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.0
+offset_top = 12.0
+offset_right = 60.0
+offset_bottom = 56.0
+grow_horizontal = 2
+text = "Salir"
+
+[node name="HintLabel" type="Label" parent="HUD/SafeArea"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -360.0
+offset_top = 62.0
+offset_right = 360.0
+offset_bottom = 84.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.55)
+theme_override_font_sizes/font_size = 14
+text = "Pulgar izquierdo: mover | Botones: toca = auto, arrastra = apuntar | PC: WASD + Q/E/R"
+horizontal_alignment = 1
+
+[node name="ToastLabel" type="Label" parent="HUD/SafeArea"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -170.0
+offset_right = 260.0
+offset_bottom = -140.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.55, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="HUD/SafeArea"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
 theme_override_font_sizes/font_size = 72
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="BackButton" type="Button" parent="HUD"]
-unique_name_in_owner = true
-offset_left = 16.0
-offset_top = 16.0
-offset_right = 196.0
-offset_bottom = 56.0
-text = "Volver al lobby"
-
-[node name="HintLabel" type="Label" parent="HUD"]
-offset_left = 16.0
-offset_top = 668.0
-offset_right = 900.0
-offset_bottom = 696.0
-theme_override_font_sizes/font_size = 18
-text = "Tap sobre el enemigo para seleccionarlo. Q: Dardo | W: Nova (tap para confirmar) | E: Marca | Esc: cancelar/volver"
-
-[node name="AbilityBar" type="HBoxContainer" parent="HUD"]
-unique_name_in_owner = true
-offset_left = 434.0
-offset_top = 590.0
-offset_right = 914.0
-offset_bottom = 664.0
-theme_override_constants/separation = 12
-script = ExtResource("6_ability_bar")

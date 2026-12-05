@@ -1,9 +1,14 @@
 # Plan de Desarrollo - Nexus Arena
 
 Fuente: `C:\Users\Adrian Fernandez\Downloads\GDD_Project (1).pdf`
-Estado del proyecto local: proyecto Godot 4 inicial con `project.godot` y una escena base vacia.
+Estado actual: ver `docs/PROGRESO.md`.
 
 ## 1. Objetivo del Proyecto
+
+> Decision 2026-12-05: movil primero, en horizontal. Control: joystick
+> virtual a la izquierda para moverse y barra de botones de habilidad
+> abajo a la derecha (toque = auto, arrastrar = apuntar). PC queda como
+> plataforma de pruebas con WASD + Q/E/R. Ver `docs/features/002-controles-moviles-y-bot.md`.
 
 Crear un juego 2D lobby-based de arena PvP y PvE instanciado para PC y movil, con control tap/click, clases profundas, gear PvP/PvE separado y estetica pixel art premium.
 

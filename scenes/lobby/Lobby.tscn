@@ -49,7 +49,7 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 custom_minimum_size = Vector2(380, 56)
 layout_mode = 2
-text = "Arena de prueba (1v1 vs Bot)"
+text = "Arena 1v1 contra el bot"
 
 [node name="QuitButton" type="Button" parent="Center/VBox"]
 unique_name_in_owner = true

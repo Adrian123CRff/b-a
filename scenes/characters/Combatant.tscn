@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/combat/Combatant.gd" id="1_combatant"]
 [ext_resource type="Script" path="res://scripts/combat/HealthComponent.gd" id="2_health"]
-[ext_resource type="Script" path="res://scripts/movement/TapMovementController.gd" id="3_movement"]
+[ext_resource type="Script" path="res://scripts/movement/MovementController.gd" id="3_movement"]
 [ext_resource type="Script" path="res://scripts/combat/CooldownComponent.gd" id="4_cooldown"]
 [ext_resource type="Script" path="res://scripts/combat/StatusEffectComponent.gd" id="5_effects"]
 [ext_resource type="Script" path="res://scripts/combat/AbilityRunner.gd" id="6_abilities"]
@@ -41,7 +41,7 @@ show_percentage = false
 [node name="HealthComponent" type="Node" parent="."]
 script = ExtResource("2_health")
 
-[node name="TapMovementController" type="Node" parent="."]
+[node name="MovementController" type="Node" parent="."]
 script = ExtResource("3_movement")
 
 [node name="CooldownComponent" type="Node" parent="."]
