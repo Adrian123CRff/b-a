@@ -61,47 +61,47 @@ Estructura sugerida:
 ```text
 res://
   scenes/
-    main/
-      Main.tscn
-    lobby/
-      Lobby.tscn
-    arena/
-      ArenaTest.tscn
-      ArenaController.tscn
-    characters/
-      CharacterBody.tscn
-    ui/
-      MainMenu.tscn
-      HUD.tscn
+	main/
+	  Main.tscn
+	lobby/
+	  Lobby.tscn
+	arena/
+	  ArenaTest.tscn
+	  ArenaController.tscn
+	characters/
+	  CharacterBody.tscn
+	ui/
+	  MainMenu.tscn
+	  HUD.tscn
   scripts/
-    core/
-      GameState.gd
-      MatchState.gd
-      InputRouter.gd
-    combat/
-      Combatant.gd
-      HealthComponent.gd
-      AbilityRunner.gd
-      CooldownComponent.gd
-      StatusEffectComponent.gd
-    movement/
-      TapMovementController.gd
-    data/
-      ClassData.gd
-      AbilityData.gd
-      TalentData.gd
-      GearData.gd
-    ai/
-      SimpleBotController.gd
+	core/
+	  GameState.gd
+	  MatchState.gd
+	  InputRouter.gd
+	combat/
+	  Combatant.gd
+	  HealthComponent.gd
+	  AbilityRunner.gd
+	  CooldownComponent.gd
+	  StatusEffectComponent.gd
+	movement/
+	  TapMovementController.gd
+	data/
+	  ClassData.gd
+	  AbilityData.gd
+	  TalentData.gd
+	  GearData.gd
+	ai/
+	  SimpleBotController.gd
   data/
-    classes/
-    abilities/
-    talents/
-    gear/
+	classes/
+	abilities/
+	talents/
+	gear/
   art/
-    characters/
-    vfx/
-    ui/
+	characters/
+	vfx/
+	ui/
   tests/
 ```
 

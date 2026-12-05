@@ -1,8 +1,11 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/combat/Combatant.gd" id="1_combatant"]
 [ext_resource type="Script" path="res://scripts/combat/HealthComponent.gd" id="2_health"]
 [ext_resource type="Script" path="res://scripts/movement/TapMovementController.gd" id="3_movement"]
+[ext_resource type="Script" path="res://scripts/combat/CooldownComponent.gd" id="4_cooldown"]
+[ext_resource type="Script" path="res://scripts/combat/StatusEffectComponent.gd" id="5_effects"]
+[ext_resource type="Script" path="res://scripts/combat/AbilityRunner.gd" id="6_abilities"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 20.0
@@ -40,3 +43,12 @@ script = ExtResource("2_health")
 
 [node name="TapMovementController" type="Node" parent="."]
 script = ExtResource("3_movement")
+
+[node name="CooldownComponent" type="Node" parent="."]
+script = ExtResource("4_cooldown")
+
+[node name="StatusEffectComponent" type="Node" parent="."]
+script = ExtResource("5_effects")
+
+[node name="AbilityRunner" type="Node" parent="."]
+script = ExtResource("6_abilities")

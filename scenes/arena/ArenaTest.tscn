@@ -1,9 +1,11 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/ArenaController.gd" id="1_arena"]
 [ext_resource type="PackedScene" path="res://scenes/characters/Combatant.tscn" id="2_combatant"]
 [ext_resource type="Script" path="res://scripts/ui/MoveMarker.gd" id="3_marker"]
 [ext_resource type="Script" path="res://scripts/core/InputRouter.gd" id="4_input"]
+[ext_resource type="Resource" path="res://data/classes/shadow_mage.tres" id="5_class"]
+[ext_resource type="Script" path="res://scripts/ui/AbilityBar.gd" id="6_ability_bar"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
 size = Vector2(1064, 24)
@@ -59,10 +61,11 @@ unique_name_in_owner = true
 position = Vector2(400, 470)
 display_name = "Jugador"
 body_color = Color(0.360784, 0.580392, 0.960784, 1)
+class_data = ExtResource("5_class")
 
 [node name="Dummy" parent="." instance=ExtResource("2_combatant")]
 unique_name_in_owner = true
-position = Vector2(880, 300)
+position = Vector2(720, 360)
 team = 1
 display_name = "Muneco"
 body_color = Color(0.898039, 0.352941, 0.380392, 1)
@@ -70,6 +73,7 @@ body_color = Color(0.898039, 0.352941, 0.380392, 1)
 [node name="InputRouter" type="Node" parent="."]
 script = ExtResource("4_input")
 combatant = NodePath("../Player")
+arena = NodePath("..")
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
@@ -98,4 +102,13 @@ offset_top = 668.0
 offset_right = 900.0
 offset_bottom = 696.0
 theme_override_font_sizes/font_size = 18
-text = "Click o tap para mover.  F1 aplica dano al muneco (temporal).  Esc vuelve al lobby."
+text = "Tap sobre el enemigo para seleccionarlo. Q: Dardo | W: Nova (tap para confirmar) | E: Marca | Esc: cancelar/volver"
+
+[node name="AbilityBar" type="HBoxContainer" parent="HUD"]
+unique_name_in_owner = true
+offset_left = 434.0
+offset_top = 590.0
+offset_right = 914.0
+offset_bottom = 664.0
+theme_override_constants/separation = 12
+script = ExtResource("6_ability_bar")

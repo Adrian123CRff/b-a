@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/decay.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"mark_of_decay"
+display_name = "Marca de Decadencia"
+description = "Debilita al objetivo y le inflige dano periodico."
+hotkey_label = "E"
+targeting = 1
+cast_range = 380.0
+cooldown = 10.0
+status_effect = ExtResource("2")
+unlock_level = 1
+vfx_color = Color(0.62, 0.2, 0.8, 1)

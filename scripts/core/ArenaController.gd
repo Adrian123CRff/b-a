@@ -32,12 +32,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 
-	# TEMPORAL: todavia no existe el sistema de habilidades, asi que F1
-	# aplica dano al muneco para poder probar vida, muerte y fin de partida.
-	# Se elimina en cuanto la primera habilidad este implementada.
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F1:
-		_enemy.take_damage(25)
-		get_viewport().set_input_as_handled()
 
 
 func _on_combatant_died(combatant: Combatant) -> void:

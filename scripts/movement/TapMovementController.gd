@@ -53,7 +53,10 @@ func _physics_process(delta: float) -> void:
 			_has_destination = false
 			destination_reached.emit()
 		else:
-			desired_velocity = to_destination.normalized() * speed
+			var speed_multiplier := 1.0
+			if _body is Combatant:
+				speed_multiplier = (_body as Combatant).effects.get_move_speed_multiplier()
+			desired_velocity = to_destination.normalized() * speed * speed_multiplier
 
 	_body.velocity = _body.velocity.move_toward(desired_velocity, acceleration * delta)
 	_body.move_and_slide()

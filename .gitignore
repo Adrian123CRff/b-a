@@ -13,3 +13,9 @@
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Credenciales de firma / secretos
+export_credentials.cfg
+*.keystore
+*.jks
+.env

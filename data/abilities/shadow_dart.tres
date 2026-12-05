@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"shadow_dart"
+display_name = "Dardo de Sombra"
+description = "Lanza un proyectil sombrio contra el objetivo."
+hotkey_label = "Q"
+targeting = 1
+cast_range = 420.0
+cooldown = 1.2
+damage = 18
+projectile_speed = 900.0
+unlock_level = 1
+vfx_color = Color(0.62, 0.3, 0.95, 1)
