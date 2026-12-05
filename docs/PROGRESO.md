@@ -16,26 +16,30 @@ Una fase solo se marca completa cuando cumple su criterio de terminado.
 Criterio cumplido: el proyecto abre sin errores y el flujo
 `Main -> Lobby -> ArenaTest -> Lobby` funciona.
 
-## Fase 1 - Prototipo de Combate  [EN CURSO]
+## Fase 1 - Prototipo de Combate  [PENDIENTE DE PRUEBA MANUAL]
 
-- [x] Movimiento tap/click con marca visual de destino.
+- [x] Movimiento con joystick virtual (movil) y WASD (PC).
 - [x] Personaje con vida, colisiones y orientacion.
 - [x] Muros de arena que contienen al personaje.
 - [x] Condicion de victoria/derrota y retorno al lobby con resultado.
 - [x] Prueba de humo headless del nucleo de combate.
-- [ ] Sistema basico de habilidades.
-- [ ] Cooldowns.
-- [ ] Proyectil o ataque de area simple.
-- [ ] HUD con vida y habilidades.
-- [ ] Bot basico.
+- [x] Sistema basico de habilidades (feature 001).
+- [x] Cooldowns.
+- [x] Proyectil y ataque de area con telegrafo.
+- [x] HUD con vida y barra de habilidades tactil (feature 002).
+- [x] Bot basico (feature 002).
 
-Criterio pendiente: un jugador entra a la arena, se mueve, usa 3
-habilidades y gana o pierde contra un bot.
+Criterio: un jugador entra a la arena, se mueve, usa 3 habilidades y
+gana o pierde contra un bot. Esta implementado; falta confirmarlo
+jugando en el editor y en un movil Android.
 
 Deuda tecnica conocida:
 
-- `ArenaController` aplica dano con F1 como andamio temporal. Se elimina
-  al implementar la primera habilidad real.
+- Los proyectiles son dirigidos y no fallan. Para un arena shooter
+  conviene pasar a disparos que puedan esquivarse.
+- El dano por tiempo de la Marca tambien se amplifica con su propio
+  multiplicador (4 -> 5 por tick). Decidir si es intencionado.
+- No hay camara: la arena cabe en 1280x720.
 
 ## Fases 2 a 8
 

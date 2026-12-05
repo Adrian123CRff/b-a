@@ -2,7 +2,7 @@ extends Control
 ## Lobby minimo.
 ##
 ## Punto de partida de una sesion: muestra el resultado de la partida
-## anterior y permite entrar a la arena de prueba.
+## anterior y permite entrar a la arena 1v1 contra el bot.
 
 @onready var _result_label: Label = %ResultLabel
 @onready var _play_button: Button = %PlayButton
@@ -13,6 +13,8 @@ func _ready() -> void:
 	_play_button.pressed.connect(_on_play_pressed)
 	_quit_button.pressed.connect(_on_quit_pressed)
 	_play_button.grab_focus()
+	# En movil la app se cierra desde el sistema; un boton Salir confunde.
+	_quit_button.visible = not OS.has_feature("mobile")
 	_show_last_result()
 
 

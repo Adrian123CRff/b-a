@@ -15,6 +15,14 @@ func clear_all() -> void:
 	_effects.clear()
 
 
+func has_effect(effect_id: StringName) -> bool:
+	return _effects.has(effect_id)
+
+
+func get_active_count() -> int:
+	return _effects.size()
+
+
 func get_damage_taken_multiplier() -> float:
 	var result := 1.0
 	for state in _effects.values():

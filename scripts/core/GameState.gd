@@ -3,12 +3,14 @@ extends Node
 ##
 ## Autoload. Guarda unicamente lo que debe sobrevivir a un cambio de escena:
 ## la clase elegida en el lobby y el resultado de la ultima partida.
-## La logica de una partida en curso vive en MatchState, dentro de la arena.
+## La logica de una partida en curso vive en la arena (ArenaController).
 
 enum MatchResult { NONE, VICTORY, DEFEAT }
 
 ## Id de la clase seleccionada. Debe coincidir con el nombre del
 ## recurso correspondiente en res://data/classes/.
+## Aun no se usa: la arena carga shadow_mage directamente hasta que
+## exista el selector de clase (Fase 3).
 var selected_class_id: StringName = &"shadow_mage"
 
 ## Resultado de la ultima partida. El lobby lo consume al volver de la arena.

@@ -1,42 +1,65 @@
 class_name AbilityBar
-extends HBoxContainer
-## Botones de habilidad con refresco de cooldown.
+extends Control
+## Barra de habilidades tactil, abajo a la derecha, al alcance del pulgar.
+##
+## Crea un AbilityButton por habilidad del combatiente y reenvia sus
+## senales. No lanza nada por si misma: InputRouter decide que hacer con
+## cada intencion, asi la barra no sabe nada de reglas de combate.
 
-var combatant: Combatant
-var _buttons: Array[Button] = []
+signal quick_cast(index: int)
+signal aim_changed(index: int, aim: Vector2)
+signal aim_released(index: int, aim: Vector2)
+signal aim_cancelled(index: int)
+
+## Centro de cada boton respecto a la esquina inferior derecha de la barra.
+## El primero (la habilidad de uso constante) es el mas grande y el mas
+## cercano al pulgar; los demas forman un arco a su alrededor.
+const SLOT_CENTERS: Array[Vector2] = [Vector2(-110, -110), Vector2(-265, -78), Vector2(-212, -228)]
+const SLOT_SIZES: Array[float] = [128.0, 96.0, 96.0]
+
+var _combatant: Combatant
+var _buttons: Array[AbilityButton] = []
 
 
 func _ready() -> void:
-	combatant = get_tree().get_first_node_in_group("player") as Combatant
-	for index in 3:
-		var button := Button.new()
-		button.custom_minimum_size = Vector2(150, 64)
-		button.pressed.connect(_on_ability_pressed.bind(index))
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
+func bind_combatant(combatant: Combatant) -> void:
+	_combatant = combatant
+	_combatant.abilities.ability_failed.connect(_on_ability_failed)
+	_rebuild()
+
+
+func _rebuild() -> void:
+	for button in _buttons:
+		button.queue_free()
+	_buttons.clear()
+	var abilities := _combatant.abilities.get_abilities()
+	for slot in mini(abilities.size(), SLOT_CENTERS.size()):
+		var button := AbilityButton.new()
+		button.index = slot
+		button.ability = abilities[slot]
+		button.cooldowns = _combatant.cooldowns
+		var center := SLOT_CENTERS[slot]
+		var half := SLOT_SIZES[slot] * 0.5
+		button.anchor_left = 1.0
+		button.anchor_top = 1.0
+		button.anchor_right = 1.0
+		button.anchor_bottom = 1.0
+		button.offset_left = center.x - half
+		button.offset_top = center.y - half
+		button.offset_right = center.x + half
+		button.offset_bottom = center.y + half
+		button.quick_cast.connect(quick_cast.emit)
+		button.aim_changed.connect(aim_changed.emit)
+		button.aim_released.connect(aim_released.emit)
+		button.aim_cancelled.connect(aim_cancelled.emit)
 		add_child(button)
 		_buttons.append(button)
 
 
-func _process(_delta: float) -> void:
-	if combatant == null:
-		return
-	var abilities := combatant.abilities.get_abilities()
-	for index in _buttons.size():
-		var button := _buttons[index]
-		if index >= abilities.size():
-			button.hide()
-			continue
-		button.show()
-		var ability := abilities[index]
-		var remaining := combatant.cooldowns.get_remaining(ability.id)
-		button.text = "%s  %s\n%s" % [ability.hotkey_label, ability.display_name, "%.1f s" % remaining if remaining > 0.0 else "Listo"]
-		button.disabled = remaining > 0.0
-
-
-func _on_ability_pressed(index: int) -> void:
-	if combatant == null or index >= combatant.abilities.get_abilities().size():
-		return
-	var ability := combatant.abilities.get_abilities()[index]
-	if ability.targeting == AbilityData.Targeting.GROUND:
-		combatant.abilities.request_ground_aim(index)
-	else:
-		combatant.abilities.use_ability(index)
+func _on_ability_failed(ability: AbilityData, _reason: String) -> void:
+	for button in _buttons:
+		if button.ability == ability:
+			button.flash_failure()

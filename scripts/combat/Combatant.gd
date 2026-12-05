@@ -8,16 +8,35 @@ extends CharacterBody2D
 
 signal died(combatant: Combatant)
 signal target_changed(target: Combatant)
+## Dano final recibido, ya multiplicado por los efectos de estado.
+signal damaged(amount: int)
 
 enum Team { PLAYER, ENEMY }
 
+## Centro del cuerpo respecto a los pies (origen del nodo). Se usa como
+## punto de impacto de proyectiles y de numeros de dano.
+const BODY_CENTER_OFFSET: Vector2 = Vector2(0, -32)
+const HIT_FLASH_SECONDS: float = 0.15
+
 @export var team: Team = Team.PLAYER
-@export var display_name: String = "Combatiente"
+## Vacio = usa el nombre de la clase.
+@export var display_name: String = ""
 @export var body_color: Color = Color(0.36, 0.58, 0.96)
 @export var class_data: ClassData
+## Falso = conserva body_color aunque la clase defina otro color, para
+## distinguir a dos combatientes de la misma clase (jugador vs bot).
+@export var use_class_color: bool = true
+
+var current_target: Combatant
+
+## Direccion a la que mira. Se conserva al detenerse para que el
+## personaje no vuelva a una orientacion neutra al soltar la orden.
+var _facing: Vector2 = Vector2.DOWN
+var _marked: bool = false
+var _flash_tween: Tween
 
 @onready var health: HealthComponent = $HealthComponent
-@onready var movement: TapMovementController = $TapMovementController
+@onready var movement: MovementController = $MovementController
 @onready var cooldowns: CooldownComponent = $CooldownComponent
 @onready var effects: StatusEffectComponent = $StatusEffectComponent
 @onready var abilities: AbilityRunner = $AbilityRunner
@@ -25,27 +44,21 @@ enum Team { PLAYER, ENEMY }
 @onready var _facing_indicator: Polygon2D = %FacingIndicator
 @onready var _health_bar: ProgressBar = %HealthBar
 
-## Direccion a la que mira. Se conserva al detenerse para que el
-## personaje no vuelva a una orientacion neutra al soltar la orden.
-var _facing: Vector2 = Vector2.DOWN
-var current_target: Combatant
-
-
-func set_target(target: Combatant) -> void:
-	current_target = target if is_enemy(target) and target.is_alive() else null
-	target_changed.emit(current_target)
-
 
 func _ready() -> void:
 	add_to_group("combatants")
 	if team == Team.PLAYER:
 		add_to_group("player")
 	if class_data != null:
-		display_name = class_data.display_name
-		body_color = class_data.body_color
+		if display_name.is_empty():
+			display_name = class_data.display_name
+		if use_class_color:
+			body_color = class_data.body_color
 		movement.speed = class_data.move_speed
-		health.max_health = class_data.max_health
+		health.setup(class_data.max_health)
 		abilities.set_abilities(class_data.base_abilities)
+	if display_name.is_empty():
+		display_name = "Combatiente"
 	_body_shape.color = body_color
 	_facing_indicator.color = body_color.lightened(0.35)
 	health.health_changed.connect(_on_health_changed)
@@ -60,16 +73,66 @@ func _process(_delta: float) -> void:
 	_facing_indicator.rotation = _facing.angle() + PI * 0.5
 
 
+func _draw() -> void:
+	if not _marked:
+		return
+	# Anillo eliptico bajo los pies: marca el objetivo actual del jugador.
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.45))
+	draw_arc(Vector2.ZERO, 34.0, 0.0, TAU, 40, Color(1.0, 0.85, 0.3, 0.95), 4.0, true)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
 func is_alive() -> bool:
 	return health.is_alive()
 
 
-func take_damage(amount: int) -> void:
-	health.take_damage(roundi(amount * effects.get_damage_taken_multiplier()))
-
-
 func is_enemy(other: Combatant) -> bool:
-	return other != null and other != self and other.team != team
+	return other != null and is_instance_valid(other) and other != self and other.team != team
+
+
+func get_aim_point() -> Vector2:
+	return global_position + BODY_CENTER_OFFSET
+
+
+func set_target(target: Combatant) -> void:
+	var new_target: Combatant = target if is_enemy(target) and target.is_alive() else null
+	if new_target == current_target:
+		return
+	if team == Team.PLAYER and is_instance_valid(current_target):
+		current_target.set_marked(false)
+	current_target = new_target
+	if team == Team.PLAYER and current_target != null:
+		current_target.set_marked(true)
+	target_changed.emit(current_target)
+
+
+## Muestra u oculta el anillo de objetivo. Solo lo usa el jugador local.
+func set_marked(value: bool) -> void:
+	_marked = value and is_alive()
+	queue_redraw()
+
+
+func face_towards(world_point: Vector2) -> void:
+	var direction := world_point - global_position
+	if direction.length_squared() > 1.0:
+		_facing = direction.normalized()
+
+
+func take_damage(amount: int) -> void:
+	if amount <= 0 or not is_alive():
+		return
+	var final_amount := roundi(amount * effects.get_damage_taken_multiplier())
+	health.take_damage(final_amount)
+	damaged.emit(final_amount)
+	_play_hit_flash()
+
+
+func _play_hit_flash() -> void:
+	if _flash_tween != null and _flash_tween.is_valid():
+		_flash_tween.kill()
+	_body_shape.color = Color.WHITE
+	_flash_tween = create_tween()
+	_flash_tween.tween_property(_body_shape, "color", body_color, HIT_FLASH_SECONDS)
 
 
 func _on_health_changed(current: int, maximum: int) -> void:
@@ -81,6 +144,7 @@ func _on_died() -> void:
 	movement.stop()
 	effects.clear_all()
 	set_physics_process(false)
+	set_marked(false)
 	_facing_indicator.hide()
 	modulate = Color(0.4, 0.4, 0.45, 0.55)
 	died.emit(self)
