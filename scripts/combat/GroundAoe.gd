@@ -22,6 +22,8 @@ var _telegraph: AnimatedSprite2D
 
 
 func _ready() -> void:
+	# En el suelo: debajo de los personajes aunque esten "detras" en Y.
+	z_index = ArenaMap.Z_GROUND_FX
 	if ability.telegraph_frames != null:
 		_telegraph = AnimatedSprite2D.new()
 		_telegraph.sprite_frames = ability.telegraph_frames

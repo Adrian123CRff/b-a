@@ -142,6 +142,7 @@ func _spawn_enemy(data: ClassData, spawn_position: Vector2, enemy_name: String, 
 	var brain := SimpleBotController.new()
 	brain.combatant = enemy
 	brain.opponent = _player
+	brain.map = _map
 	brain.configure_from_class(data)
 	enemy.add_child(brain)
 

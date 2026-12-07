@@ -31,6 +31,7 @@ corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
 [node name="ArenaTest" type="Node2D"]
+y_sort_enabled = true
 script = ExtResource("1_arena")
 
 [node name="Map" parent="." instance=ExtResource("9_map")]
@@ -38,6 +39,7 @@ unique_name_in_owner = true
 
 [node name="AimIndicator" type="Node2D" parent="."]
 unique_name_in_owner = true
+z_index = -5
 script = ExtResource("3_aim")
 
 [node name="Player" parent="." instance=ExtResource("2_combatant")]
@@ -47,6 +49,7 @@ display_name = "Tu"
 
 [node name="Enemies" type="Node2D" parent="."]
 unique_name_in_owner = true
+y_sort_enabled = true
 
 [node name="Camera" type="Camera2D" parent="." node_paths=PackedStringArray("target", "map")]
 unique_name_in_owner = true
@@ -56,6 +59,7 @@ map = NodePath("../Map")
 
 [node name="Effects" type="Node2D" parent="."]
 unique_name_in_owner = true
+z_index = 10
 
 [node name="InputRouter" type="Node" parent="." node_paths=PackedStringArray("combatant", "joystick", "ability_bar", "aim_indicator")]
 script = ExtResource("4_input")
