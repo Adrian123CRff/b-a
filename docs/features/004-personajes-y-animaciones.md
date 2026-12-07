@@ -80,7 +80,7 @@ corta atras. Silueta ancha y baja, contraria a la del mago. Paleta acero
 | Bruto de la Cripta | Masivo, hombrera de craneo, punos con nudillera | idle, run, attack, cast_quake, hurt, death |
 | Hechicero Maldito | Calavera encapuchada que flota, varita con llama verde | idle, run, attack, hurt, death |
 
-## 3d. Clases con raza (Picaro y Cazador)
+## 3d. Clases con raza (Picaro y Cazador: Humano, No-muerto, Elfo, Orco)
 
 Un mismo cuerpo humanoide con un "look" por raza (`tools/art/gen_races.py`):
 Humano con piel calida y acero; No-muerto con piel gris verdosa, ojos que
@@ -171,5 +171,5 @@ en Aseprite/LibreSprite es valido: basta con respetar el tamano de celda
 ## 7. Pendiente
 
 - Vistas arriba/abajo (ahora solo izquierda/derecha con volteo).
-- Mas razas (Elfo, Orco) y talentos de las clases con raza.
+- Talentos de las clases con raza.
 - Sonido de lanzamiento e impacto.

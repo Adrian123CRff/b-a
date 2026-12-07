@@ -107,4 +107,5 @@ Sin comenzar (online, alpha, live ops). Ver el plan de desarrollo.
 - [x] Sistema raza + clase (`docs/RAZAS_Y_CLASES.md`): Picaro y Cazador en
       Humano y No-muerto, jugables, con sprites, animaciones y VFX.
 - [x] Selector de personaje con el sprite animado de cada clase.
-- [ ] Talentos de las clases con raza; razas Elfo y Orco.
+- [x] Razas Elfo y Orco: Picaro y Cazador de cada una (8 clases con raza).
+- [ ] Talentos de las clases con raza.

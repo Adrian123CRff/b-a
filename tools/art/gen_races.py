@@ -70,6 +70,37 @@ LOOKS = {
 		"head": "hood", "eye": (150, 255, 240, 255), "eye_glow": (110, 255, 230, 140), "undead": True,
 		"bow": BONE, "bow_dark": BONE_DARK, "arrow_glow": (110, 255, 230, 170),
 	},
+	"rogue_elf": {
+		"skin": (238, 222, 202, 255), "skin_dark": (196, 172, 150, 255),
+		"main": (40, 84, 64, 255), "main_dark": (24, 52, 40, 255), "main_light": (76, 130, 96, 255),
+		"accent": (200, 210, 230, 255), "pants": (40, 46, 50, 255), "boots": (60, 50, 40, 255),
+		"head": "hood_mask", "eye": (90, 200, 160, 255), "eye_glow": None, "undead": False, "ears": True,
+		"blade": (210, 226, 255, 255), "blade_glow": (180, 210, 255, 110), "fx": (190, 220, 255, 255),
+	},
+	"rogue_orc": {
+		"skin": (108, 150, 80, 255), "skin_dark": (72, 104, 54, 255),
+		"main": (92, 60, 44, 255), "main_dark": (58, 36, 26, 255), "main_light": (130, 92, 66, 255),
+		"accent": (200, 44, 40, 255), "pants": (60, 48, 40, 255), "boots": (48, 36, 30, 255),
+		"head": "mohawk", "hair": (30, 24, 24, 255), "eye": (255, 210, 60, 255), "eye_glow": None,
+		"undead": False, "tusks": True, "bulk": 1,
+		"blade": (170, 170, 180, 255), "blade_glow": (255, 70, 50, 110), "fx": (255, 90, 60, 255),
+	},
+	"hunter_elf": {
+		"skin": (238, 222, 202, 255), "skin_dark": (196, 172, 150, 255),
+		"main": (58, 96, 120, 255), "main_dark": (34, 60, 80, 255), "main_light": (96, 140, 166, 255),
+		"accent": (220, 220, 240, 255), "pants": (50, 60, 70, 255), "boots": (60, 50, 40, 255),
+		"head": "long_hair", "hair": (220, 224, 236, 255), "eye": (90, 200, 160, 255), "eye_glow": None,
+		"undead": False, "ears": True, "bow": (210, 200, 150, 255), "bow_dark": (150, 130, 90, 255),
+		"arrow_glow": (190, 220, 255, 150), "fx": (190, 220, 255, 255),
+	},
+	"hunter_orc": {
+		"skin": (108, 150, 80, 255), "skin_dark": (72, 104, 54, 255),
+		"main": (110, 74, 50, 255), "main_dark": (70, 46, 30, 255), "main_light": (150, 108, 72, 255),
+		"accent": (200, 44, 40, 255), "pants": (70, 56, 44, 255), "boots": (48, 36, 30, 255),
+		"head": "mohawk", "hair": (150, 36, 30, 255), "eye": (255, 210, 60, 255), "eye_glow": None,
+		"undead": False, "tusks": True, "bulk": 1, "bow": (90, 60, 40, 255), "bow_dark": (60, 40, 26, 255),
+		"arrow_glow": None, "fx": (255, 120, 60, 255),
+	},
 }
 
 
@@ -123,9 +154,10 @@ def draw_humanoid(look: dict, kind: str, p: dict):
 		body.line(CX - 1 + i * 2 + lean * 0.4, hip, foot[0], foot[1] - 1, col, width=2)
 		body.rect(foot[0] - 1, foot[1] - 1, foot[0] + 2, foot[1], look["boots"])
 
-	# Torso.
-	body.poly([(CX - 4 + lean, sy), (CX + 4 + lean, sy), (CX + 4 + lean * 0.5, hip + 2),
-		(CX - 4 + lean * 0.5, hip + 2)], main)
+	# Torso (los orcos son mas anchos).
+	bw = 4 + look.get("bulk", 0)
+	body.poly([(CX - bw + lean, sy), (CX + bw + lean, sy), (CX + bw + lean * 0.5, hip + 2),
+		(CX - bw + lean * 0.5, hip + 2)], main)
 	body.poly([(CX - 4 + lean, sy), (CX - 1 + lean, sy), (CX - 1 + lean * 0.5, hip + 2),
 		(CX - 4 + lean * 0.5, hip + 2)], dark)
 	body.line(CX + 2 + lean, sy + 1, CX + 2 + lean * 0.6, hip, light)
@@ -156,6 +188,19 @@ def draw_humanoid(look: dict, kind: str, p: dict):
 		body.ellipse(hx + 2, hy + 1, 2.5, 3, look["skin_dark"])
 		body.px(hx + 3, hy + 3, BONE)
 		body.px(hx + 2, hy + 3, BONE_DARK)
+	elif head == "mohawk":
+		# Cabeza rapada con cresta y pintura de guerra.
+		hair = look["hair"]
+		for k in range(6):
+			body.rect(hx - 3 + k, hy - 6 + abs(k - 2) * 0.5, hx - 2 + k, hy - 4, hair)
+		body.line(hx + 1, hy - 1, hx + 4, hy + 1, look["accent"])
+		body.px(hx + 3, hy + 2, look["skin_dark"])
+	elif head == "long_hair":
+		hair = look["hair"]
+		body.ellipse(hx - 1, hy - 2, 4.5, 3, hair)
+		body.poly([(hx - 4, hy - 3), (hx - 6, hy + 8), (hx - 2, hy + 6), (hx - 1, hy)], hair)
+		body.line(hx - 3, hy - 4, hx + 3, hy - 4, look["accent"])  # diadema
+		body.px(hx + 3, hy + 2, look["skin_dark"])
 	else:  # pelo con cinta
 		hair = look["hair"]
 		body.ellipse(hx - 1, hy - 2, 4.5, 3, hair)
@@ -164,6 +209,14 @@ def draw_humanoid(look: dict, kind: str, p: dict):
 		body.line(hx - 5, hy - 2, hx - 8, hy, look["accent"])
 		body.px(hx + 3, hy + 2, look["skin_dark"])
 	body.px(hx + 3, hy, look["eye"])
+	if look.get("ears"):
+		# Oreja puntiaguda de elfo, asomando por encima de capucha o pelo.
+		body.line(hx - 1, hy + 1, hx - 5, hy - 4, skin)
+		body.px(hx - 2, hy, look["skin_dark"])
+	if look.get("tusks"):
+		body.px(hx + 3, hy + 3, BONE)
+		body.px(hx + 3, hy + 2, BONE)
+		body.px(hx + 1, hy + 3, BONE)
 	if look["undead"] and head != "hood":
 		body.px(hx + 2, hy + 3, BONE)
 		body.px(hx + 4, hy + 3, BONE)
@@ -224,6 +277,8 @@ def draw_humanoid(look: dict, kind: str, p: dict):
 # ---------------------------------------------------------------- efectos
 
 def race_color(ctx, human, undead):
+	if "fx" in ctx["look"]:
+		return ctx["look"]["fx"]
 	return undead if ctx["look"]["undead"] else human
 
 
@@ -260,7 +315,7 @@ def hand_glow(strength):
 	def f(layer, ctx):
 		x, y = ctx["back_hand"]
 		col = race_color(ctx, (255, 236, 170, 255), (140, 255, 90, 255))
-		if ctx["look"]["head"] == "hood":
+		if ctx["look"]["head"] == "hood" and "fx" not in ctx["look"]:
 			col = (110, 255, 230, 255)
 		layer.glow(x, y - 1, 3 + 4 * strength, a(col, 200 * strength))
 	return f
@@ -269,7 +324,7 @@ def hand_glow(strength):
 def aura(radius, alpha, phase):
 	def f(layer, ctx):
 		col = race_color(ctx, (220, 240, 255, 255), (120, 230, 60, 255))
-		if ctx["look"]["head"] == "hood":
+		if ctx["look"]["head"] == "hood" and "fx" not in ctx["look"]:
 			col = (110, 255, 230, 255)
 		cy = ctx["sy"] + 6
 		for k in range(10):
@@ -282,7 +337,7 @@ def tip_flash(r, alpha):
 	def f(layer, ctx):
 		x, y = ctx["tip"]
 		col = race_color(ctx, (255, 244, 200, 255), (120, 255, 230, 255))
-		if ctx["look"].get("blade_glow"):
+		if ctx["look"].get("blade_glow") and "fx" not in ctx["look"]:
 			col = (150, 255, 90, 255)
 		layer.glow(x, y, r, a(col, alpha))
 	return f
@@ -293,7 +348,7 @@ def scream(radius, alpha):
 		x, y = ctx["hx"] + 5, ctx["hy"] + 2
 		for k in range(3):
 			r = radius + k * 3
-			layer.ring(x, y, r, r, 1, a((110, 255, 230, 255), alpha - k * 60), -50, 50)
+			layer.ring(x, y, r, r, 1, a(ctx["look"].get("fx", (110, 255, 230, 255)), alpha - k * 60), -50, 50)
 	return f
 
 
@@ -432,6 +487,10 @@ BUILDERS = {
 	"rogue_undead": rogue_anims,
 	"hunter_human": hunter_anims,
 	"hunter_undead": hunter_anims,
+	"rogue_elf": rogue_anims,
+	"rogue_orc": rogue_anims,
+	"hunter_elf": hunter_anims,
+	"hunter_orc": hunter_anims,
 }
 
 

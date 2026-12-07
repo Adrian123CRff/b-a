@@ -29,10 +29,18 @@ anadir una combinacion es anadir datos, no codigo.
 | --- | --- | --- | --- |
 | **Humano** | Disciplina y tecnica: acero, punteria, reflejos | Dano directo limpio, movilidad, control por herramientas (redes) | Piel calida, cuero, tela de colores vivos |
 | **No-muerto** | Lo que no muere pudre: plaga, necrosis, espectros | Dano en el tiempo, debilitar (mas dano recibido), miedo/ralentizar, aguante | Piel gris verdosa, ojos que brillan, jirones, verde toxico o cian espectral |
+| **Elfo** | Naturaleza y luna: velocidad, precision, desvanecerse | Mas rapido y mas alcance, menos vida; enraizar, casi intangible un momento | Piel palida, orejas puntiagudas, verde bosque o azul plata, VFX plata lunar y hojas |
+| **Orco** | Furia y fuerza bruta | Mas vida, golpes lentos y fuertes, aturdir, sangrado, curarse en combate | Piel verde, colmillos, cresta, pintura de guerra roja, cuero y hierro |
 
-Razas propuestas para mas adelante (sin implementar): **Elfo** (naturaleza,
-precision, invisibilidad breve) y **Orco** (furia, golpes que aturden, mas
-vida). Siguen la misma regla: mismo arquetipo, kit propio.
+Comparativa por arquetipo (vida / velocidad):
+
+| | Humano | No-muerto | Elfo | Orco |
+| --- | --- | --- | --- | --- |
+| Picaro | 105 / 285 | 110 / 275 | 95 / 295 | 125 / 265 |
+| Cazador | 95 / 265 | 95 / 260 | 90 / 270 | 110 / 255 |
+
+"Aturdido" se implementa como un frenazo del 85% durante 1 s (el sistema
+de estados aun no tiene inmovilizacion total ni silencio).
 
 ## 3. Picaro (arquetipo `rogue`)
 
@@ -62,6 +70,28 @@ Vida 110, velocidad 275. Gana por desgaste: todo envenena y aguanta mas.
 
 Veneno de Plaga: 3 de dano por segundo durante 5 s y -10% de velocidad.
 
+### Picaro Elfo - Danzante del Bosque (`rogue_elf`)
+
+Vida 95, velocidad 295. El mas rapido: entra, enraiza y desaparece.
+
+| Tecla | Habilidad | Tipo | Efecto |
+| --- | --- | --- | --- |
+| Q | Corte Lunar | Objetivo, cuerpo a cuerpo | 13 de dano, recarga 0.8 s |
+| E | Paso del Viento | Carga al objetivo (360) | 10 de dano, carga muy rapida |
+| R | Abrojos de Espina | Area a distancia (300) | 10 de dano + Enraizado (-65% velocidad 2 s) |
+| F | Fundirse con el Bosque (nv. 3) | Propia | 40% menos dano y +50% velocidad 2.5 s |
+
+### Picaro Orco - Destripador (`rogue_orc`)
+
+Vida 125, velocidad 265. El mas resistente: aturde, desangra y se cura.
+
+| Tecla | Habilidad | Tipo | Efecto |
+| --- | --- | --- | --- |
+| Q | Tajo Brutal | Objetivo, cuerpo a cuerpo | 18 de dano, recarga 1.1 s |
+| E | Embestida Salvaje | Carga al objetivo (300) | 14 de dano + Aturdido 1 s |
+| R | Torbellino Sangriento | Area alrededor (120) | 16 de dano + Sangrado (3/s durante 4 s) |
+| F | Sed de Sangre (nv. 3) | Propia | Cura 25 y +30% velocidad 3 s |
+
 ## 4. Cazador (arquetipo `hunter`)
 
 DPS a distancia. Mantiene la distancia y controla el espacio.
@@ -88,6 +118,28 @@ Vida 95, velocidad 260. Menos dano directo, mas desgaste y control.
 | R | Lamento Espectral | Area alrededor (150) | 8 de dano + Pavor (-50% velocidad 2.5 s) |
 | F | Descarga Espectral (nv. 3) | Area a distancia (480) | 20 de dano + Necrosis, aviso 0.8 s |
 
+### Cazador Elfo - Centinela Lunar (`hunter_elf`)
+
+Vida 90, velocidad 270. El mayor alcance; inmoviliza y castiga desde lejos.
+
+| Tecla | Habilidad | Tipo | Efecto |
+| --- | --- | --- | --- |
+| Q | Flecha Lunar | Proyectil (480) | 12 de dano, muy rapida |
+| E | Flecha de Raices | Proyectil (460) | 12 de dano + Enraizado 2 s |
+| R | Lluvia de Estrellas | Area a distancia (500) | 24 de dano en radio 110, aviso 0.75 s |
+| F | Fundirse con el Bosque (nv. 3) | Propia | 40% menos dano y +50% velocidad 2.5 s |
+
+### Cazador Orco - Rastreador de Guerra (`hunter_orc`)
+
+Vida 110, velocidad 255. Menos alcance y mas golpe: hachas, cepos y gritos.
+
+| Tecla | Habilidad | Tipo | Efecto |
+| --- | --- | --- | --- |
+| Q | Flecha Dentada | Proyectil (420) | 10 de dano + Sangrado 4 s |
+| E | Hacha Arrojadiza | Proyectil (360) | 20 de dano + Aturdido 1 s |
+| R | Grito de Guerra | Area alrededor (150) | 6 de dano + Intimidado (+20% dano recibido 3 s) |
+| F | Cepo de Hierro (nv. 3) | Area pequena (240) | 15 de dano + Aturdido |
+
 ## 5. Como anadir una combinacion nueva
 
 1. Crear las habilidades en `data/abilities/` (prefijo `<arquetipo><raza>_`,
@@ -99,7 +151,8 @@ Vida 95, velocidad 260. Menos dano directo, mas desgaste y control.
 
 ## 6. Pendiente
 
-- Talentos de las 4 combinaciones nuevas (ahora no tienen).
+- Talentos de las 8 combinaciones con raza (ahora no tienen).
+- Aturdir y silenciar de verdad (requiere soporte en el sistema de estados).
 - Elegir raza y clase por separado en el selector (ahora cada combinacion
   es una tarjeta).
 - Balance real jugando: los numeros son una primera pasada.
