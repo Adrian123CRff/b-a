@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/data/ClassData.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="a"]
 [ext_resource type="Resource" path="res://data/abilities/hex_bolt.tres" id="a1"]
+[ext_resource type="SpriteFrames" path="res://art/characters/enemies/hexer/hexer_frames.tres" id="v_sprite_frames"]
 
 [resource]
 script = ExtResource("1")
@@ -18,3 +19,4 @@ base_abilities = Array[ExtResource("a")]([ExtResource("a1")])
 ai_preferred_distance = 280.0
 ai_aggression = 0.6
 xp_reward = 12
+sprite_frames = ExtResource("v_sprite_frames")

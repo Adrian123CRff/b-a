@@ -16,6 +16,8 @@ const ANIM_RUN: StringName = &"run"
 const ANIM_ATTACK: StringName = &"attack"
 const ANIM_HURT: StringName = &"hurt"
 const ANIM_DEATH: StringName = &"death"
+## Bucle opcional mientras el combatiente hace una carga (dash).
+const ANIM_DASH: StringName = &"dash"
 ## Velocidad minima para considerar que el personaje corre.
 const RUN_SPEED_THRESHOLD: float = 12.0
 ## Escala del pixel art: 1 pixel de arte = 2 pixeles de juego.
@@ -38,6 +40,8 @@ var _facing_left: bool = false
 var _flash_tween: Tween
 ## id del efecto -> AnimatedSprite2D del sello activo.
 var _overlays: Dictionary[StringName, AnimatedSprite2D] = {}
+## Habilidad de carga cuyo impacto se dibuja al terminar el dash.
+var _pending_dash_ability: AbilityData
 
 @onready var _sprite: AnimatedSprite2D = %Sprite
 @onready var _overlay_root: Node2D = %EffectOverlays
@@ -62,7 +66,10 @@ func _process(_delta: float) -> void:
 	if absf(velocity.x) > 4.0:
 		_set_facing_left(velocity.x < 0.0)
 	if not _action_playing:
-		_play_loop(ANIM_RUN if velocity.length() > RUN_SPEED_THRESHOLD else ANIM_IDLE)
+		if _combatant.movement.is_dashing() and _sprite.sprite_frames.has_animation(ANIM_DASH):
+			_play_loop(ANIM_DASH)
+		else:
+			_play_loop(ANIM_RUN if velocity.length() > RUN_SPEED_THRESHOLD else ANIM_IDLE)
 
 
 func _draw() -> void:
@@ -94,6 +101,7 @@ func _setup() -> void:
 	_combatant.damaged.connect(_on_damaged)
 	_combatant.died.connect(_on_died)
 	_combatant.abilities.ability_used.connect(_on_ability_used)
+	_combatant.movement.dash_finished.connect(_on_dash_finished)
 	_sprite.animation_finished.connect(_on_animation_finished)
 	_sprite.play(ANIM_IDLE)
 	set_process(true)
@@ -186,6 +194,9 @@ func _create_overlay(effect: StatusEffectData) -> AnimatedSprite2D:
 	var overlay := AnimatedSprite2D.new()
 	overlay.sprite_frames = effect.overlay_frames
 	overlay.scale = Vector2.ONE * PIXEL_SCALE
+	if effect.overlay_on_body:
+		overlay.position = Combatant.BODY_CENTER_OFFSET
+		overlay.z_index = 1
 	_overlay_root.add_child(overlay)
 	overlay.play(&"default")
 	return overlay
@@ -200,6 +211,31 @@ func _on_ability_used(ability: AbilityData) -> void:
 	if target != null:
 		_face_point(target.global_position)
 	_play_action(ability.cast_animation)
+	_spawn_melee_impact(ability)
+
+
+## Las habilidades TARGET sin proyectil golpean al instante (o al llegar
+## de la carga): el impacto se dibuja aqui porque no hay nodo de proyectil.
+func _spawn_melee_impact(ability: AbilityData) -> void:
+	if ability.impact_frames == null or ability.targeting != AbilityData.Targeting.TARGET \
+			or ability.projectile_speed > 0.0:
+		return
+	if ability.dash_to_target:
+		_pending_dash_ability = ability
+		return
+	var target := _combatant.current_target
+	if is_instance_valid(target):
+		VfxBurst.spawn(_combatant.get_parent(), ability.impact_frames, target.get_aim_point(), PIXEL_SCALE)
+
+
+func _on_dash_finished(reached: bool) -> void:
+	var ability := _pending_dash_ability
+	_pending_dash_ability = null
+	if not reached or ability == null or _dead:
+		return
+	var target := _combatant.current_target
+	if is_instance_valid(target) and target.is_alive():
+		VfxBurst.spawn(_combatant.get_parent(), ability.impact_frames, target.get_aim_point(), PIXEL_SCALE)
 
 
 func _on_damaged(_amount: int) -> void:

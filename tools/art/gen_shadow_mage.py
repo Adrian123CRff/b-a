@@ -357,6 +357,33 @@ def anim_cast_mark():
 	return [draw_mage(p) for p in poses]
 
 
+def shroud(radius: float, alpha: int, phase: int):
+	"""Sombras que envuelven al mago (Velo de Sombras)."""
+	def f(layer: Layer, ctx):
+		cy = ctx["sy"] + 4
+		for k in range(12):
+			ang = math.radians(phase * 30 + k * 30)
+			x = CX + math.cos(ang) * radius
+			y = cy + math.sin(ang) * radius * 1.3
+			layer.blend_px(x, y, (ORB[0], ORB[1], ORB[2], alpha))
+			layer.blend_px(x, y - 1, (WISP[0], WISP[1], WISP[2], alpha))
+			if k % 4 == 0:
+				layer.blend_px(x + 1, y, (ORB_LIGHT[0], ORB_LIGHT[1], ORB_LIGHT[2], alpha))
+	return f
+
+
+def anim_cast_veil():
+	"""Velo de Sombras: se cubre con la capa y las sombras lo envuelven."""
+	poses = [
+		{"staff": 0, "off": "side", "off_glow": 0.3, "fx": [shroud(14, 120, 0)]},
+		{"crouch": 1, "staff": -4, "off": "up", "off_glow": 0.6, "eyes": 1.0, "fx": [shroud(12, 170, 1)]},
+		{"crouch": 2, "staff": -4, "off": "up", "off_glow": 0.9, "eyes": 1.0, "fx": [shroud(10, 220, 2), wisps(1, amount=4)]},
+		{"crouch": 1, "staff": 0, "off": "side", "off_glow": 0.5, "eyes": 1.0, "fx": [shroud(12, 200, 3), wisps(3, amount=4)]},
+		{"staff": 6, "orb": 0.7, "fx": [shroud(15, 120, 4)]},
+	]
+	return [draw_mage(p) for p in poses]
+
+
 def anim_hurt():
 	poses = [
 		{"lean": -2, "bob": 1, "staff": -14, "hand": (-2, 0), "eyes": 1.0, "orb": 0.3, "hem": 1, "fx": [hit_spark()]},
@@ -419,6 +446,7 @@ ANIMS = [
 	("attack", 14, False),
 	("cast_nova", 12, False),
 	("cast_mark", 12, False),
+	("cast_veil", 12, False),
 	("hurt", 14, False),
 	("death", 10, False),
 ]
@@ -429,6 +457,7 @@ BUILDERS = {
 	"attack": anim_attack,
 	"cast_nova": anim_cast_nova,
 	"cast_mark": anim_cast_mark,
+	"cast_veil": anim_cast_veil,
 	"hurt": anim_hurt,
 	"death": anim_death,
 }

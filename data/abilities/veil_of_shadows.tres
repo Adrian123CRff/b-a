@@ -21,3 +21,4 @@ dash_to_target = false
 status_effect = ExtResource("2")
 unlock_level = 3
 vfx_color = Color(0.45, 0.3, 0.7, 1.0)
+cast_animation = &"cast_veil"
