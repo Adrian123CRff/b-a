@@ -8,13 +8,15 @@ extends Node
 const ROUTES: Dictionary[StringName, String] = {
 	&"main": "res://scenes/main/Main.tscn",
 	&"lobby": "res://scenes/lobby/Lobby.tscn",
+	&"character_select": "res://scenes/ui/CharacterSelect.tscn",
 	&"arena_test": "res://scenes/arena/ArenaTest.tscn",
 }
 
 
 ## El cambio se difiere para que goto() sea seguro tambien desde _ready(),
 ## cuando el arbol todavia esta ocupado anadiendo la escena actual.
-func goto(route: StringName) -> void:
+## Pasa por ScreenTransition (fundido a negro) salvo que instant sea true.
+func goto(route: StringName, instant: bool = false) -> void:
 	if not ROUTES.has(route):
 		push_error("SceneRouter: ruta desconocida '%s'." % route)
 		return
@@ -22,4 +24,7 @@ func goto(route: StringName) -> void:
 	if not ResourceLoader.exists(path):
 		push_error("SceneRouter: la escena de la ruta '%s' no existe en %s." % [route, path])
 		return
-	get_tree().change_scene_to_file.call_deferred(path)
+	if instant:
+		get_tree().change_scene_to_file.call_deferred(path)
+	else:
+		ScreenTransition.change_scene.call_deferred(path)
