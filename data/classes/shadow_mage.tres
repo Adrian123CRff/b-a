@@ -1,9 +1,10 @@
-[gd_resource type="Resource" script_class="ClassData" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="ClassData" load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/ClassData.gd" id="1"]
 [ext_resource type="Resource" path="res://data/abilities/shadow_dart.tres" id="2"]
 [ext_resource type="Resource" path="res://data/abilities/umbral_nova.tres" id="3"]
 [ext_resource type="Resource" path="res://data/abilities/mark_of_decay.tres" id="4"]
+[ext_resource type="SpriteFrames" path="res://art/characters/shadow_mage/shadow_mage_frames.tres" id="5_frames"]
 
 [resource]
 script = ExtResource("1")
@@ -15,3 +16,4 @@ max_health = 100
 move_speed = 260.0
 body_color = Color(0.36, 0.58, 0.96, 1)
 base_abilities = Array[Resource]([ExtResource("2"), ExtResource("3"), ExtResource("4")])
+sprite_frames = ExtResource("5_frames")

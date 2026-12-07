@@ -1,6 +1,8 @@
-[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AbilityData" load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://art/vfx/shadow_mage/shadow_dart_projectile_frames.tres" id="3_proj"]
+[ext_resource type="SpriteFrames" path="res://art/vfx/shadow_mage/shadow_dart_impact_frames.tres" id="4_impact"]
 
 [resource]
 script = ExtResource("1")
@@ -15,3 +17,6 @@ damage = 18
 projectile_speed = 900.0
 unlock_level = 1
 vfx_color = Color(0.62, 0.3, 0.95, 1)
+cast_animation = &"attack"
+projectile_frames = ExtResource("3_proj")
+impact_frames = ExtResource("4_impact")

@@ -15,3 +15,4 @@ cooldown = 10.0
 status_effect = ExtResource("2")
 unlock_level = 1
 vfx_color = Color(0.62, 0.2, 0.8, 1)
+cast_animation = &"cast_mark"
