@@ -225,10 +225,11 @@ func _test_gdd_classes() -> void:
 		_check(data.base_abilities.size() == 4, "%s tiene 4 habilidades" % data.display_name)
 		_check(data.sprite_frames != null and data.sprite_frames.has_animation(&"idle"), "%s tiene sprites" % data.display_name)
 		var tall := CharacterVisual.frames_height(data.sprite_frames)
-		_check(tall == 80.0, "%s usa frames 64x80 del GDD" % data.display_name)
+		_check(tall == 80.0, "%s usa frames de 80 de alto (GDD)" % data.display_name)
+		# Sin animacion propia de lanzamiento, CharacterVisual usa "attack".
 		for ability in data.base_abilities:
-			_check(data.sprite_frames.has_animation(ability.cast_animation),
-					"%s tiene la animacion %s" % [data.display_name, ability.cast_animation])
+			_check(data.sprite_frames.has_animation(ability.cast_animation) or data.sprite_frames.has_animation(&"attack"),
+					"%s puede animar %s" % [data.display_name, ability.display_name])
 
 	# Dawnkeeper: escudo que absorbe y curacion al lanzar.
 	var healer: Combatant = await _spawn(Combatant.Team.PLAYER, DAWNKEEPER)

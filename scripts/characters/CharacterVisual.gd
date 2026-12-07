@@ -29,8 +29,8 @@ const FEET_MARGIN: float = 4.0
 ## mas alto, asi que la barra de vida y el punto de impacto suben.
 const TALL_FRAME_MIN: float = 60.0
 ## Cuanto sube la barra de vida y el punto de apuntado con frames altos.
-const TALL_HEALTH_BAR_LIFT: float = 30.0
-const TALL_AIM_OFFSET: Vector2 = Vector2(0, -46)
+const TALL_HEALTH_BAR_LIFT: float = 46.0
+const TALL_AIM_OFFSET: Vector2 = Vector2(0, -58)
 const FLASH_SECONDS: float = 0.16
 ## Mezcla del color del combatiente sobre el sprite cuando no usa el de
 ## su clase (p. ej. el bot rojo con la misma clase que el jugador).

@@ -1,7 +1,9 @@
 # Feature 007 - Clases base del GDD y arte 64x80
 
-Estado: IMPLEMENTADA (sprites provisionales de Dawnkeeper, Shadowblade y
-Veilbinder; las 5 clases base pendientes de sus sprites de PixelLab).
+Estado: IMPLEMENTADA. Las 5 clases base usan sprites de PixelLab
+(`art/pixellab/<clase>/`, importados con `tools/art/import_pixellab.py`):
+idle, run, attack, hurt y death. Las habilidades sin animacion propia
+usan `attack` mas sus VFX.
 Verificada en Godot 4.7.1 headless (CombatSmokeTest 98/98) y con capturas.
 Rama: `claude/project-thread-bbqno8` (sale de `claude/project-thread-phah13`).
 
@@ -106,3 +108,21 @@ la clase. Las animaciones de lanzamiento que falten usan `attack`.
 Tamano 64x80, vista low top-down, solo mirando a la derecha (el juego
 voltea), fondo transparente. Prompts por clase en la hoja del proyecto
 `prompts_personajes.md` (carpeta del proyecto `nexus-arena/pixellab/`).
+
+## 8. Sprites de PixelLab (2026-12-07)
+
+- Generados con el MCP de PixelLab (create_character v3, 64x64, vista low
+  top-down, solo este) + 5 animaciones por clase. 35 de 40 generaciones
+  de la prueba gratis.
+- PixelLab solo hace personajes cuadrados y entrega las animaciones en un
+  lienzo de 84-88 px. El importador los deja en frames de 88x80 (alto 80
+  del GDD; ancho del lienzo para no cortar armas), pies en la fila 76.
+- Con este arte (personaje ~60 px de alto) la barra de vida sube 46 px y
+  el punto de impacto queda a 58 px sobre los pies; las tarjetas del
+  selector usan escala 2 en vez de 3.
+- Ya NO hay que ejecutar `gen_shadow_mage.py` ni `gen_ironveil.py`:
+  sobrescribirian los sprites de PixelLab de esas clases. `gen_heroes.py`
+  queda como respaldo (rig provisional) para clases sin arte.
+- Pendiente: animaciones de lanzamiento propias (cast_*) y dash con las
+  generaciones que queden; el importador las recoge si se llaman
+  `<clase>_cast_<nombre>_<n>.png`.

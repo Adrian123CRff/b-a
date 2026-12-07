@@ -9,7 +9,8 @@ Una fase solo se marca completa cuando cumple su criterio de terminado.
 - [x] Diferencias con el proyecto en `docs/ALINEACION_GDD.md`.
 - [x] Las 5 clases base jugables (feature 007: Dawnkeeper, Shadowblade, Veilbinder nuevas).
 - [x] Formato de arte 64x80 del GDD soportado en todo el juego.
-- [ ] Sprites de PixelLab de las 5 clases base (importador listo).
+- [x] Sprites de PixelLab de las 5 clases base (idle, run, attack, hurt, death).
+- [ ] Animaciones de lanzamiento propias por habilidad (hoy usan attack + VFX).
 - [ ] Nivel maximo 20, Ultimate, talentos en 3 ramas, encantamientos.
 
 ## Fase 0 - Preparacion del Proyecto  [COMPLETA]

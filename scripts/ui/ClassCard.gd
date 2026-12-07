@@ -35,10 +35,12 @@ func _setup_sprite() -> void:
 		return
 	_sprite = AnimatedSprite2D.new()
 	_sprite.sprite_frames = class_data.sprite_frames
-	_sprite.scale = Vector2.ONE * PORTRAIT_SCALE
 	var frame_height := CharacterVisual.frames_height(class_data.sprite_frames)
+	# El arte 64x80 del GDD es mas alto: a 3x se saldria de la tarjeta.
+	var portrait_scale := PORTRAIT_SCALE if frame_height <= CharacterVisual.TALL_FRAME_MIN else PORTRAIT_SCALE - 1.0
+	_sprite.scale = Vector2.ONE * portrait_scale
 	var feet := Vector2(CARD_SIZE.x * 0.5, 118.0 + 62.0)
-	_sprite.position = feet - Vector2(0, (CharacterVisual.feet_row(frame_height) - frame_height * 0.5) * PORTRAIT_SCALE)
+	_sprite.position = feet - Vector2(0, (CharacterVisual.feet_row(frame_height) - frame_height * 0.5) * portrait_scale)
 	add_child(_sprite)
 	_sprite.play(&"idle")
 	queue_redraw()

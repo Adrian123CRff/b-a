@@ -18,7 +18,8 @@ Nombres de animacion aceptados (se traducen a los del juego):
 	cast_<x> se conserva tal cual (p. ej. cast_nova, cast_bastion).
 
 Salida: art/characters/<clase>/<clase>_sheet.png + <clase>_frames.tres en
-el formato del GDD (64x80, pies en la fila 76). Si falta una animacion
+el formato del GDD (80 de alto, pies en la fila 76; 64 de ancho o el del
+lienzo de origen si es mayor, para no cortar armas). Si falta una animacion
 basica se sintetiza (p. ej. hurt con un retroceso de la pose quieta) y
 las de lanzamiento que pida la clase y no existan usan "attack" (ver
 CharacterVisual._play_action). No toca ningun .tres de datos: la clase
@@ -48,7 +49,7 @@ ALIASES = {
 	"death": "death", "die": "death", "falling": "death", "falling-back-death": "death",
 	"dash": "dash",
 }
-FPS = {"idle": 6, "run": 11, "attack": 13, "hurt": 14, "death": 10, "dash": 14}
+FPS = {"idle": 6, "run": 11, "attack": 14, "hurt": 12, "death": 9, "dash": 14}
 LOOP = {"idle", "run", "dash"}
 
 
@@ -94,8 +95,42 @@ def collect(folder: str, name: str) -> dict[str, list[Image.Image]]:
 	return result
 
 
-def _fit(frames_by_anim: dict[str, list[Image.Image]]) -> dict[str, list[Image.Image]]:
-	"""Recoloca todo en 64x80 con los pies en la fila 76.
+def _frame_width(frames_by_anim: dict[str, list[Image.Image]]) -> int:
+	"""Ancho de salida: 64 (GDD) o el del lienzo de PixelLab si es mayor.
+
+	PixelLab entrega las animaciones en un lienzo mas ancho (84-88 px) para
+	que quepan los golpes; recortarlo a 64 cortaria armas y tajos. El alto
+	siempre es 80 y el personaje queda centrado, asi que el juego lo
+	coloca igual con cualquier ancho.
+	"""
+	widest = max(fr.width for frames in frames_by_anim.values() for fr in frames)
+	return max(W, (widest + 7) // 8 * 8)
+
+
+def _recenter(frames: list[Image.Image]) -> list[Image.Image]:
+	"""Quita la deriva horizontal de un ciclo de caminar generado por IA."""
+	centers = []
+	for fr in frames:
+		b = fr.getbbox()
+		centers.append((b[0] + b[2]) / 2 if b else None)
+	valid = [c for c in centers if c is not None]
+	if not valid:
+		return frames
+	mean = sum(valid) / len(valid)
+	out = []
+	for fr, c in zip(frames, centers):
+		shift = 0 if c is None else round(mean - c)
+		if shift == 0:
+			out.append(fr)
+			continue
+		canvas = Image.new("RGBA", fr.size, (0, 0, 0, 0))
+		canvas.paste(fr, (shift, 0), fr)
+		out.append(canvas)
+	return out
+
+
+def _fit(frames_by_anim: dict[str, list[Image.Image]], out_w: int) -> dict[str, list[Image.Image]]:
+	"""Recoloca todo en out_w x 80 con los pies en la fila 76.
 
 	El desplazamiento se calcula UNA vez con la pose quieta, para que el
 	personaje no "salte" entre animaciones. Si el arte es mas grande que
@@ -109,7 +144,7 @@ def _fit(frames_by_anim: dict[str, list[Image.Image]]) -> dict[str, list[Image.I
 		factor += 1
 	feet = bbox[3] / factor
 	center = (bbox[0] + bbox[2]) / 2 / factor
-	dx = round(W / 2 - center)
+	dx = round(out_w / 2 - center)
 	dy = round(FEET_Y - feet)
 	out = {}
 	for anim, frames in frames_by_anim.items():
@@ -117,14 +152,14 @@ def _fit(frames_by_anim: dict[str, list[Image.Image]]) -> dict[str, list[Image.I
 		for fr in frames:
 			if factor > 1:
 				fr = fr.resize((fr.width // factor, fr.height // factor), Image.NEAREST)
-			canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-			canvas.alpha_composite(fr, (dx, dy)) if dx >= 0 and dy >= 0 else canvas.paste(fr, (dx, dy), fr)
+			canvas = Image.new("RGBA", (out_w, H), (0, 0, 0, 0))
+			canvas.paste(fr, (dx, dy), fr)
 			fitted.append(canvas)
 		out[anim] = fitted
 	return out
 
 
-def _synth(anims: dict[str, list[Image.Image]]) -> None:
+def _synth(anims: dict[str, list[Image.Image]], out_w: int) -> None:
 	idle = anims.get("idle") or next(iter(anims.values()))
 	base = idle[0]
 	anims.setdefault("idle", [base])
@@ -133,14 +168,14 @@ def _synth(anims: dict[str, list[Image.Image]]) -> None:
 	if "hurt" not in anims:
 		hurt = []
 		for shift in (-3, -2, -1):
-			c = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-			c.alpha_composite(base, (shift, 0)) if shift >= 0 else c.paste(base, (shift, 0), base)
+			c = Image.new("RGBA", (out_w, H), (0, 0, 0, 0))
+			c.paste(base, (shift, 0), base)
 			hurt.append(c)
 		anims["hurt"] = hurt
 	if "death" not in anims:
 		death = []
 		for k, ang in enumerate((0, 10, 25, 45, 65, 82, 90, 90)):
-			rot = base.rotate(ang, resample=Image.NEAREST, center=(W / 2, FEET_Y), translate=(k, 0))
+			rot = base.rotate(ang, resample=Image.NEAREST, center=(out_w / 2, FEET_Y), translate=(k, 0))
 			if k >= 6:
 				alpha = rot.getchannel("A").point(lambda v: int(v * 0.85))
 				rot.putalpha(alpha)
@@ -157,16 +192,19 @@ def import_class(name: str) -> None:
 	if not anims:
 		print(f"{name}: no hay PNG reconocibles")
 		return
-	anims = _fit(anims)
-	_synth(anims)
+	if "run" in anims:
+		anims["run"] = _recenter(anims["run"])
+	out_w = _frame_width(anims)
+	anims = _fit(anims, out_w)
+	_synth(anims, out_w)
 	order = ["idle", "run", "attack"] + sorted(a for a in anims if a.startswith("cast_")) + \
 		[a for a in ("dash", "hurt", "death") if a in anims]
-	img, layout = sheet([(a, anims[a]) for a in order], W, H)
+	img, layout = sheet([(a, anims[a]) for a in order], out_w, H)
 	out_dir = os.path.join(ROOT, "art", "characters", name)
 	os.makedirs(out_dir, exist_ok=True)
 	img.save(os.path.join(out_dir, f"{name}_sheet.png"))
 	write_sprite_frames(os.path.join(out_dir, f"{name}_frames.tres"),
-			f"res://art/characters/{name}/{name}_sheet.png", W, H, layout,
+			f"res://art/characters/{name}/{name}_sheet.png", out_w, H, layout,
 			[(a, FPS.get(a, 12), a in LOOP) for a in order])
 	print(f"{name}: " + ", ".join(f"{a}={len(anims[a])}" for a in order))
 
