@@ -39,7 +39,16 @@ Deuda tecnica conocida:
   conviene pasar a disparos que puedan esquivarse.
 - El dano por tiempo de la Marca tambien se amplifica con su propio
   multiplicador (4 -> 5 por tick). Decidir si es intencionado.
-- No hay camara: la arena cabe en 1280x720.
+- ~~No hay camara~~: resuelto en la feature 003 (camara, arenas, ambiente).
+
+## Arenas y escenarios (feature 003)
+
+- [x] Tileset original del Nexo (suelo, muros, pilares, cristales, braseros, abismo, runas).
+- [x] Dos arenas definidas como datos: Foso del Nexo y Ruinas Gemelas.
+- [x] Colisiones desde el tileset, puntos de aparicion por equipo.
+- [x] Camara que sigue al jugador, limitada al mapa, con temblor.
+- [x] Iluminacion de ambiente, runas animadas y particulas.
+- [x] Prueba de humo `tests/ArenaMapSmokeTest.tscn` y validador de mapas.
 
 ## Fase 2 - Sistema de Datos y Clases  [IMPLEMENTADA, PENDIENTE DE PRUEBA]
 

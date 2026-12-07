@@ -17,6 +17,8 @@ enum Team { PLAYER, ENEMY }
 ## punto de impacto de proyectiles y de numeros de dano.
 const BODY_CENTER_OFFSET: Vector2 = Vector2(0, -32)
 const HIT_FLASH_SECONDS: float = 0.15
+const ALLY_BAR_COLOR: Color = Color(0.35, 0.85, 0.45)
+const ENEMY_BAR_COLOR: Color = Color(0.92, 0.35, 0.38)
 
 @export var team: Team = Team.PLAYER
 ## Vacio = usa el nombre de la clase.
@@ -140,6 +142,12 @@ func _apply_visuals() -> void:
 		display_name = "Combatiente"
 	_body_shape.color = body_color
 	_facing_indicator.color = body_color.lightened(0.35)
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = ALLY_BAR_COLOR if team == Team.PLAYER else ENEMY_BAR_COLOR
+	var background := StyleBoxFlat.new()
+	background.bg_color = Color(0, 0, 0, 0.55)
+	_health_bar.add_theme_stylebox_override("fill", fill)
+	_health_bar.add_theme_stylebox_override("background", background)
 
 
 func _play_hit_flash() -> void:

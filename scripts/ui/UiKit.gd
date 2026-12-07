@@ -36,6 +36,15 @@ static func button(text: String, font_size: int = 20) -> Button:
 	result.text = text
 	result.custom_minimum_size = Vector2(0, BUTTON_HEIGHT)
 	result.add_theme_font_size_override("font_size", font_size)
+	# Estado "pulsado" visible: los botones de eleccion (clase, talento,
+	# pestana) se distinguen por un borde dorado, no solo por oscurecerse.
+	var pressed := StyleBoxFlat.new()
+	pressed.bg_color = Color(0.24, 0.21, 0.1)
+	pressed.border_color = ACCENT
+	pressed.set_border_width_all(2)
+	pressed.set_corner_radius_all(4)
+	result.add_theme_stylebox_override("pressed", pressed)
+	result.add_theme_color_override("font_pressed_color", ACCENT)
 	return result
 
 

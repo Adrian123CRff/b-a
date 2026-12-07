@@ -108,6 +108,9 @@ godot                                  # abrir el editor en este proyecto
 godot --headless --import              # reimportar assets sin abrir el editor
 godot --headless --quit-after 120      # arrancar el juego y detectar errores
 godot --headless res://tests/CombatSmokeTest.tscn   # prueba de humo del combate
+godot --headless res://tests/ArenaMapSmokeTest.tscn # prueba de humo de las arenas
+python tools/arena/validate_layouts.py              # valida los mapas sin Godot
+python tools/arena/generate_tileset.py              # regenera el tileset del Nexo
 ```
 
 ## 9. Resolucion base
