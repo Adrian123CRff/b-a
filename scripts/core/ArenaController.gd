@@ -4,6 +4,7 @@ extends Node2D
 ## Orquesta una partida segun GameState.selected_mode:
 ## - PVP_BOT: el jugador contra un bot de una clase al azar.
 ## - PVE_DUNGEON: el jugador contra las oleadas de una DungeonData.
+## - TUTORIAL: entrenamiento guiado; lo dirige TutorialDirector.
 ## Conecta los combatientes con los numeros de dano y con el HUD
 ## (MatchHud), vigila la victoria y reparte recompensas. Toda la interfaz
 ## (vida, pausa, avisos, resultados, sonido) vive en MatchHud: aqui solo
@@ -51,6 +52,8 @@ func _ready() -> void:
 	_hud.start_countdown()
 	if GameState.selected_mode == GameState.GameMode.PVE_DUNGEON:
 		_hud.countdown_finished.connect(_start_dungeon, CONNECT_ONE_SHOT)
+	elif GameState.selected_mode == GameState.GameMode.TUTORIAL:
+		_hud.countdown_finished.connect(_start_tutorial, CONNECT_ONE_SHOT)
 	else:
 		_start_pvp()
 	_refresh_enemy_bar()
@@ -72,6 +75,18 @@ func _start_pvp() -> void:
 	_pvp_opponent.face_towards(_map.get_world_rect().get_center())
 	_camera.focus = _pvp_opponent
 	_hud.countdown_finished.connect(_hud.show_banner.bind("Duelo: %s" % bot_class.display_name), CONNECT_ONE_SHOT)
+
+
+func _start_tutorial() -> void:
+	var director := TutorialDirector.new()
+	director.name = "TutorialDirector"
+	director.setup(self, _map, _player, _hud)
+	add_child(director)
+
+
+## Para el tutorial: aparece un enemigo (con o sin IA) y se registra en el HUD.
+func spawn_enemy(data: ClassData, spawn_position: Vector2, enemy_name: String, with_brain: bool = true) -> Combatant:
+	return _spawn_enemy(data, spawn_position, enemy_name, true, with_brain)
 
 
 func _start_dungeon() -> void:
@@ -114,7 +129,8 @@ func _pve_spawn_point(index: int) -> Vector2:
 	return base
 
 
-func _spawn_enemy(data: ClassData, spawn_position: Vector2, enemy_name: String, use_class_color: bool) -> Combatant:
+func _spawn_enemy(data: ClassData, spawn_position: Vector2, enemy_name: String, use_class_color: bool,
+		with_brain: bool = true) -> Combatant:
 	var enemy: Combatant = COMBATANT_SCENE.instantiate()
 	enemy.team = Combatant.Team.ENEMY
 	enemy.display_name = enemy_name
@@ -124,12 +140,13 @@ func _spawn_enemy(data: ClassData, spawn_position: Vector2, enemy_name: String, 
 	enemy.position = spawn_position
 	_enemies.add_child(enemy)
 
-	var brain := SimpleBotController.new()
-	brain.combatant = enemy
-	brain.opponent = _player
-	brain.map = _map
-	brain.configure_from_class(data)
-	enemy.add_child(brain)
+	if with_brain:
+		var brain := SimpleBotController.new()
+		brain.combatant = enemy
+		brain.opponent = _player
+		brain.map = _map
+		brain.configure_from_class(data)
+		enemy.add_child(brain)
 
 	enemy.died.connect(_on_enemy_died)
 	enemy.damaged.connect(_on_combatant_damaged.bind(enemy))
@@ -142,6 +159,9 @@ func _spawn_enemy(data: ClassData, spawn_position: Vector2, enemy_name: String, 
 
 func _on_enemy_died(enemy: Combatant) -> void:
 	_alive_enemies -= 1
+	# En el tutorial manda TutorialDirector (escucha las muertes el mismo).
+	if GameState.selected_mode == GameState.GameMode.TUTORIAL:
+		return
 	if enemy.class_data != null:
 		_kill_xp += enemy.class_data.xp_reward
 	# Los caidos PvE se desvanecen para no llenar la arena.
@@ -159,6 +179,8 @@ func _on_enemy_died(enemy: Combatant) -> void:
 
 
 func _on_player_died(_combatant: Combatant) -> void:
+	if GameState.selected_mode == GameState.GameMode.TUTORIAL:
+		return
 	_finish_match(false)
 
 

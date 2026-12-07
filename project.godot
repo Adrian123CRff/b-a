@@ -18,8 +18,9 @@ config/quit_on_go_back=false
 
 [autoload]
 
-GameState="*res://scripts/core/GameState.gd"
 GameSettings="*res://scripts/core/GameSettings.gd"
+PlayerProfile="*res://scripts/core/PlayerProfile.gd"
+GameState="*res://scripts/core/GameState.gd"
 SoundManager="*res://scripts/audio/SoundManager.gd"
 ScreenTransition="*res://scripts/ui/ScreenTransition.gd"
 SceneRouter="*res://scripts/core/SceneRouter.gd"
@@ -36,6 +37,10 @@ window/handheld/orientation=4
 
 theme/custom="res://art/ui/nexus_theme.tres"
 common/drop_mouse_on_gui_input_disabled=true
+
+[internationalization]
+
+locale/fallback="es"
 
 [input]
 

@@ -9,7 +9,8 @@ extends Node
 signal profile_changed
 
 enum MatchResult { NONE, VICTORY, DEFEAT }
-enum GameMode { PVP_BOT, PVE_DUNGEON }
+## TUTORIAL: entrenamiento guiado (ver TutorialDirector); no da recompensas de partida.
+enum GameMode { PVP_BOT, PVE_DUNGEON, TUTORIAL }
 
 const SAVE_PATH: String = "user://nexus_arena_save.json"
 const SAVE_VERSION: int = 1
@@ -249,6 +250,8 @@ func grant_match_rewards(victory: bool, kill_xp: int = 0) -> Dictionary:
 		"levels_gained": progress["levels_gained"],
 		"loot": loot,
 	}
+	# Cuenta del jugador: trofeos, monedas y nivel de cuenta.
+	last_report.merge(PlayerProfile.record_match(victory, selected_mode == GameMode.PVP_BOT, xp))
 	report_match_result(MatchResult.VICTORY if victory else MatchResult.DEFEAT)
 	_changed()
 	return last_report

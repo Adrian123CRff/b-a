@@ -32,6 +32,7 @@ const VICTORY_COLOR: Color = Color(0.45, 0.95, 0.6)
 const DEFEAT_COLOR: Color = Color(1.0, 0.45, 0.45)
 const XP_COLOR: Color = Color(0.65, 0.55, 1.0)
 const LOOT_COLOR: Color = Color(1.0, 0.82, 0.35)
+const TROPHY_COLOR: Color = Color(1.0, 0.75, 0.25)
 
 @onready var _safe_area: Control = %SafeArea
 @onready var _player_panel: HealthPanel = %PlayerPanel
@@ -83,6 +84,7 @@ func _ready() -> void:
 	_hint_label.visible = bool(GameSettings.get_value(&"show_control_hints"))
 	_pause_button.pressed.connect(toggle_pause)
 	_resume_button.pressed.connect(toggle_pause)
+	_options.allow_account = false
 	_pause_options_button.pressed.connect(_options.open)
 	_abandon_button.pressed.connect(quit_requested.emit)
 	_rematch_button.pressed.connect(rematch_requested.emit)
@@ -90,6 +92,10 @@ func _ready() -> void:
 	_menu_button.pressed.connect(quit_requested.emit)
 	_refresh_score()
 	_apply_safe_area()
+	_apply_handedness()
+	GameSettings.changed.connect(func(key: StringName, _value: Variant) -> void:
+		if key == &"left_handed":
+			_apply_handedness())
 	get_viewport().size_changed.connect(_apply_safe_area)
 	if _hint_label.visible:
 		var hint_tween := create_tween()
@@ -312,6 +318,11 @@ func _fill_stats(report: Dictionary) -> void:
 	]
 	if int(report.get("levels_gained", 0)) > 0:
 		rows.append(["¡Subes de nivel!", "Nivel %d" % int(report.get("level", 1)), XP_COLOR])
+	var trophies := int(report.get("trophies", 0))
+	if trophies != 0:
+		rows.append(["Trofeos", "%+d" % trophies, TROPHY_COLOR if trophies > 0 else DEFEAT_COLOR])
+	if int(report.get("coins", 0)) > 0:
+		rows.append(["Monedas", "+%d" % int(report["coins"]), LOOT_COLOR])
 	var loot := report.get("loot") as GearData
 	if loot != null:
 		rows.append(["Botín", loot.display_name, LOOT_COLOR])
@@ -335,6 +346,21 @@ func _refresh_score() -> void:
 func _format_time(seconds: float) -> String:
 	var total := int(seconds)
 	return "%d:%02d" % [floori(total / 60.0), total % 60]
+
+
+## Modo zurdo: la zona del joystick pasa a la mitad derecha (la barra de
+## habilidades se coloca sola en espejo, ver AbilityBar).
+func _apply_handedness() -> void:
+	var joystick: Control = %Joystick
+	if bool(GameSettings.get_value(&"left_handed")):
+		joystick.anchor_left = 0.55
+		joystick.anchor_right = 1.0
+	else:
+		joystick.anchor_left = 0.0
+		joystick.anchor_right = 0.45
+	joystick.offset_left = 0.0
+	joystick.offset_right = 0.0
+	joystick.queue_redraw()
 
 
 ## En movil, aparta la HUD del notch y de las esquinas redondeadas.
