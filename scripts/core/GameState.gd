@@ -306,7 +306,14 @@ func _progress(class_id: StringName) -> Dictionary:
 	if not progress.get("talents") is Dictionary:
 		progress["talents"] = {}
 	if not progress.get("equipped") is Dictionary:
-		progress["equipped"] = {}
+		# Clase nueva: viene con el gear inicial puesto.
+		var equipped := {"pvp": {}, "pve": {}}
+		for gear_id in STARTER_GEAR:
+			var item := find_gear(gear_id)
+			if item != null:
+				var mode_key := "pvp" if item.mode == GearData.Mode.PVP else "pve"
+				equipped[mode_key][str(item.slot)] = String(item.id)
+		progress["equipped"] = equipped
 	return progress
 
 
