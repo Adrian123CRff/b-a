@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StatusEffectData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/StatusEffectData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"veil"
+display_name = "Velo de Sombras"
+duration = 2.5
+damage_per_tick = 0
+tick_interval = 1.0
+damage_taken_multiplier = 0.85
+move_speed_multiplier = 1.45
+vfx_color = Color(0.45, 0.3, 0.7, 1.0)

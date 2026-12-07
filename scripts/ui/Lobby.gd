@@ -1,8 +1,9 @@
 extends Control
 ## Menu principal.
 ##
-## Punto de partida de una sesion: muestra el marcador de la sesion y el
-## resultado de la ultima partida, y lleva al selector de personaje.
+## Punto de partida de una sesion: muestra el marcador de la sesion, el
+## resultado de la ultima partida y el personaje actual. Jugar lleva al
+## selector de personaje y modo; Mi Personaje a talentos y equipo.
 
 @onready var _title: Control = %Title
 @onready var _menu: Control = %Menu
@@ -10,6 +11,7 @@ extends Control
 @onready var _result_label: Label = %ResultLabel
 @onready var _class_label: Label = %ClassLabel
 @onready var _play_button: Button = %PlayButton
+@onready var _character_button: Button = %CharacterButton
 @onready var _options_button: Button = %OptionsButton
 @onready var _quit_button: Button = %QuitButton
 @onready var _options: OptionsPanel = %Options
@@ -18,6 +20,7 @@ extends Control
 func _ready() -> void:
 	SoundManager.play_music(&"menu")
 	_play_button.pressed.connect(_on_play_pressed)
+	_character_button.pressed.connect(func() -> void: SceneRouter.goto(&"character"))
 	_options_button.pressed.connect(_options.open)
 	_quit_button.pressed.connect(_on_quit_pressed)
 	# En movil la app se cierra desde el sistema; un boton Salir confunde.
@@ -48,8 +51,9 @@ func _show_session() -> void:
 			_result_label.add_theme_color_override("font_color", Color(1.0, 0.5, 0.5))
 		_:
 			_result_label.text = "Aún no has jugado"
-	var selected := GameState.get_selected_class()
-	_class_label.text = "Personaje: %s" % (selected.display_name if selected != null else "-")
+	var selected := GameState.get_class_data(GameState.selected_class_id)
+	if selected != null:
+		_class_label.text = "%s  ·  nivel %d" % [selected.display_name, GameState.get_level(selected.id)]
 
 
 func _play_intro() -> void:

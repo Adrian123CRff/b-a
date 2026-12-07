@@ -41,16 +41,46 @@ Deuda tecnica conocida:
   multiplicador (4 -> 5 por tick). Decidir si es intencionado.
 - No hay camara: la arena cabe en 1280x720.
 
-## Interfaz y audio (adelanto de Fases 3 y 4)  [IMPLEMENTADO, FALTA MOVIL]
+## Interfaz y audio  [IMPLEMENTADO, FALTA PROBAR EN MOVIL]
 
-- [x] Menu principal, selector de personaje, pausa, opciones y resultados.
-- [x] HUD pulido: vida con rastro de dano, marcador, cronometro, cuenta atras.
-- [x] Tema visual tactil global.
+- [x] Menu principal, selector de personaje y modo, pausa, opciones.
+- [x] HUD pulido: vida con rastro de dano, marcador/oleadas, cronometro,
+      cuenta atras, avisos, resultados con estadisticas, XP y botin.
+- [x] Tema visual tactil global y transiciones entre pantallas.
 - [x] Buses de audio, SoundManager, efectos y musica originales.
-- [x] El jugador usa la clase elegida en el selector.
 
-Ver `docs/features/003-interfaz-y-audio.md`.
+Ver `docs/features/004-interfaz-y-audio.md`.
 
-## Fases 2 a 8
+## Fase 2 - Sistema de Datos y Clases  [IMPLEMENTADA, PENDIENTE DE PRUEBA]
 
-Sin comenzar. Ver el plan de desarrollo.
+- [x] `ClassData`, `AbilityData`, `TalentData`, `GearData` como Resource.
+- [x] Gear PvP y PvE separados; topes PvP en `data/rules/pvp_rules.tres`.
+- [x] `LoadoutBuilder`: aplica nivel, talentos y gear sin tocar los `.tres`.
+- [x] Progresion 1-10 en `data/progression/progression.tres`. Subir de nivel
+      no da estadisticas: desbloquea la 4a habilidad (nv. 3) y filas de
+      talentos (nv. 2, 5 y 8).
+
+## Fase 3 - Lobby y Flujo de Juego  [IMPLEMENTADA, PENDIENTE DE PRUEBA]
+
+- [x] Lobby con selector de clase, progreso y modos.
+- [x] Pantalla Mi Personaje: talentos, equipo PvP/PvE y estadisticas.
+- [x] Persistencia local en `user://nexus_arena_save.json`.
+- [x] Pantalla de resultados y vuelta al lobby.
+
+## Fase 4 - Vertical Slice PvP 1v1  [PARCIAL]
+
+- [x] 2 clases: Shadow Mage (distancia) e Ironveil (cuerpo a cuerpo, carga).
+- [x] Talentos (3 filas x 2 opciones por clase) y gear PvP con topes.
+- [x] Bot que usa cualquier clase con parametros de IA por clase.
+- [x] Sonido original (efectos y musica). VFX siguen siendo placeholders.
+- [ ] 2v2.
+
+## Fase 5 - PvE Instanciado Basico  [IMPLEMENTADA, PENDIENTE DE PRUEBA]
+
+- [x] Mazmorra "Cripta Olvidada": 3 oleadas.
+- [x] 3 enemigos: Necrofago (melee), Hechicero Maldito (distancia), Bruto (jefe).
+- [x] Recompensa PvE separada: experiencia y gear PvE nuevo.
+
+## Fases 6 a 8
+
+Sin comenzar (online, alpha, live ops). Ver el plan de desarrollo.

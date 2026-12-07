@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ProgressionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ProgressionData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+max_level = 10
+xp_to_next = Array[int]([100, 140, 180, 230, 280, 340, 400, 470, 550])
+pvp_win_xp = 60
+pvp_loss_xp = 20
+pve_clear_xp = 80
+pvp_win_loot_chance = 0.5

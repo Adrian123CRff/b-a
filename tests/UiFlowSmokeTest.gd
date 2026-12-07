@@ -18,7 +18,9 @@ func _run() -> void:
 	_check(AudioServer.get_bus_index(&"SFX") >= 0, "bus SFX existe")
 	_check(SoundManager.has_sfx(&"ui_click"), "sfx ui_click cargable")
 	_check(SoundManager.has_sfx(&"cast_shadow_dart"), "sfx de habilidad cargable")
-	_check(not GameState.get_available_classes().is_empty(), "hay clases jugables")
+	GameState.persist = false
+	GameState.reset_progress()
+	_check(not GameState.get_class_ids().is_empty(), "hay clases jugables")
 
 	SceneRouter.goto(&"lobby")
 	await _wait(1.0)
@@ -43,16 +45,34 @@ func _run() -> void:
 	hud.toggle_pause()
 	_check(not get_tree().paused, "reanuda")
 
-	var bot: Combatant = get_tree().current_scene.get_node("%Bot")
-	bot.take_damage(9999)
+	var enemies := get_tree().current_scene.get_node("%Enemies").get_children()
+	_check(enemies.size() == 1, "aparece el bot del duelo")
+	(enemies[0] as Combatant).take_damage(9999)
 	await _wait(2.0)
 	_check(hud.is_finished() and hud.get_node("%ResultsOverlay").visible, "muestra resultados")
+	_check(hud.get_node("%StatsGrid").get_child_count() >= 12, "resultados con estadisticas y XP")
 	_check(GameState.session_wins == 1, "suma la victoria al marcador")
 	_check(Engine.time_scale == 1.0, "restaura la velocidad del juego")
 
 	hud.quit_requested.emit()
 	await _wait(1.0)
 	_check(_scene_name() == "Lobby" and not get_tree().paused, "vuelve al menu sin pausa")
+
+	# Mazmorra: la primera oleada aparece tras la cuenta atras.
+	GameState.selected_mode = GameState.GameMode.PVE_DUNGEON
+	SceneRouter.goto(&"arena")
+	await _wait(1.0)
+	_check(get_tree().current_scene.get_node("%Enemies").get_child_count() == 0, "sin enemigos durante la cuenta atras")
+	await _wait(6.0)
+	_check(get_tree().current_scene.get_node("%Enemies").get_child_count() > 0, "aparece la primera oleada")
+	hud = get_tree().current_scene.get_node("%HUD")
+	_check(hud.get_node("%WaveLabel").visible, "el marcador muestra la oleada")
+	hud.quit_requested.emit()
+	await _wait(1.0)
+
+	SceneRouter.goto(&"character")
+	await _wait(1.0)
+	_check(_scene_name() == "Character", "abre Mi Personaje")
 
 	print("UiFlowSmokeTest: %s" % ("OK" if _failures == 0 else "%d FALLOS" % _failures))
 	get_tree().quit(1 if _failures > 0 else 0)

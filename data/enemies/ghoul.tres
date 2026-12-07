@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ClassData.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="a"]
+[ext_resource type="Resource" path="res://data/abilities/ghoul_claw.tres" id="a1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ghoul"
+display_name = "Necrofago"
+role = "Enemigo cuerpo a cuerpo"
+description = ""
+difficulty = 1
+max_health = 45
+move_speed = 215.0
+body_color = Color(0.45, 0.7, 0.4, 1.0)
+base_abilities = Array[ExtResource("a")]([ExtResource("a1")])
+ai_preferred_distance = 45.0
+ai_aggression = 0.8
+xp_reward = 8

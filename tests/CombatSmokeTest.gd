@@ -9,6 +9,12 @@ extends Node
 const COMBATANT_SCENE: PackedScene = preload("res://scenes/characters/Combatant.tscn")
 const SHADOW_MAGE: ClassData = preload("res://data/classes/shadow_mage.tres")
 const DECAY: StatusEffectData = preload("res://data/effects/decay.tres")
+const BASTION_EFFECT: StatusEffectData = preload("res://data/effects/bastion.tres")
+const IRONVEIL: ClassData = preload("res://data/classes/ironveil.tres")
+const PROGRESSION: ProgressionData = preload("res://data/progression/progression.tres")
+const PVP_RULES: PvpRulesData = preload("res://data/rules/pvp_rules.tres")
+const CHAMPION_CROWN: GearData = preload("res://data/gear/pvp_champion_crown.tres")
+const GLADIUS: GearData = preload("res://data/gear/pvp_gladius.tres")
 ## Indices de las habilidades del Shadow Mage en su ClassData.
 const DART: int = 0
 const NOVA: int = 1
@@ -28,6 +34,10 @@ func _ready() -> void:
 	await _test_target_abilities()
 	await _test_ground_ability()
 	await _test_status_effects()
+	await _test_dash_and_self_area()
+	_test_loadout_builder()
+	_test_progression()
+	_test_rewards()
 
 	print("")
 	print("Comprobaciones: %d    Fallos: %d" % [_checks, _failures])
@@ -107,7 +117,7 @@ func _test_class_health() -> void:
 	var unit: Combatant = await _spawn(Combatant.Team.PLAYER, data)
 	_check(unit.health.max_health == 140, "aplica la vida maxima de la clase")
 	_check(unit.health.current_health == 140, "empieza con la vida maxima de la clase")
-	_check(unit.abilities.get_abilities().size() == 3, "carga las 3 habilidades de la clase")
+	_check(unit.abilities.get_abilities().size() == data.base_abilities.size(), "carga las habilidades de la clase")
 	unit.queue_free()
 
 
@@ -174,6 +184,98 @@ func _test_status_effects() -> void:
 	unit.take_damage(9999)
 	_check(unit.effects.get_active_count() == 0, "morir limpia los efectos")
 	unit.queue_free()
+
+
+func _test_dash_and_self_area() -> void:
+	print("Carga y area propia (Ironveil):")
+	var tank: Combatant = await _spawn(Combatant.Team.PLAYER, IRONVEIL)
+	var enemy: Combatant = await _spawn(Combatant.Team.ENEMY, null)
+	tank.global_position = Vector2.ZERO
+	enemy.global_position = Vector2(300, 0)
+	var charge := tank.abilities.get_ability(1)
+	_check(tank.abilities.use_ability(1), "la carga se lanza con objetivo en rango")
+	await _wait_physics_frames(60)
+	_check(tank.global_position.distance_to(enemy.global_position) < 80.0, "la carga lleva al lanzador junto al objetivo")
+	_check(enemy.health.current_health == 100 - charge.damage, "la carga golpea al llegar")
+
+	var bastion_index := 2
+	_check(tank.abilities.use_ability(bastion_index), "Bastion se lanza sobre uno mismo")
+	_check(tank.effects.has_effect(BASTION_EFFECT.id), "Bastion aplica su efecto al lanzador")
+	var before := tank.health.current_health
+	tank.take_damage(20)
+	_check(tank.health.current_health == before - 10, "Bastion reduce el dano a la mitad")
+
+	var quake := tank.abilities.get_ability(3)
+	var health_before := enemy.health.current_health
+	_check(tank.abilities.use_ability(3), "el area propia se lanza sin objetivo")
+	await get_tree().create_timer(quake.impact_delay + 0.15).timeout
+	_check(enemy.health.current_health == health_before - quake.damage, "el area propia golpea a los enemigos cercanos")
+	_check(tank.health.current_health == before - 10, "el area propia no golpea al lanzador")
+	tank.queue_free()
+	enemy.queue_free()
+
+
+func _test_loadout_builder() -> void:
+	print("Loadout (nivel, talentos, gear):")
+	var no_talents: Array[TalentData] = []
+	var no_gear: Array[GearData] = []
+	var level_one := LoadoutBuilder.build(SHADOW_MAGE, 1, no_talents, no_gear)
+	var locked := 0
+	for ability in SHADOW_MAGE.base_abilities:
+		if ability.unlock_level > 1:
+			locked += 1
+	_check(level_one.base_abilities.size() == SHADOW_MAGE.base_abilities.size() - locked,
+		"el nivel filtra las habilidades bloqueadas")
+	_check(level_one != SHADOW_MAGE and level_one.base_abilities[0] != SHADOW_MAGE.base_abilities[0],
+		"no modifica los recursos originales")
+
+	var sharp: TalentData = null
+	for talent in SHADOW_MAGE.talents:
+		if talent.id == &"sm_sharp_darts":
+			sharp = talent
+	var talents: Array[TalentData] = [sharp]
+	var with_talent := LoadoutBuilder.build(SHADOW_MAGE, 10, talents, no_gear)
+	var dart_base := SHADOW_MAGE.base_abilities[0]
+	_check(with_talent.base_abilities[0].damage == roundi(dart_base.damage * sharp.damage_multiplier),
+		"el talento modifica solo su habilidad")
+	_check(SHADOW_MAGE.base_abilities[0].damage == dart_base.damage, "el dato base sigue intacto")
+
+	var gear: Array[GearData] = [CHAMPION_CROWN, GLADIUS]
+	var totals := LoadoutBuilder.gear_totals(gear, PVP_RULES)
+	_check(totals["damage_multiplier"] <= PVP_RULES.max_damage_multiplier + 0.0001, "PvP recorta el dano al tope")
+	_check(totals["cooldown_multiplier"] >= PVP_RULES.min_cooldown_multiplier - 0.0001, "PvP recorta la reduccion de cooldown")
+	var uncapped := LoadoutBuilder.gear_totals(gear)
+	_check(uncapped["damage_multiplier"] > totals["damage_multiplier"], "sin reglas PvP no hay tope")
+
+
+func _test_progression() -> void:
+	print("Progresion:")
+	var first := PROGRESSION.get_xp_to_next(1)
+	var result := PROGRESSION.add_xp(1, 0, first - 1)
+	_check(result["level"] == 1 and result["xp"] == first - 1, "sin llegar al umbral no sube")
+	result = PROGRESSION.add_xp(1, first - 1, 1)
+	_check(result["level"] == 2 and result["xp"] == 0, "al llegar al umbral sube de nivel")
+	result = PROGRESSION.add_xp(1, 0, 999999)
+	_check(result["level"] == PROGRESSION.max_level and result["xp"] == 0, "no pasa del nivel maximo")
+
+
+func _test_rewards() -> void:
+	print("Recompensas y perfil:")
+	GameState.persist = false
+	GameState.reset_progress()
+	GameState.selected_class_id = &"shadow_mage"
+	GameState.selected_mode = GameState.GameMode.PVE_DUNGEON
+	var report := GameState.grant_match_rewards(true, 10)
+	_check(report["xp"] == PROGRESSION.pve_clear_xp + 10, "completar la mazmorra da su experiencia")
+	_check(report["loot"] != null, "completar la mazmorra da botin nuevo")
+	_check(GameState.owns_gear((report["loot"] as GearData).id), "el botin entra al inventario")
+	GameState.equip(&"shadow_mage", report["loot"])
+	var loot: GearData = report["loot"]
+	_check(GameState.get_equipped_in_slot(&"shadow_mage", loot.mode, loot.slot) == loot, "el botin se puede equipar")
+	GameState.selected_mode = GameState.GameMode.PVP_BOT
+	report = GameState.grant_match_rewards(false)
+	_check(report["xp"] == PROGRESSION.pvp_loss_xp, "perder un duelo da experiencia de consuelo")
+	GameState.reset_progress()
 
 
 func _wait_physics_frames(count: int) -> void:

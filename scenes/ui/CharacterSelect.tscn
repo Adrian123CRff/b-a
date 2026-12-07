@@ -57,7 +57,7 @@ metadata/sfx = &"ui_back"
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"HeaderLabel"
-text = "Elige tu personaje"
+text = "Elige personaje y modo"
 
 [node name="Body" type="HBoxContainer" parent="Margin/VBox"]
 layout_mode = 2
@@ -96,13 +96,28 @@ text = "-"
 
 [node name="ClassRole" type="Label" parent="Margin/VBox/Body/Details/VBox"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 0)
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
 
 [node name="ClassStats" type="Label" parent="Margin/VBox/Body/Details/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
+
+[node name="XpLabel" type="Label" parent="Margin/VBox/Body/Details/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.68, 1, 1)
+theme_override_font_sizes/font_size = 17
+
+[node name="XpBar" type="ProgressBar" parent="Margin/VBox/Body/Details/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+mouse_filter = 2
+show_percentage = false
 
 [node name="Separator" type="HSeparator" parent="Margin/VBox/Body/Details/VBox"]
 layout_mode = 2
@@ -126,12 +141,26 @@ theme_override_constants/separation = 14
 [node name="Footer" type="HBoxContainer" parent="Margin/VBox"]
 layout_mode = 2
 mouse_filter = 2
+theme_override_constants/separation = 16
 alignment = 2
+
+[node name="CharacterButton" type="Button" parent="Margin/VBox/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 76)
+layout_mode = 2
+text = "Mi Personaje"
+
+[node name="DungeonButton" type="Button" parent="Margin/VBox/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 76)
+layout_mode = 2
+text = "Mazmorra"
+metadata/sfx = &"ui_confirm"
 
 [node name="PlayButton" type="Button" parent="Margin/VBox/Footer"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(360, 76)
+custom_minimum_size = Vector2(300, 76)
 layout_mode = 2
 theme_type_variation = &"AccentButton"
-text = "¡A LUCHAR!"
+text = "Duelo 1v1"
 metadata/sfx = &"ui_confirm"

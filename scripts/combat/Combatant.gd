@@ -49,21 +49,29 @@ func _ready() -> void:
 	add_to_group("combatants")
 	if team == Team.PLAYER:
 		add_to_group("player")
-	if class_data != null:
-		if display_name.is_empty():
-			display_name = class_data.display_name
-		if use_class_color:
-			body_color = class_data.body_color
-		movement.speed = class_data.move_speed
-		health.setup(class_data.max_health)
-		abilities.set_abilities(class_data.base_abilities)
-	if display_name.is_empty():
-		display_name = "Combatiente"
-	_body_shape.color = body_color
-	_facing_indicator.color = body_color.lightened(0.35)
 	health.health_changed.connect(_on_health_changed)
 	health.died.connect(_on_died)
-	_on_health_changed(health.current_health, health.max_health)
+	if class_data != null:
+		setup_class(class_data)
+	else:
+		_apply_visuals()
+		_on_health_changed(health.current_health, health.max_health)
+
+
+## Aplica una clase (o un loadout construido con LoadoutBuilder).
+## Se puede llamar despues de _ready: la arena lo usa para el jugador.
+## Rellena la vida y reinicia cooldowns.
+func setup_class(data: ClassData) -> void:
+	class_data = data
+	if display_name.is_empty():
+		display_name = data.display_name
+	if use_class_color:
+		body_color = data.body_color
+	movement.speed = data.move_speed
+	health.setup(data.max_health)
+	cooldowns.reset()
+	abilities.set_abilities(data.base_abilities)
+	_apply_visuals()
 
 
 func _process(_delta: float) -> void:
@@ -127,6 +135,13 @@ func take_damage(amount: int) -> void:
 	_play_hit_flash()
 
 
+func _apply_visuals() -> void:
+	if display_name.is_empty():
+		display_name = "Combatiente"
+	_body_shape.color = body_color
+	_facing_indicator.color = body_color.lightened(0.35)
+
+
 func _play_hit_flash() -> void:
 	if _flash_tween != null and _flash_tween.is_valid():
 		_flash_tween.kill()
@@ -143,8 +158,10 @@ func _on_health_changed(current: int, maximum: int) -> void:
 func _on_died() -> void:
 	movement.stop()
 	effects.clear_all()
-	set_physics_process(false)
 	set_marked(false)
+	# Los caidos no bloquean el paso. Diferido: puede ocurrir en plena fisica.
+	set_deferred("collision_layer", 0)
+	set_deferred("collision_mask", 0)
 	_facing_indicator.hide()
 	modulate = Color(0.4, 0.4, 0.45, 0.55)
 	died.emit(self)

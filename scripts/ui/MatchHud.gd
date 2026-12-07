@@ -3,10 +3,11 @@ extends CanvasLayer
 ## HUD de una partida: vida, marcador, cronometro, controles tactiles,
 ## cuenta atras, pausa y pantalla de resultados.
 ##
-## No conoce las reglas del combate: escucha las senales de los dos
-## combatientes que le pasa ArenaController y avisa con senales cuando el
-## jugador pide revancha, cambiar de personaje o salir. Tambien pone el
-## sonido de la partida (lanzamientos, golpes, muerte, musica).
+## No conoce las reglas del combate: ArenaController le pasa el jugador,
+## le registra cada enemigo que aparece y le dice a quien mostrar en el
+## panel derecho, que oleada va y el informe final. El HUD avisa con
+## senales cuando el jugador pide revancha, cambiar de personaje o salir.
+## Tambien pone el sonido de la partida (lanzamientos, golpes, musica).
 ##
 ## Procesa siempre (funciona con el arbol pausado), pero el joystick y la
 ## barra de habilidades son PAUSABLE: en pausa o en la cuenta atras no
@@ -22,17 +23,23 @@ enum State { IDLE, COUNTDOWN, PLAYING, PAUSED, FINISHED }
 const PLAYER_BAR_COLOR: Color = Color(0.29, 0.87, 0.5)
 const ENEMY_BAR_COLOR: Color = Color(0.95, 0.38, 0.42)
 const TOAST_SECONDS: float = 1.2
+const BANNER_SECONDS: float = 1.4
 const HINT_SECONDS: float = 6.0
 const COUNTDOWN_STEP_SECONDS: float = 0.7
 const ENEMY_SFX_DB: float = -4.0
 const HIT_VIBRATION_MS: int = 35
 const VICTORY_COLOR: Color = Color(0.45, 0.95, 0.6)
 const DEFEAT_COLOR: Color = Color(1.0, 0.45, 0.45)
+const XP_COLOR: Color = Color(0.65, 0.55, 1.0)
+const LOOT_COLOR: Color = Color(1.0, 0.82, 0.35)
 
 @onready var _safe_area: Control = %SafeArea
 @onready var _player_panel: HealthPanel = %PlayerPanel
 @onready var _enemy_panel: HealthPanel = %EnemyPanel
+@onready var _score_row: Control = %ScoreRow
 @onready var _score_label: Label = %ScoreLabel
+@onready var _wave_label: Label = %WaveLabel
+@onready var _banner_label: Label = %BannerLabel
 @onready var _timer_label: Label = %TimerLabel
 @onready var _pause_button: Button = %PauseButton
 @onready var _hint_label: Label = %HintLabel
@@ -54,12 +61,13 @@ const DEFEAT_COLOR: Color = Color(1.0, 0.45, 0.45)
 
 var _state: State = State.IDLE
 var _player: Combatant
-var _enemy: Combatant
 var _elapsed: float = 0.0
 var _damage_dealt: int = 0
 var _damage_taken: int = 0
 var _abilities_used: int = 0
+var _kills: int = 0
 var _toast_tween: Tween
+var _banner_tween: Tween
 
 
 func _ready() -> void:
@@ -70,6 +78,8 @@ func _ready() -> void:
 	_results_overlay.hide()
 	_countdown_label.text = ""
 	_toast_label.text = ""
+	_banner_label.text = ""
+	_wave_label.hide()
 	_hint_label.visible = bool(GameSettings.get_value(&"show_control_hints"))
 	_pause_button.pressed.connect(toggle_pause)
 	_resume_button.pressed.connect(toggle_pause)
@@ -115,24 +125,51 @@ func _notification(what: int) -> void:
 
 # ---------------------------------------------------------------- API
 
-## Conecta el HUD a los dos combatientes de la partida.
-func bind_match(player: Combatant, enemy: Combatant) -> void:
+## Conecta el HUD al jugador local.
+func bind_player(player: Combatant) -> void:
 	_player = player
-	_enemy = enemy
-	_player_panel.bind(player, PLAYER_BAR_COLOR)
-	_enemy_panel.bind(enemy, ENEMY_BAR_COLOR)
-
+	_player_panel.track(player, PLAYER_BAR_COLOR)
 	player.damaged.connect(_on_player_damaged)
-	enemy.damaged.connect(_on_enemy_damaged)
-	for combatant: Combatant in [player, enemy]:
-		combatant.died.connect(_on_combatant_died)
+	player.died.connect(_on_combatant_died)
 	player.abilities.ability_used.connect(_on_player_ability_used)
 	player.abilities.ability_failed.connect(_on_player_ability_failed)
-	enemy.abilities.ability_used.connect(func(ability: AbilityData) -> void:
-		SoundManager.play_ability_cast(ability, ENEMY_SFX_DB))
 	player.cooldowns.cooldown_finished.connect(func(_id: StringName) -> void:
 		if _state == State.PLAYING:
 			SoundManager.play_sfx(&"ability_ready", 0.0, -8.0))
+
+
+## Registra un enemigo recien aparecido (sonido y estadisticas).
+func register_enemy(enemy: Combatant) -> void:
+	enemy.damaged.connect(_on_enemy_damaged)
+	enemy.died.connect(_on_enemy_died)
+	enemy.abilities.ability_used.connect(func(ability: AbilityData) -> void:
+		SoundManager.play_ability_cast(ability, ENEMY_SFX_DB))
+
+
+## Enemigo que muestra el panel derecho (null = ninguno) y una linea
+## opcional encima (p. ej. "Oleada 2/3 · Enemigos: 3").
+func set_enemy_focus(enemy: Combatant, caption: String = "") -> void:
+	_enemy_panel.track(enemy, ENEMY_BAR_COLOR, caption)
+
+
+## Modo mazmorra: el marcador muestra la oleada en vez del duelo.
+func show_wave(current: int, total: int) -> void:
+	_score_row.hide()
+	_wave_label.show()
+	_wave_label.text = "OLEADA %d / %d" % [current, total]
+
+
+## Aviso grande y breve en el centro (inicio de duelo, oleadas...).
+func show_banner(text: String) -> void:
+	if _state == State.FINISHED:
+		return
+	_banner_label.text = text
+	_banner_label.modulate.a = 1.0
+	if _banner_tween != null and _banner_tween.is_valid():
+		_banner_tween.kill()
+	_banner_tween = create_tween()
+	_banner_tween.tween_interval(BANNER_SECONDS)
+	_banner_tween.tween_property(_banner_label, "modulate:a", 0.0, 0.4)
 
 
 ## Congela la arena y cuenta 3, 2, 1. Al terminar emite countdown_finished.
@@ -168,22 +205,26 @@ func toggle_pause() -> void:
 			SoundManager.set_music_ducked(false)
 
 
-## Pantalla final con estadisticas. El marcador de sesion ya debe estar
-## actualizado (GameState.report_match_result) antes de llamarla.
-func show_results(victory: bool) -> void:
+## Pantalla final. report es el de GameState.grant_match_rewards:
+## {"victory", "xp", "level", "levels_gained", "loot"}. El marcador de la
+## sesion ya debe estar actualizado antes de llamarla.
+func show_results(report: Dictionary, subtitle: String = "") -> void:
+	var victory: bool = report.get("victory", false)
 	_state = State.FINISHED
 	Engine.time_scale = 1.0
 	get_tree().paused = true
 	_pause_overlay.hide()
 	_options.close()
+	_banner_label.text = ""
 	_refresh_score()
 	SoundManager.stop_music(0.3)
 	SoundManager.play_sfx(&"victory" if victory else &"defeat", 0.0)
 
 	_result_title.text = "VICTORIA" if victory else "DERROTA"
 	_result_title.add_theme_color_override("font_color", VICTORY_COLOR if victory else DEFEAT_COLOR)
-	_result_subtitle.text = "Has vencido al bot." if victory else "El bot se lleva esta ronda."
-	_fill_stats()
+	_result_subtitle.text = subtitle
+	_result_subtitle.visible = not subtitle.is_empty()
+	_fill_stats(report)
 
 	_results_overlay.show()
 	_results_overlay.modulate.a = 0.0
@@ -231,6 +272,11 @@ func _on_enemy_damaged(amount: int) -> void:
 	SoundManager.play_sfx(&"hit", 0.1)
 
 
+func _on_enemy_died(_enemy: Combatant) -> void:
+	_kills += 1
+	SoundManager.play_sfx(&"death", 0.05, -3.0)
+
+
 func _on_combatant_died(_combatant: Combatant) -> void:
 	SoundManager.play_sfx(&"death", 0.0)
 
@@ -253,16 +299,22 @@ func _on_player_ability_failed(ability: AbilityData, reason: String) -> void:
 	_toast_tween.tween_property(_toast_label, "modulate:a", 0.0, TOAST_SECONDS * 0.4)
 
 
-func _fill_stats() -> void:
+func _fill_stats(report: Dictionary) -> void:
 	for child in _stats_grid.get_children():
 		child.queue_free()
 	var rows: Array[Array] = [
-		["Duración", _format_time(_elapsed)],
-		["Daño infligido", str(_damage_dealt)],
-		["Daño recibido", str(_damage_taken)],
-		["Habilidades usadas", str(_abilities_used)],
-		["Vida restante", "%d / %d" % [_player.health.current_health, _player.health.max_health]],
+		["Duración", _format_time(_elapsed), Color.WHITE],
+		["Daño infligido", str(_damage_dealt), Color.WHITE],
+		["Daño recibido", str(_damage_taken), Color.WHITE],
+		["Habilidades usadas", str(_abilities_used), Color.WHITE],
+		["Enemigos derrotados", str(_kills), Color.WHITE],
+		["Experiencia", "+%d XP" % int(report.get("xp", 0)), XP_COLOR],
 	]
+	if int(report.get("levels_gained", 0)) > 0:
+		rows.append(["¡Subes de nivel!", "Nivel %d" % int(report.get("level", 1)), XP_COLOR])
+	var loot := report.get("loot") as GearData
+	if loot != null:
+		rows.append(["Botín", loot.display_name, LOOT_COLOR])
 	for row in rows:
 		var name_label := Label.new()
 		name_label.text = row[0]
@@ -272,6 +324,7 @@ func _fill_stats() -> void:
 		var value_label := Label.new()
 		value_label.text = row[1]
 		value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		value_label.add_theme_color_override("font_color", row[2])
 		_stats_grid.add_child(value_label)
 
 

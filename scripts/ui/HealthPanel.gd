@@ -5,6 +5,8 @@ extends Control
 ## El rastro claro (ghost) se queda un instante donde estaba la vida y
 ## luego baja: deja leer cuanto dano entro en el ultimo golpe.
 ## mirrored = true lo dibuja hacia la izquierda (panel del rival).
+## Lee la vida en cada frame del combatiente que sigue (track), asi puede
+## cambiar de objetivo en mitad de una oleada sin reconectar senales.
 
 @export var mirrored: bool = false
 @export var fill_color: Color = Color(0.29, 0.87, 0.5)
@@ -16,6 +18,8 @@ const GHOST_HOLD_SECONDS: float = 0.4
 const GHOST_SPEED: float = 0.8
 const FLASH_SECONDS: float = 0.25
 
+var _combatant: Combatant
+var _caption: String = ""
 var _name: String = ""
 var _portrait_color: Color = Color.WHITE
 var _current: int = 0
@@ -32,20 +36,36 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
-func bind(combatant: Combatant, team_color: Color) -> void:
+## Sigue a un combatiente (null = sin objetivo: solo se ve el titulo).
+## caption es una linea extra opcional sobre el nombre (p. ej. la oleada).
+func track(combatant: Combatant, team_color: Color, caption: String = "") -> void:
+	fill_color = team_color
+	_caption = caption
+	if combatant == _combatant:
+		return
+	_combatant = combatant
+	if combatant == null:
+		_name = ""
+		return
 	_name = combatant.display_name
 	_portrait_color = combatant.body_color
-	fill_color = team_color
-	combatant.health.health_changed.connect(_on_health_changed)
 	_current = combatant.health.current_health
 	_maximum = maxi(combatant.health.max_health, 1)
 	_fraction = float(_current) / _maximum
 	_ghost = _fraction
-	queue_redraw()
+	_ghost_hold = 0.0
 
 
 func _process(delta: float) -> void:
 	_time += delta
+	if is_instance_valid(_combatant):
+		_name = _combatant.display_name
+		_portrait_color = _combatant.body_color
+		if _combatant.health.current_health != _current or _combatant.health.max_health != _maximum:
+			_on_health_changed(_combatant.health.current_health, _combatant.health.max_health)
+	elif _combatant != null:
+		_combatant = null
+		_name = ""
 	_hit_flash = maxf(_hit_flash - delta, 0.0)
 	_heal_flash = maxf(_heal_flash - delta, 0.0)
 	if _ghost_hold > 0.0:
@@ -61,6 +81,14 @@ func _draw() -> void:
 	var panel := get_theme_stylebox(&"panel", &"HudPanel")
 	if panel != null:
 		draw_style_box(panel, Rect2(Vector2.ZERO, size))
+	var caption_align := HORIZONTAL_ALIGNMENT_LEFT if not mirrored else HORIZONTAL_ALIGNMENT_RIGHT
+	if not _caption.is_empty():
+		draw_string_outline(font, Vector2(14.0, size.y + 22.0), _caption, caption_align, size.x - 28.0, 16, 5, Color(0, 0, 0, 0.8))
+		draw_string(font, Vector2(14.0, size.y + 22.0), _caption, caption_align, size.x - 28.0, 16, Color(1.0, 0.85, 0.5))
+	if _combatant == null:
+		var idle := "Sin objetivo"
+		draw_string(font, Vector2(0, h * 0.5 + 7.0), idle, HORIZONTAL_ALIGNMENT_CENTER, size.x, 18, Color(1, 1, 1, 0.45))
+		return
 
 	# Retrato: circulo del color del personaje con su inicial.
 	var portrait_radius := h * 0.36

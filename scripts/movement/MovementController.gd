@@ -11,6 +11,11 @@ extends Node
 
 signal destination_set(world_position: Vector2)
 signal destination_reached
+## Fin de una carga. reached = llego junto al objetivo.
+signal dash_finished(reached: bool)
+
+## Una carga que no llega en este tiempo se cancela (por ejemplo, un muro).
+const DASH_TIMEOUT_SECONDS: float = 0.7
 
 @export var speed: float = 260.0
 ## Distancia a la que se considera alcanzado el destino. Evita el temblor
@@ -23,6 +28,10 @@ var _body: CharacterBody2D
 var _destination: Vector2
 var _has_destination: bool = false
 var _direction: Vector2 = Vector2.ZERO
+var _dash_target: Node2D
+var _dash_speed: float = 0.0
+var _dash_stop_distance: float = 0.0
+var _dash_time_left: float = 0.0
 
 
 func _ready() -> void:
@@ -33,6 +42,9 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if is_dashing():
+		_process_dash(delta)
+		return
 	var desired_velocity := Vector2.ZERO
 	var max_speed := speed * _speed_multiplier()
 
@@ -70,7 +82,26 @@ func command_move_direction(direction: Vector2) -> void:
 		_has_destination = false
 
 
+## Carga a gran velocidad hasta quedar a stop_distance del objetivo.
+## Mientras dura, ignora el resto de ordenes de movimiento.
+func dash_to(target: Node2D, dash_speed: float, stop_distance: float) -> void:
+	if not _can_move() or target == null:
+		dash_finished.emit(false)
+		return
+	_dash_target = target
+	_dash_speed = dash_speed
+	_dash_stop_distance = stop_distance
+	_dash_time_left = DASH_TIMEOUT_SECONDS
+	_has_destination = false
+
+
+func is_dashing() -> bool:
+	return _dash_target != null
+
+
 func stop() -> void:
+	if is_dashing():
+		_end_dash(false)
 	_has_destination = false
 	_direction = Vector2.ZERO
 	if _body != null:
@@ -79,6 +110,25 @@ func stop() -> void:
 
 func has_destination() -> bool:
 	return _has_destination
+
+
+func _process_dash(delta: float) -> void:
+	_dash_time_left -= delta
+	if not is_instance_valid(_dash_target) or _dash_time_left <= 0.0:
+		_end_dash(false)
+		return
+	var to_target := _dash_target.global_position - _body.global_position
+	if to_target.length() <= _dash_stop_distance:
+		_end_dash(true)
+		return
+	_body.velocity = to_target.normalized() * _dash_speed
+	_body.move_and_slide()
+
+
+func _end_dash(reached: bool) -> void:
+	_dash_target = null
+	_body.velocity = Vector2.ZERO
+	dash_finished.emit(reached)
 
 
 func _can_move() -> bool:

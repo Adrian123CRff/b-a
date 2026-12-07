@@ -78,6 +78,7 @@ La plataforma principal es movil (horizontal); PC sirve para probar rapido.
 | `ability_1` | Q o 1 | Boton grande de la barra |
 | `ability_2` | E o 2 | Boton de la barra |
 | `ability_3` | R o 3 | Boton de la barra |
+| `ability_4` | F o 4 | Boton de la barra (se desbloquea en nivel 3) |
 | `ui_cancel` | Esc | Boton "Salir" |
 
 Botones de habilidad: toque corto = apuntado automatico al enemigo mas
@@ -89,6 +90,10 @@ controles tactiles siguen su propio indice de toque (multitouch), y
 descartan los eventos de raton emulados desde touch
 (`InputEvent.DEVICE_ID_EMULATION`) para no procesar un toque dos veces.
 
+Nunca uses como `class_name` un nombre que ya exista en Godot (por
+ejemplo `VirtualJoystick`, que es nativa desde 4.7): el proyecto no abre.
+Ante la duda, busca el nombre en la referencia de clases de la version.
+
 ## 7. Interfaz y audio
 
 - Textos y estilos vienen del tema global; en las escenas se usan
@@ -96,7 +101,7 @@ descartan los eventos de raton emulados desde touch
 - Cambios de pantalla siempre con `SceneRouter.goto()`.
 - Sonidos siempre con `SoundManager`; no crear AudioStreamPlayers sueltos.
   Sonido de habilidad = `audio/sfx/cast_<ability_id>.wav`.
-- Ver `docs/features/003-interfaz-y-audio.md`.
+- Ver `docs/features/004-interfaz-y-audio.md`.
 
 ## 8. Commits
 

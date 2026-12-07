@@ -9,7 +9,8 @@ const ROUTES: Dictionary[StringName, String] = {
 	&"main": "res://scenes/main/Main.tscn",
 	&"lobby": "res://scenes/lobby/Lobby.tscn",
 	&"character_select": "res://scenes/ui/CharacterSelect.tscn",
-	&"arena_test": "res://scenes/arena/ArenaTest.tscn",
+	&"character": "res://scenes/lobby/Character.tscn",
+	&"arena": "res://scenes/arena/ArenaTest.tscn",
 }
 
 

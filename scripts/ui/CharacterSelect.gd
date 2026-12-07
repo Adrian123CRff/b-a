@@ -1,9 +1,10 @@
 extends Control
-## Selector de personaje.
+## Selector de personaje y de modo.
 ##
-## Lista las clases de res://data/classes/ (GameState.get_available_classes),
-## muestra sus habilidades y guarda la eleccion en GameState antes de
-## entrar a la arena. Una clase nueva aparece aqui sin tocar este script.
+## Una tarjeta por clase de GameState.get_class_ids(), con su nivel; la
+## ficha muestra progreso, estadisticas y habilidades (bloqueadas segun
+## nivel). Los botones de abajo eligen modo (duelo PvP o mazmorra PvE)
+## y entran a la arena.
 
 const ICON_SIZE: float = 56.0
 const TARGETING_NAMES: Dictionary = {
@@ -19,6 +20,10 @@ const TARGETING_NAMES: Dictionary = {
 @onready var _ability_list: VBoxContainer = %AbilityList
 @onready var _back_button: Button = %BackButton
 @onready var _play_button: Button = %PlayButton
+@onready var _dungeon_button: Button = %DungeonButton
+@onready var _character_button: Button = %CharacterButton
+@onready var _xp_label: Label = %XpLabel
+@onready var _xp_bar: ProgressBar = %XpBar
 @onready var _details: Control = %Details
 
 var _group: ButtonGroup = ButtonGroup.new()
@@ -28,19 +33,28 @@ var _selected: ClassData
 func _ready() -> void:
 	SoundManager.play_music(&"menu")
 	_back_button.pressed.connect(_go_back)
-	_play_button.pressed.connect(_on_play_pressed)
+	_play_button.pressed.connect(_on_play_pressed.bind(GameState.GameMode.PVP_BOT))
+	_dungeon_button.pressed.connect(_on_play_pressed.bind(GameState.GameMode.PVE_DUNGEON))
+	_dungeon_button.text = "Mazmorra: %s" % GameState.DUNGEON.display_name
+	_character_button.pressed.connect(func() -> void: SceneRouter.goto(&"character"))
 
-	var classes := GameState.get_available_classes()
+	var classes: Array[ClassData] = []
+	for class_id in GameState.get_class_ids():
+		var class_data := GameState.get_class_data(class_id)
+		if class_data != null:
+			classes.append(class_data)
 	var initial: ClassCard = null
 	for data in classes:
 		var card := ClassCard.new()
 		card.class_data = data
+		card.level = GameState.get_level(data.id)
 		card.button_group = _group
 		card.pressed.connect(_select.bind(data))
 		_card_row.add_child(card)
 		if initial == null or data.id == GameState.selected_class_id:
 			initial = card
 	_play_button.disabled = classes.is_empty()
+	_dungeon_button.disabled = classes.is_empty()
 	if initial != null:
 		initial.button_pressed = true
 		_select(initial.class_data, false)
@@ -48,7 +62,7 @@ func _ready() -> void:
 			initial.grab_focus()
 	else:
 		_class_name.text = "No hay clases"
-		_class_role.text = "Añade un ClassData en res://data/classes/"
+		_class_role.text = "Registra una clase en GameState.CLASS_PATHS"
 
 
 func _notification(what: int) -> void:
@@ -64,22 +78,35 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _select(data: ClassData, animate: bool = true) -> void:
 	_selected = data
+	GameState.select_class(data.id)
+	var level := GameState.get_level(data.id)
 	_class_name.text = data.display_name
-	_class_role.text = data.role
+	_class_role.text = "%s. %s" % [data.role, data.description] if not data.description.is_empty() else data.role
 	_class_stats.text = "Vida %d   ·   Velocidad %d   ·   Dificultad %d/3" % [
 		data.max_health, roundi(data.move_speed), data.difficulty]
+	var xp_needed := GameState.get_xp_to_next(data.id)
+	if xp_needed > 0:
+		_xp_label.text = "Nivel %d   ·   %d / %d XP" % [level, GameState.get_xp(data.id), xp_needed]
+		_xp_bar.max_value = xp_needed
+		_xp_bar.value = GameState.get_xp(data.id)
+		_xp_bar.show()
+	else:
+		_xp_label.text = "Nivel %d   ·   nivel máximo" % level
+		_xp_bar.hide()
 	for child in _ability_list.get_children():
 		child.queue_free()
 	for ability in data.base_abilities:
 		if ability != null:
-			_ability_list.add_child(_make_ability_row(ability))
+			_ability_list.add_child(_make_ability_row(ability, ability.unlock_level > level))
 	if animate:
 		_details.modulate.a = 0.4
 		create_tween().tween_property(_details, "modulate:a", 1.0, 0.18)
 
 
-func _make_ability_row(ability: AbilityData) -> Control:
+func _make_ability_row(ability: AbilityData, locked: bool) -> Control:
 	var row := HBoxContainer.new()
+	if locked:
+		row.modulate = Color(1, 1, 1, 0.45)
 	row.add_theme_constant_override("separation", 14)
 
 	var icon := Control.new()
@@ -108,7 +135,7 @@ func _make_ability_row(ability: AbilityData) -> Control:
 	description.custom_minimum_size = Vector2(280, 0)
 	text.add_child(description)
 	var stats := Label.new()
-	stats.text = _ability_stats(ability)
+	stats.text = "Se desbloquea en nivel %d" % ability.unlock_level if locked else _ability_stats(ability)
 	stats.add_theme_font_size_override("font_size", 15)
 	stats.add_theme_color_override("font_color", Color(ability.vfx_color.lightened(0.45), 1.0))
 	text.add_child(stats)
@@ -133,8 +160,9 @@ func _go_back() -> void:
 	SceneRouter.goto(&"lobby")
 
 
-func _on_play_pressed() -> void:
+func _on_play_pressed(mode: int) -> void:
 	if _selected == null:
 		return
-	GameState.selected_class_id = _selected.id
-	SceneRouter.goto(&"arena_test")
+	GameState.select_class(_selected.id)
+	GameState.selected_mode = mode
+	SceneRouter.goto(&"arena")

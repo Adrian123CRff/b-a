@@ -7,9 +7,9 @@ extends Node
 ## capa que conoce teclado, raton o touch:
 ## - Movimiento: joystick virtual (movil) o move_* / WASD (PC).
 ## - Habilidades: barra tactil (toque = auto, arrastrar = apuntar) o
-##   acciones ability_1..3 (siempre apuntado automatico).
+##   acciones ability_1..4 (siempre apuntado automatico).
 
-const ABILITY_ACTIONS: Array[StringName] = [&"ability_1", &"ability_2", &"ability_3"]
+const ABILITY_ACTIONS: Array[StringName] = [&"ability_1", &"ability_2", &"ability_3", &"ability_4"]
 const NO_AIM: int = -1
 
 @export var combatant: Combatant

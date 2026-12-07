@@ -10,6 +10,8 @@ const CARD_SIZE: Vector2 = Vector2(220, 300)
 const MAX_DIFFICULTY: int = 3
 
 var class_data: ClassData
+## Nivel del jugador con esta clase (0 = no se muestra).
+var level: int = 0
 
 var _time: float = 0.0
 
@@ -52,6 +54,13 @@ func _draw() -> void:
 	draw_circle(body_top + Vector2(0, -16), 22.0, color)
 	draw_circle(body_top + Vector2(-7, -16), 3.5, Color.WHITE)
 	draw_circle(body_top + Vector2(7, -16), 3.5, Color.WHITE)
+
+	if level > 0:
+		var badge := Vector2(size.x - 34.0, 30.0)
+		draw_circle(badge, 20.0, Color(0.05, 0.05, 0.1, 0.85))
+		draw_arc(badge, 20.0, 0.0, TAU, 24, Color(1.0, 0.8, 0.3), 2.0, true)
+		draw_string(font, Vector2(badge.x - 20.0, badge.y + 7.0), str(level), HORIZONTAL_ALIGNMENT_CENTER, 40.0, 20, Color(1.0, 0.85, 0.4))
+		draw_string(font, Vector2(badge.x - 30.0, badge.y + 36.0), "nivel", HORIZONTAL_ALIGNMENT_CENTER, 60.0, 12, Color(1, 1, 1, 0.6))
 
 	# Textos
 	draw_string(font, Vector2(0, 228), class_data.display_name, HORIZONTAL_ALIGNMENT_CENTER, size.x, 24, Color.WHITE)

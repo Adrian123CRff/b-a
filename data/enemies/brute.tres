@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ClassData.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="a"]
+[ext_resource type="Resource" path="res://data/abilities/brute_smash.tres" id="a1"]
+[ext_resource type="Resource" path="res://data/abilities/brute_quake.tres" id="a2"]
+
+[resource]
+script = ExtResource("1")
+id = &"brute"
+display_name = "Bruto de la Cripta"
+role = "Jefe"
+description = ""
+difficulty = 2
+max_health = 240
+move_speed = 140.0
+body_color = Color(0.75, 0.4, 0.15, 1.0)
+base_abilities = Array[ExtResource("a")]([ExtResource("a1"), ExtResource("a2")])
+ai_preferred_distance = 60.0
+ai_aggression = 0.7
+xp_reward = 40

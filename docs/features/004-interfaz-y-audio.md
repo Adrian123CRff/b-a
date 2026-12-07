@@ -1,4 +1,4 @@
-# Feature 003 - Interfaz, menus y audio
+# Feature 004 - Interfaz, menus y audio
 
 Estado: IMPLEMENTADA. Probada sin pantalla con Godot 4.7.1
 (`tests/UiFlowSmokeTest.tscn`) y con capturas renderizadas; falta probarla

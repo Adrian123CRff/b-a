@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GearData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/GearData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"pve_iron_blade"
+display_name = "Hoja de Hierro"
+slot = 0
+mode = 1
+rarity = 0
+bonus_max_health = 0
+damage_multiplier = 1.08
+cooldown_multiplier = 1.0
+move_speed_multiplier = 1.0
