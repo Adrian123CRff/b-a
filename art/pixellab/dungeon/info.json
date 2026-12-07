@@ -1,0 +1,22 @@
+{
+  "theme": "Cripta oscura (primera zona de pelea), piedra gris azulada fria, luz de antorchas",
+  "generator": "PixelLab (cuenta nueva). Objetos: create_map_object, vista low top-down salvo la mancha (high top-down). Fondo transparente.",
+  "tileset": {
+    "files": {
+      "crypt_tileset.png": "Hoja Wang 4x4 (16 tiles) de 32x32: suelo de losas de cripta (lower, transitable) -> muro de ladrillo de piedra (upper, no transitable), transition_size 0.5",
+      "crypt_tileset_godot.png": "Misma hoja en la disposicion Godot 3x3 (768x256)",
+      "crypt_tileset_metadata.json": "Por tile: bounding_box (region en el atlas) y esquinas NW/NE/SW/SE lower/upper para autotiling"
+    },
+    "tile_size": [32, 32],
+    "sheet_size": [128, 128],
+    "pixellab_tileset_id": "61526997-1f58-41cf-ae83-971215d6500d",
+    "base_tile_ids": {"floor": "3d61057d-7f38-43c2-b65c-74eba89db0b3", "wall": "20b8a9d6-2202-4ed0-868c-9ae3a8ba88fd"}
+  },
+  "objects": {
+    "column.png": {"size": [32, 64], "what": "Columna de piedra de cripta", "pixellab_object_id": "63d52d37-74dc-4bb2-9a35-d4851f5fa370", "note": "sale algo mas clara/azulada que el suelo; se puede oscurecer con modulate en Godot"},
+    "brazier.png": {"size": [32, 64], "what": "Brasero de hierro con fuego", "pixellab_object_id": "ebfcedd2-5f86-4992-bdaf-6966a1bdd5ab"},
+    "soul_lantern.png": {"size": [32, 64], "what": "Farol de almas: llama verde en jaula de hierro sobre pedestal", "pixellab_object_id": "7a6645bd-259e-48b4-babd-d32bd2208c10"},
+    "bone_pile.png": {"size": [32, 32], "what": "Monton de huesos con calavera", "pixellab_object_id": "358522e2-da67-4909-a857-8e1be5747f7b"},
+    "blood_stain.png": {"size": [32, 32], "what": "Mancha de sangre (decal de suelo)", "pixellab_object_id": "bab7f4f1-84cd-4fb6-ba62-ed22e1f80340"}
+  }
+}

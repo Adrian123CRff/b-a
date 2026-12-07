@@ -70,6 +70,58 @@
       "fps_suggested": 10,
       "pixellab_animation_group_id": "38502aa5-829d-4a8e-b099-5ab20abd4d1c",
       "template": "v3 custom (action_description), sin plantilla de esqueleto, keep_first_frame=false"
+    },
+    "cast_bastion": {
+      "frames": 8,
+      "files": "ironveil_cast_bastion_0.png .. ironveil_cast_bastion_7.png",
+      "frame_size": [
+        88,
+        88
+      ],
+      "fps_suggested": 12,
+      "description": "planta el escudo en el suelo y se cubre",
+      "pixellab_job_id": "e85ccd55-1c0b-4b94-ade1-b28c91050f84",
+      "generator": "PixelLab animate_image (cuenta nueva) sobre ironveil_idle_0.png; el frame de entrada no se incluye; direccion east",
+      "loop": false
+    },
+    "cast_quake": {
+      "frames": 8,
+      "files": "ironveil_cast_quake_0.png .. ironveil_cast_quake_7.png",
+      "frame_size": [
+        88,
+        88
+      ],
+      "fps_suggested": 12,
+      "description": "salta y clava la espada en el suelo",
+      "pixellab_job_id": "6fb5e035-05af-49ef-87b8-9507aad21547",
+      "generator": "PixelLab animate_image (cuenta nueva) sobre ironveil_idle_0.png; el frame de entrada no se incluye; direccion east",
+      "loop": false
+    },
+    "dash": {
+      "frames": 8,
+      "files": "ironveil_dash_0.png .. ironveil_dash_7.png",
+      "frame_size": [
+        88,
+        88
+      ],
+      "fps_suggested": 12,
+      "description": "carrera/embestida en bucle",
+      "pixellab_job_id": "4974d5c7-eb60-40ee-82a7-853a4ee3fb42",
+      "generator": "PixelLab animate_image (cuenta nueva) sobre ironveil_idle_0.png; el frame de entrada no se incluye; direccion east",
+      "loop": true
+    },
+    "cast_charge": {
+      "frames": 6,
+      "files": "ironveil_cast_charge_0.png .. ironveil_cast_charge_5.png",
+      "frame_size": [
+        88,
+        88
+      ],
+      "fps_suggested": 12,
+      "description": "arranque de la carga",
+      "pixellab_job_id": "f30b27f4-7519-41f4-bb71-a1ac61d39060",
+      "generator": "PixelLab animate_image (cuenta nueva) sobre ironveil_idle_0.png; el frame de entrada no se incluye; direccion east",
+      "loop": false
     }
   }
 }

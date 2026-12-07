@@ -70,6 +70,58 @@
       "fps_suggested": 10,
       "pixellab_animation_group_id": "6f16b74c-634a-413e-be98-531d5d333e72",
       "template": "v3 custom (action_description), sin plantilla de esqueleto, keep_first_frame=false"
+    },
+    "cast_spin": {
+      "frames": 8,
+      "files": "shadowblade_cast_spin_0.png .. shadowblade_cast_spin_7.png",
+      "frame_size": [
+        88,
+        88
+      ],
+      "fps_suggested": 12,
+      "description": "giro con las dos dagas",
+      "pixellab_job_id": "dcb6f2dd-63e9-4b78-a2a3-90ac0c8654ae",
+      "generator": "PixelLab animate_image (cuenta nueva) sobre shadowblade_idle_0.png; el frame de entrada no se incluye; direccion east",
+      "loop": false
+    },
+    "dash": {
+      "frames": 6,
+      "files": "shadowblade_dash_0.png .. shadowblade_dash_5.png",
+      "frame_size": [
+        88,
+        88
+      ],
+      "fps_suggested": 12,
+      "description": "carrera/embestida en bucle",
+      "pixellab_job_id": "93e0f6c0-9b5a-4406-baba-8d5dfc13c5e9",
+      "generator": "PixelLab animate_image (cuenta nueva) sobre shadowblade_idle_0.png; el frame de entrada no se incluye; direccion east",
+      "loop": true
+    },
+    "cast_lunge": {
+      "frames": 8,
+      "files": "shadowblade_cast_lunge_0.png .. shadowblade_cast_lunge_7.png",
+      "frame_size": [
+        88,
+        88
+      ],
+      "fps_suggested": 12,
+      "description": "salto hacia delante con las dagas",
+      "pixellab_job_id": "58dafc6b-58b7-44c7-85de-efaf9d03722c",
+      "generator": "PixelLab animate_image (cuenta nueva) sobre shadowblade_idle_0.png; el frame de entrada no se incluye; direccion east",
+      "loop": false
+    },
+    "cast_buff": {
+      "frames": 6,
+      "files": "shadowblade_cast_buff_0.png .. shadowblade_cast_buff_5.png",
+      "frame_size": [
+        88,
+        88
+      ],
+      "fps_suggested": 12,
+      "description": "cruza las dagas, aura roja",
+      "pixellab_job_id": "5950f2b4-3c93-4883-bbc3-0630040f619d",
+      "generator": "PixelLab animate_image (cuenta nueva) sobre shadowblade_idle_0.png; el frame de entrada no se incluye; direccion east",
+      "loop": false
     }
   }
 }

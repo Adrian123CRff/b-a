@@ -70,6 +70,45 @@
       "fps_suggested": 10,
       "pixellab_animation_group_id": "e25d888a-59a7-4f4b-91ff-c9b083765dfb",
       "template": "v3 custom (action_description), sin plantilla de esqueleto, keep_first_frame=false"
+    },
+    "cast_nova": {
+      "frames": 8,
+      "files": "shadow_mage_cast_nova_0.png .. shadow_mage_cast_nova_7.png",
+      "frame_size": [
+        84,
+        84
+      ],
+      "fps_suggested": 12,
+      "description": "alza el baston y lo clava en el suelo, estallido de sombra",
+      "pixellab_job_id": "1e8ab3f7-0436-4763-8a05-83a794ef7afa",
+      "generator": "PixelLab animate_image (cuenta nueva) sobre shadow_mage_idle_0.png; el frame de entrada no se incluye; direccion east",
+      "loop": false
+    },
+    "cast_mark": {
+      "frames": 8,
+      "files": "shadow_mage_cast_mark_0.png .. shadow_mage_cast_mark_7.png",
+      "frame_size": [
+        84,
+        84
+      ],
+      "fps_suggested": 12,
+      "description": "traza una runa violeta en el aire con la mano libre",
+      "pixellab_job_id": "9b4b974e-1f88-451c-a81b-be5ade528640",
+      "generator": "PixelLab animate_image (cuenta nueva) sobre shadow_mage_idle_0.png; el frame de entrada no se incluye; direccion east",
+      "loop": false
+    },
+    "cast_veil": {
+      "frames": 8,
+      "files": "shadow_mage_cast_veil_0.png .. shadow_mage_cast_veil_7.png",
+      "frame_size": [
+        84,
+        84
+      ],
+      "fps_suggested": 12,
+      "description": "las sombras lo envuelven",
+      "pixellab_job_id": "51854ce8-90eb-45b6-a30d-05b7151aeb8d",
+      "generator": "PixelLab animate_image (cuenta nueva) sobre shadow_mage_idle_0.png; el frame de entrada no se incluye; direccion east",
+      "loop": false
     }
   }
 }

@@ -70,6 +70,45 @@
       "fps_suggested": 10,
       "pixellab_animation_group_id": "65b397b1-f9dc-45ea-94c8-1a1be2c57fb7",
       "template": "v3 custom (action_description), sin plantilla de esqueleto, keep_first_frame=false"
+    },
+    "cast_bind": {
+      "frames": 8,
+      "files": "veilbinder_cast_bind_0.png .. veilbinder_cast_bind_7.png",
+      "frame_size": [
+        88,
+        88
+      ],
+      "fps_suggested": 12,
+      "description": "abre las manos y tensa hilos de luz cian",
+      "pixellab_job_id": "bb36698f-f03e-4c10-90e4-6410e68d310b",
+      "generator": "PixelLab animate_image (cuenta nueva) sobre veilbinder_idle_0.png; el frame de entrada no se incluye; direccion east",
+      "loop": false
+    },
+    "cast_weave": {
+      "frames": 8,
+      "files": "veilbinder_cast_weave_0.png .. veilbinder_cast_weave_7.png",
+      "frame_size": [
+        88,
+        88
+      ],
+      "fps_suggested": 12,
+      "description": "el grimorio brilla y lo rodean hilos",
+      "pixellab_job_id": "d882b870-d5d0-4f5a-a0c2-bd771e70a280",
+      "generator": "PixelLab animate_image (cuenta nueva) sobre veilbinder_idle_0.png; el frame de entrada no se incluye; direccion east",
+      "loop": true
+    },
+    "cast_rupture": {
+      "frames": 8,
+      "files": "veilbinder_cast_rupture_0.png .. veilbinder_cast_rupture_7.png",
+      "frame_size": [
+        88,
+        88
+      ],
+      "fps_suggested": 12,
+      "description": "empuja las dos manos, estallido violeta",
+      "pixellab_job_id": "065c59d5-5f53-4165-8935-cec8ce590ed8",
+      "generator": "PixelLab animate_image (cuenta nueva) sobre veilbinder_idle_0.png; el frame de entrada no se incluye; direccion east",
+      "loop": false
     }
   }
 }

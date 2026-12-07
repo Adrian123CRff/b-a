@@ -70,6 +70,45 @@
       "fps_suggested": 10,
       "pixellab_animation_group_id": "5d18060b-d746-4b8d-9cb6-fc287ee4ed23",
       "template": "v3 custom (action_description), sin plantilla de esqueleto, keep_first_frame=false"
+    },
+    "cast_prayer": {
+      "frames": 8,
+      "files": "dawnkeeper_cast_prayer_0.png .. dawnkeeper_cast_prayer_7.png",
+      "frame_size": [
+        84,
+        84
+      ],
+      "fps_suggested": 12,
+      "description": "alza la maza al cielo, luz dorada",
+      "pixellab_job_id": "637a5c3e-0675-42a9-99d3-97512c4666e4",
+      "generator": "PixelLab animate_image (cuenta nueva) sobre dawnkeeper_idle_0.png; el frame de entrada no se incluye; direccion east",
+      "loop": false
+    },
+    "cast_shield": {
+      "frames": 6,
+      "files": "dawnkeeper_cast_shield_0.png .. dawnkeeper_cast_shield_5.png",
+      "frame_size": [
+        84,
+        84
+      ],
+      "fps_suggested": 12,
+      "description": "escudo al frente con destello",
+      "pixellab_job_id": "ebb30293-a20c-4f09-8e72-66b4f8b8302d",
+      "generator": "PixelLab animate_image (cuenta nueva) sobre dawnkeeper_idle_0.png; el frame de entrada no se incluye; direccion east",
+      "loop": false
+    },
+    "cast_seal": {
+      "frames": 8,
+      "files": "dawnkeeper_cast_seal_0.png .. dawnkeeper_cast_seal_7.png",
+      "frame_size": [
+        84,
+        84
+      ],
+      "fps_suggested": 12,
+      "description": "golpea el suelo con la maza, anillo de luz",
+      "pixellab_job_id": "4e18529c-3d34-47bb-bb49-5746226a324e",
+      "generator": "PixelLab animate_image (cuenta nueva) sobre dawnkeeper_idle_0.png; el frame de entrada no se incluye; direccion east",
+      "loop": false
     }
   }
 }
