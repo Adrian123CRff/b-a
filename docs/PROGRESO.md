@@ -3,6 +3,15 @@
 Seguimiento del plan en `PLAN_DESARROLLO_NEXUS_ARENA.md`.
 Una fase solo se marca completa cuando cumple su criterio de terminado.
 
+## GDD oficial v1.1 (2026-12-07)
+
+- [x] GDD en `docs/GDD_Nexus_Arena_v1.1.pdf` y en texto `docs/GDD.md`.
+- [x] Diferencias con el proyecto en `docs/ALINEACION_GDD.md`.
+- [x] Las 5 clases base jugables (feature 007: Dawnkeeper, Shadowblade, Veilbinder nuevas).
+- [x] Formato de arte 64x80 del GDD soportado en todo el juego.
+- [ ] Sprites de PixelLab de las 5 clases base (importador listo).
+- [ ] Nivel maximo 20, Ultimate, talentos en 3 ramas, encantamientos.
+
 ## Fase 0 - Preparacion del Proyecto  [COMPLETA]
 
 - [x] Proyecto Godot 4.7 con GDScript.

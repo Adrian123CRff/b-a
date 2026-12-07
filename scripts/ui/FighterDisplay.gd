@@ -10,7 +10,6 @@ extends Control
 
 signal tapped
 
-const FEET_ROW: float = 44.0
 
 @export var frames: SpriteFrames:
 	set(value):
@@ -99,10 +98,14 @@ func _refresh() -> void:
 func _place_sprite() -> void:
 	if _sprite == null:
 		return
-	var frame_height := 48.0
-	if frames != null and frames.has_animation(&"idle") and frames.get_frame_count(&"idle") > 0:
-		frame_height = frames.get_frame_texture(&"idle", 0).get_height()
-	_sprite.position = feet_position() - Vector2(0, (FEET_ROW - frame_height * 0.5) * pixel_scale)
+	var frame_height := CharacterVisual.frames_height(frames)
+	# El arte 64x80 del GDD es mas alto: se baja la escala para que ocupe
+	# lo mismo que el antiguo (64x48) en la pantalla.
+	var display_scale := pixel_scale
+	if frame_height > CharacterVisual.TALL_FRAME_MIN:
+		display_scale = maxf(1.0, roundf(pixel_scale * 0.8))
+	_sprite.scale = Vector2.ONE * display_scale
+	_sprite.position = feet_position() - Vector2(0, (CharacterVisual.feet_row(frame_height) - frame_height * 0.5) * display_scale)
 
 
 func _on_animation_finished() -> void:

@@ -30,6 +30,9 @@ const ENEMY_BAR_COLOR: Color = Color(0.92, 0.35, 0.38)
 @export var use_class_color: bool = true
 
 var current_target: Combatant
+## Del origen (pies) al centro del cuerpo. CharacterVisual lo sube con
+## el arte 64x80 del GDD, que es mas alto.
+var aim_offset: Vector2 = BODY_CENTER_OFFSET
 
 ## Direccion a la que mira. Se conserva al detenerse para que el
 ## personaje no vuelva a una orientacion neutra al soltar la orden.
@@ -101,7 +104,7 @@ func is_enemy(other: Combatant) -> bool:
 
 
 func get_aim_point() -> Vector2:
-	return global_position + BODY_CENTER_OFFSET
+	return global_position + aim_offset
 
 
 func set_target(target: Combatant) -> void:
@@ -128,10 +131,22 @@ func face_towards(world_point: Vector2) -> void:
 		_facing = direction.normalized()
 
 
+## Dano de una habilidad de este combatiente tras sus buffs/debuffs.
+func outgoing_damage(base: int) -> int:
+	if base <= 0:
+		return 0
+	return maxi(1, roundi(base * effects.get_damage_dealt_multiplier()))
+
+
 func take_damage(amount: int) -> void:
 	if amount <= 0 or not is_alive():
 		return
 	var final_amount := roundi(amount * effects.get_damage_taken_multiplier())
+	final_amount = effects.absorb(final_amount)
+	if final_amount <= 0:
+		# Todo lo paro un escudo: destello sin perder vida ni numero de dano.
+		_play_hit_flash()
+		return
 	health.take_damage(final_amount)
 	damaged.emit(final_amount)
 	_play_hit_flash()

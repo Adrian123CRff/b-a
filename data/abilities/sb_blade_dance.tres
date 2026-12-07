@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://art/vfx/gdd/crimson_whirl_blast_frames.tres" id="v_impact_frames"]
+
+[resource]
+script = ExtResource("1")
+id = &"sb_blade_dance"
+display_name = "Danza de Cuchillas"
+description = "Gira con las dos dagas: 26 de dano alrededor."
+hotkey_label = "R"
+targeting = 0
+cast_range = 0.0
+cooldown = 8.0
+damage = 26
+heal = 0
+area_radius = 105.0
+impact_delay = 0.0
+projectile_speed = 0.0
+dash_to_target = false
+dash_speed = 950.0
+unlock_level = 1
+vfx_color = Color(0.9, 0.22, 0.3, 1.0)
+cast_animation = &"cast_spin"
+impact_frames = ExtResource("v_impact_frames")

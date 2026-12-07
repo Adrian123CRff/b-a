@@ -103,13 +103,16 @@ func _try_cast(index: int, manual: bool, world_point: Vector2) -> bool:
 			else:
 				if ability.status_effect != null:
 					_owner.effects.apply(ability.status_effect)
-			if ability.heal > 0:
-				_owner.health.heal(ability.heal)
 	return true
 
 
 func _commit(ability: AbilityData) -> void:
 	_owner.cooldowns.start(ability.id, ability.cooldown)
+	# Curacion y efecto propio se aplican al lanzar, sea cual sea el apuntado.
+	if ability.self_effect != null:
+		_owner.effects.apply(ability.self_effect)
+	if ability.heal > 0:
+		_owner.health.heal(ability.heal)
 	ability_used.emit(ability)
 
 
@@ -221,7 +224,7 @@ func _apply_to_enemy(ability: AbilityData, target: Combatant) -> void:
 	if ability.status_effect != null:
 		target.effects.apply(ability.status_effect)
 	if ability.damage > 0:
-		target.take_damage(ability.damage)
+		target.take_damage(_owner.outgoing_damage(ability.damage))
 
 
 func _spawn_projectile(ability: AbilityData, target: Combatant) -> void:

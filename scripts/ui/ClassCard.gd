@@ -28,7 +28,6 @@ func _ready() -> void:
 
 ## Escala del retrato y fila de los pies en el frame (ver CharacterVisual).
 const PORTRAIT_SCALE: float = 3.0
-const PORTRAIT_FEET_ROW: float = 44.0
 
 
 func _setup_sprite() -> void:
@@ -37,12 +36,9 @@ func _setup_sprite() -> void:
 	_sprite = AnimatedSprite2D.new()
 	_sprite.sprite_frames = class_data.sprite_frames
 	_sprite.scale = Vector2.ONE * PORTRAIT_SCALE
-	var frame_height := 48.0
-	var texture := class_data.sprite_frames.get_frame_texture(&"idle", 0)
-	if texture != null:
-		frame_height = texture.get_height()
+	var frame_height := CharacterVisual.frames_height(class_data.sprite_frames)
 	var feet := Vector2(CARD_SIZE.x * 0.5, 118.0 + 62.0)
-	_sprite.position = feet - Vector2(0, (PORTRAIT_FEET_ROW - frame_height * 0.5) * PORTRAIT_SCALE)
+	_sprite.position = feet - Vector2(0, (CharacterVisual.feet_row(frame_height) - frame_height * 0.5) * PORTRAIT_SCALE)
 	add_child(_sprite)
 	_sprite.play(&"idle")
 	queue_redraw()

@@ -71,7 +71,7 @@ func _detonate() -> void:
 		if ability.status_effect != null:
 			combatant.effects.apply(ability.status_effect)
 		if ability.damage > 0:
-			combatant.take_damage(ability.damage)
+			combatant.take_damage(source.outgoing_damage(ability.damage))
 
 
 func _vfx_scale() -> float:

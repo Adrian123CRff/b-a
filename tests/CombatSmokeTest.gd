@@ -11,6 +11,9 @@ const SHADOW_MAGE: ClassData = preload("res://data/classes/shadow_mage.tres")
 const DECAY: StatusEffectData = preload("res://data/effects/decay.tres")
 const BASTION_EFFECT: StatusEffectData = preload("res://data/effects/bastion.tres")
 const IRONVEIL: ClassData = preload("res://data/classes/ironveil.tres")
+const DAWNKEEPER: ClassData = preload("res://data/classes/dawnkeeper.tres")
+const SHADOWBLADE: ClassData = preload("res://data/classes/shadowblade.tres")
+const VEILBINDER: ClassData = preload("res://data/classes/veilbinder.tres")
 const PROGRESSION: ProgressionData = preload("res://data/progression/progression.tres")
 const PVP_RULES: PvpRulesData = preload("res://data/rules/pvp_rules.tres")
 const CHAMPION_CROWN: GearData = preload("res://data/gear/pvp_champion_crown.tres")
@@ -35,6 +38,7 @@ func _ready() -> void:
 	await _test_ground_ability()
 	await _test_status_effects()
 	await _test_dash_and_self_area()
+	await _test_gdd_classes()
 	_test_loadout_builder()
 	_test_progression()
 	_test_rewards()
@@ -213,6 +217,75 @@ func _test_dash_and_self_area() -> void:
 	_check(tank.health.current_health == before - 10, "el area propia no golpea al lanzador")
 	tank.queue_free()
 	enemy.queue_free()
+
+
+func _test_gdd_classes() -> void:
+	print("Clases base del GDD (Dawnkeeper, Shadowblade, Veilbinder):")
+	for data: ClassData in [DAWNKEEPER, SHADOWBLADE, VEILBINDER]:
+		_check(data.base_abilities.size() == 4, "%s tiene 4 habilidades" % data.display_name)
+		_check(data.sprite_frames != null and data.sprite_frames.has_animation(&"idle"), "%s tiene sprites" % data.display_name)
+		var tall := CharacterVisual.frames_height(data.sprite_frames)
+		_check(tall == 80.0, "%s usa frames 64x80 del GDD" % data.display_name)
+		for ability in data.base_abilities:
+			_check(data.sprite_frames.has_animation(ability.cast_animation),
+					"%s tiene la animacion %s" % [data.display_name, ability.cast_animation])
+
+	# Dawnkeeper: escudo que absorbe y curacion al lanzar.
+	var healer: Combatant = await _spawn(Combatant.Team.PLAYER, DAWNKEEPER)
+	var dummy: Combatant = await _spawn(Combatant.Team.ENEMY, null)
+	healer.global_position = Vector2.ZERO
+	dummy.global_position = Vector2(200, 0)
+	healer.health.take_damage(30)
+	var hp := healer.health.current_health
+	_check(healer.abilities.use_ability(1), "Egida Solar se lanza")
+	_check(healer.effects.get_shield() == 35, "Egida Solar da 35 de escudo")
+	healer.take_damage(20)
+	_check(healer.health.current_health == hp and healer.effects.get_shield() == 15, "el escudo absorbe el dano")
+	healer.take_damage(25)
+	_check(healer.health.current_health == hp - 10, "el dano sobrante atraviesa el escudo")
+	_check(healer.effects.get_shield() == 0 and not healer.effects.has_effect(&"aegis"), "el escudo agotado se rompe")
+	hp = healer.health.current_health
+	_check(healer.abilities.use_ability(0), "Lanza de Alba se lanza")
+	_check(healer.health.current_health == hp + 4, "Lanza de Alba cura al lanzador")
+	hp = healer.health.current_health
+	healer.abilities.use_ability(3)
+	_check(healer.health.current_health == mini(hp + 20, healer.health.max_health), "Plegaria de Aurora cura 20 al instante")
+	_check(healer.effects.has_effect(&"renewal"), "Plegaria deja curacion en el tiempo")
+	healer.health.take_damage(40)
+	hp = healer.health.current_health
+	await get_tree().create_timer(1.1).timeout
+	_check(healer.health.current_health > hp, "Renacer cura por segundo")
+	healer.queue_free()
+	dummy.queue_free()
+
+	# Shadowblade: Filo Nocturno sube el dano infligido.
+	var blade: Combatant = await _spawn(Combatant.Team.PLAYER, SHADOWBLADE)
+	var target: Combatant = await _spawn(Combatant.Team.ENEMY, null)
+	blade.global_position = Vector2.ZERO
+	target.global_position = Vector2(60, 0)
+	var cut := blade.abilities.get_ability(0)
+	_check(blade.abilities.use_ability(0), "Tajo Umbrio golpea cuerpo a cuerpo")
+	_check(target.health.current_health == 100 - cut.damage, "Tajo Umbrio hace su dano base")
+	_check(blade.abilities.use_ability(3), "Filo Nocturno se lanza")
+	var before := target.health.current_health
+	await get_tree().create_timer(cut.cooldown + 0.05).timeout
+	blade.abilities.use_ability(0)
+	_check(target.health.current_health == before - roundi(cut.damage * 1.4), "Filo Nocturno: +40% de dano")
+	blade.queue_free()
+	target.queue_free()
+
+	# Veilbinder: Desgaste baja el dano que inflige el enemigo.
+	var binder: Combatant = await _spawn(Combatant.Team.PLAYER, VEILBINDER)
+	var foe: Combatant = await _spawn(Combatant.Team.ENEMY, null)
+	foe.effects.apply(load("res://data/effects/sapped.tres"))
+	_check(foe.outgoing_damage(20) == 16, "Desgaste: el enemigo inflige -20%")
+	_check(binder.abilities.use_ability(2), "Trama de Poder se lanza")
+	_check(binder.outgoing_damage(20) == 25, "Trama de Poder: +25% de dano")
+	var bhp := binder.health.current_health
+	binder.take_damage(20)
+	_check(binder.health.current_health == bhp - 17, "Trama de Poder: -15% de dano recibido")
+	binder.queue_free()
+	foe.queue_free()
 
 
 func _test_loadout_builder() -> void:

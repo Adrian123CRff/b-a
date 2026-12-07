@@ -26,6 +26,10 @@ enum Targeting { SELF, TARGET, GROUND }
 @export var dash_to_target: bool = false
 @export var dash_speed: float = 950.0
 @export var status_effect: StatusEffectData
+## Efecto que se aplica al LANZADOR al usar la habilidad, ademas de
+## status_effect (que va al objetivo). Sirve para kits hibridos: golpear y
+## reforzarse a la vez.
+@export var self_effect: StatusEffectData
 @export var unlock_level: int = 1
 @export var vfx_color: Color = Color(0.55, 0.3, 0.9)
 

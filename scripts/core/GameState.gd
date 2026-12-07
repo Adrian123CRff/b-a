@@ -17,6 +17,9 @@ const SAVE_VERSION: int = 1
 const CLASS_PATHS: Dictionary[StringName, String] = {
 	&"shadow_mage": "res://data/classes/shadow_mage.tres",
 	&"ironveil": "res://data/classes/ironveil.tres",
+	&"dawnkeeper": "res://data/classes/dawnkeeper.tres",
+	&"shadowblade": "res://data/classes/shadowblade.tres",
+	&"veilbinder": "res://data/classes/veilbinder.tres",
 	&"rogue_human": "res://data/classes/rogue_human.tres",
 	&"rogue_undead": "res://data/classes/rogue_undead.tres",
 	&"hunter_human": "res://data/classes/hunter_human.tres",

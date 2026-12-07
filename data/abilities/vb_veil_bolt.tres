@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/sapped.tres" id="2"]
+[ext_resource type="SpriteFrames" path="res://art/vfx/gdd/veil_bolt_projectile_frames.tres" id="v_projectile_frames"]
+[ext_resource type="SpriteFrames" path="res://art/vfx/gdd/veil_impact_frames.tres" id="v_impact_frames"]
+
+[resource]
+script = ExtResource("1")
+id = &"vb_veil_bolt"
+display_name = "Hilo del Velo"
+description = "Proyectil que dana y debilita: el enemigo inflige -20% de dano 3 s."
+hotkey_label = "Q"
+targeting = 1
+cast_range = 440.0
+cooldown = 1.1
+damage = 11
+heal = 0
+area_radius = 0.0
+impact_delay = 0.0
+projectile_speed = 760.0
+dash_to_target = false
+dash_speed = 950.0
+status_effect = ExtResource("2")
+unlock_level = 1
+vfx_color = Color(0.36, 0.92, 0.88, 1.0)
+cast_animation = &"attack"
+projectile_frames = ExtResource("v_projectile_frames")
+impact_frames = ExtResource("v_impact_frames")

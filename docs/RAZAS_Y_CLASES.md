@@ -3,6 +3,15 @@
 Documento vivo. Define como se combinan razas y clases y el kit de cada
 combinacion jugable. Los numeros viven en `data/` (aqui son referencia).
 
+## 0. Clases base del GDD (sin raza)
+
+El GDD v1.1 (`docs/GDD.md`) define 5 clases base: **Ironveil, Dawnkeeper,
+Shadowblade, Shadow Mage y Veilbinder**. Son los heroes base del roster y
+no tienen raza. Sus kits estan en `docs/features/007-clases-base-gdd.md`
+(Dawnkeeper, Shadowblade, Veilbinder) y `docs/features/004` (Shadow Mage,
+Ironveil). Picaro y Cazador, con razas, son clases extra del proyecto
+que el GDD no menciona (ver `docs/ALINEACION_GDD.md`).
+
 ## 1. Regla de diseno
 
 **Una clase es un arquetipo; la raza decide su kit.** Un Picaro Humano y
