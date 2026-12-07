@@ -13,7 +13,7 @@ const ABILITY_ACTIONS: Array[StringName] = [&"ability_1", &"ability_2", &"abilit
 const NO_AIM: int = -1
 
 @export var combatant: Combatant
-@export var joystick: VirtualJoystick
+@export var joystick: ThumbJoystick
 @export var ability_bar: AbilityBar
 @export var aim_indicator: AimIndicator
 

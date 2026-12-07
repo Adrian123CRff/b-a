@@ -1,4 +1,4 @@
-class_name VirtualJoystick
+class_name ThumbJoystick
 extends Control
 ## Joystick flotante para el pulgar izquierdo.
 ##

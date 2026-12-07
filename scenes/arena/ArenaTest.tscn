@@ -6,7 +6,7 @@
 [ext_resource type="Script" path="res://scripts/core/InputRouter.gd" id="4_input"]
 [ext_resource type="Resource" path="res://data/classes/shadow_mage.tres" id="5_class"]
 [ext_resource type="Script" path="res://scripts/ui/AbilityBar.gd" id="6_ability_bar"]
-[ext_resource type="Script" path="res://scripts/ui/VirtualJoystick.gd" id="7_joystick"]
+[ext_resource type="Script" path="res://scripts/ui/ThumbJoystick.gd" id="7_joystick"]
 [ext_resource type="Script" path="res://scripts/ai/SimpleBotController.gd" id="8_bot"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
