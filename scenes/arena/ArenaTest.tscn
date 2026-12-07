@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/ArenaController.gd" id="1_arena"]
 [ext_resource type="PackedScene" path="res://scenes/characters/Combatant.tscn" id="2_combatant"]
@@ -8,18 +8,8 @@
 [ext_resource type="Script" path="res://scripts/ui/AbilityBar.gd" id="6_ability_bar"]
 [ext_resource type="Script" path="res://scripts/ui/ThumbJoystick.gd" id="7_joystick"]
 [ext_resource type="Script" path="res://scripts/ai/SimpleBotController.gd" id="8_bot"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
-size = Vector2(1064, 24)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom"]
-size = Vector2(1064, 24)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_left"]
-size = Vector2(24, 608)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_right"]
-size = Vector2(24, 608)
+[ext_resource type="PackedScene" path="res://scenes/arena/ArenaMap.tscn" id="9_map"]
+[ext_resource type="Script" path="res://scripts/arena/ArenaCamera.gd" id="10_camera"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
 bg_color = Color(0.05, 0.05, 0.08, 0.85)
@@ -45,31 +35,8 @@ corner_radius_bottom_left = 4
 [node name="ArenaTest" type="Node2D"]
 script = ExtResource("1_arena")
 
-[node name="Floor" type="ColorRect" parent="."]
-offset_left = 120.0
-offset_top = 80.0
-offset_right = 1160.0
-offset_bottom = 640.0
-mouse_filter = 2
-color = Color(0.137255, 0.145098, 0.192157, 1)
-
-[node name="Walls" type="StaticBody2D" parent="."]
-
-[node name="Top" type="CollisionShape2D" parent="Walls"]
-position = Vector2(640, 68)
-shape = SubResource("RectangleShape2D_top")
-
-[node name="Bottom" type="CollisionShape2D" parent="Walls"]
-position = Vector2(640, 652)
-shape = SubResource("RectangleShape2D_bottom")
-
-[node name="Left" type="CollisionShape2D" parent="Walls"]
-position = Vector2(108, 360)
-shape = SubResource("RectangleShape2D_left")
-
-[node name="Right" type="CollisionShape2D" parent="Walls"]
-position = Vector2(1172, 360)
-shape = SubResource("RectangleShape2D_right")
+[node name="Map" parent="." instance=ExtResource("9_map")]
+unique_name_in_owner = true
 
 [node name="AimIndicator" type="Node2D" parent="."]
 unique_name_in_owner = true
@@ -89,6 +56,13 @@ display_name = "Bot"
 body_color = Color(0.898039, 0.352941, 0.380392, 1)
 class_data = ExtResource("5_class")
 use_class_color = false
+
+[node name="Camera" type="Camera2D" parent="." node_paths=PackedStringArray("target", "focus", "map")]
+unique_name_in_owner = true
+script = ExtResource("10_camera")
+target = NodePath("../Player")
+focus = NodePath("../Bot")
+map = NodePath("../Map")
 
 [node name="Effects" type="Node2D" parent="."]
 unique_name_in_owner = true

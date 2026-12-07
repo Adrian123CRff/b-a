@@ -13,6 +13,10 @@ enum MatchResult { NONE, VICTORY, DEFEAT }
 ## exista el selector de clase (Fase 3).
 var selected_class_id: StringName = &"shadow_mage"
 
+## Id de la arena elegida. Debe coincidir con un recurso de
+## res://data/arenas/ (ver ArenaMap.list_arena_ids()).
+var selected_arena_id: StringName = &"foso_del_nexo"
+
 ## Resultado de la ultima partida. El lobby lo consume al volver de la arena.
 var last_match_result: MatchResult = MatchResult.NONE
 

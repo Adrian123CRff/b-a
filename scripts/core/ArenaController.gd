@@ -12,6 +12,8 @@ const TOAST_SECONDS: float = 1.2
 const PLAYER_DAMAGE_COLOR: Color = Color(1.0, 0.45, 0.45)
 const ENEMY_DAMAGE_COLOR: Color = Color(1.0, 0.9, 0.45)
 
+@onready var _map: ArenaMap = %Map
+@onready var _camera: ArenaCamera = %Camera
 @onready var _player: Combatant = %Player
 @onready var _enemy: Combatant = %Bot
 @onready var _effects_layer: Node2D = %Effects
@@ -33,6 +35,7 @@ func _ready() -> void:
 	_back_button.pressed.connect(_on_back_pressed)
 	_status_label.text = ""
 	_toast_label.text = ""
+	_place_at_spawns()
 
 	_bind_health_bar(_player, _player_name, _player_health)
 	_bind_health_bar(_enemy, _enemy_name, _enemy_health)
@@ -49,6 +52,19 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"ui_cancel"):
 		_on_back_pressed()
 		get_viewport().set_input_as_handled()
+
+
+## Coloca a cada combatiente en el punto de aparicion de su equipo segun
+## el mapa cargado y encuadra la camara sin animacion.
+func _place_at_spawns() -> void:
+	var spawn_index := {}
+	for combatant: Combatant in [_player, _enemy]:
+		var index: int = spawn_index.get(combatant.team, 0)
+		combatant.global_position = _map.get_spawn_position(combatant.team, index)
+		combatant.face_towards(_map.get_world_rect().get_center())
+		spawn_index[combatant.team] = index + 1
+	_camera.refresh_bounds()
+	_camera.snap_to_target()
 
 
 func _bind_health_bar(combatant: Combatant, name_label: Label, bar: ProgressBar) -> void:
@@ -79,6 +95,8 @@ func _apply_safe_area() -> void:
 
 func _on_combatant_damaged(amount: int, combatant: Combatant) -> void:
 	var color := PLAYER_DAMAGE_COLOR if combatant == _player else ENEMY_DAMAGE_COLOR
+	if combatant == _player:
+		_camera.shake(clampf(amount * 0.35, 3.0, 10.0), 0.2)
 	var jitter := Vector2(randf_range(-14.0, 14.0), 0.0)
 	DamageNumber.spawn(_effects_layer, combatant.get_aim_point() + Vector2(0, -56) + jitter, amount, color)
 
