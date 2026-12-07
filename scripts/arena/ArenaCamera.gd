@@ -64,6 +64,8 @@ func snap_to_target() -> void:
 
 ## Temblor de pantalla. Si ya hay uno mas fuerte activo, se respeta.
 func shake(strength: float = 8.0, duration: float = 0.25) -> void:
+	if not bool(GameSettings.get_value(&"screen_shake")):
+		return
 	var remaining := _shake_strength * maxf(_shake_time, 0.0) / maxf(_shake_duration, 0.001)
 	if strength < remaining:
 		return

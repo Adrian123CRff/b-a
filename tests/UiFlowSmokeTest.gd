@@ -20,6 +20,8 @@ func _run() -> void:
 	_check(SoundManager.has_sfx(&"cast_shadow_dart"), "sfx de habilidad cargable")
 	GameState.persist = false
 	GameState.reset_progress()
+	PlayerProfile.persist = false
+	PlayerProfile.reset()
 	_check(not GameState.get_class_ids().is_empty(), "hay clases jugables")
 
 	SceneRouter.goto(&"lobby")
@@ -33,7 +35,9 @@ func _run() -> void:
 	_check(cards.size() > 0, "el selector muestra tarjetas (%d)" % cards.size())
 	var play: Button = get_tree().current_scene.get_node("%PlayButton")
 	play.pressed.emit()
-	await _wait(1.0)
+	await _wait(0.6)
+	_check(_scene_name() == "LoadingScreen", "pasa por la pantalla de carga")
+	await _wait(2.6)
 	_check(_scene_name() == "ArenaTest", "entra a la arena")
 	_check(get_tree().paused, "la cuenta atras congela la arena")
 	await _wait(3.5)
@@ -61,7 +65,7 @@ func _run() -> void:
 	# Mazmorra: la primera oleada aparece tras la cuenta atras.
 	GameState.selected_mode = GameState.GameMode.PVE_DUNGEON
 	SceneRouter.goto(&"arena")
-	await _wait(1.0)
+	await _wait(3.2)
 	_check(get_tree().current_scene.get_node("%Enemies").get_child_count() == 0, "sin enemigos durante la cuenta atras")
 	await _wait(6.0)
 	_check(get_tree().current_scene.get_node("%Enemies").get_child_count() > 0, "aparece la primera oleada")

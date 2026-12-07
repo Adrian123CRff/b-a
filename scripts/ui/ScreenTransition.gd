@@ -10,6 +10,9 @@ const FADE_IN_SECONDS: float = 0.25
 
 var _curtain: ColorRect
 var _busy: bool = false
+## Cambio pedido durante otro fundido (p. ej. Main redirige en su _ready):
+## se hace al terminar el actual en vez de perderse.
+var _queued_path: String = ""
 
 
 func _ready() -> void:
@@ -29,6 +32,7 @@ func is_busy() -> bool:
 
 func change_scene(path: String) -> void:
 	if _busy:
+		_queued_path = path
 		return
 	_busy = true
 	_curtain.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -48,3 +52,7 @@ func change_scene(path: String) -> void:
 	await fade_in.finished
 	_curtain.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_busy = false
+	if not _queued_path.is_empty():
+		var next := _queued_path
+		_queued_path = ""
+		change_scene(next)

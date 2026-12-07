@@ -7,6 +7,11 @@ Fases del plan: 3 (Lobby y flujo) y 4 (feedback sonoro, resultados).
 
 ## Flujo de pantallas
 
+> Actualizado en la feature 006: el juego arranca en la pantalla de carga,
+> pasa por la creacion de perfil y el tutorial la primera vez, y el menu
+> principal es ahora la pantalla de inicio estilo brawler. Ver
+> `docs/features/006-experiencia-movil-primera-vez.md`.
+
 ```
 Main -> Lobby (menu principal) -> CharacterSelect (clase + modo) -> ArenaTest
           |                              ^                            |

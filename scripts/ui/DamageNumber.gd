@@ -10,6 +10,8 @@ var color: Color = Color.WHITE
 
 
 static func spawn(parent: Node, world_position: Vector2, amount: int, number_color: Color) -> void:
+	if not bool(GameSettings.get_value(&"damage_numbers")):
+		return
 	var number := DamageNumber.new()
 	number.text = str(amount)
 	number.color = number_color

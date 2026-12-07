@@ -25,6 +25,12 @@ var _buttons: Array[AbilityButton] = []
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	GameSettings.changed.connect(_on_setting_changed)
+
+
+func _on_setting_changed(key: StringName, _value: Variant) -> void:
+	if _combatant != null and key in [&"controls_scale", &"controls_opacity", &"left_handed"]:
+		_rebuild()
 
 
 func bind_combatant(combatant: Combatant) -> void:
@@ -40,16 +46,24 @@ func _rebuild() -> void:
 		button.queue_free()
 	_buttons.clear()
 	var abilities := _combatant.abilities.get_abilities()
+	# Ajustes: tamano, opacidad y modo zurdo (la barra pasa a la izquierda,
+	# en espejo, y el joystick a la derecha).
+	var scale_factor := float(GameSettings.get_value(&"controls_scale"))
+	var left_handed := bool(GameSettings.get_value(&"left_handed"))
+	var side := 0.0 if left_handed else 1.0
+	modulate.a = float(GameSettings.get_value(&"controls_opacity"))
 	for slot in mini(abilities.size(), SLOT_CENTERS.size()):
 		var button := AbilityButton.new()
 		button.index = slot
 		button.ability = abilities[slot]
 		button.cooldowns = _combatant.cooldowns
-		var center := SLOT_CENTERS[slot]
-		var half := SLOT_SIZES[slot] * 0.5
-		button.anchor_left = 1.0
+		var center := SLOT_CENTERS[slot] * scale_factor
+		if left_handed:
+			center.x = -center.x
+		var half := SLOT_SIZES[slot] * 0.5 * scale_factor
+		button.anchor_left = side
 		button.anchor_top = 1.0
-		button.anchor_right = 1.0
+		button.anchor_right = side
 		button.anchor_bottom = 1.0
 		button.offset_left = center.x - half
 		button.offset_top = center.y - half

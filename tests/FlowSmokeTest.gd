@@ -13,6 +13,7 @@ const SECONDS_PER_SCREEN: float = 6.0
 func _ready() -> void:
 	GameState.persist = false
 	GameState.reset_progress()
+	PlayerProfile.persist = false
 	for route in [&"lobby", &"character"]:
 		await _visit(route, 1.0)
 	GameState.selected_mode = GameState.GameMode.PVP_BOT

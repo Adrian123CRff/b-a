@@ -6,6 +6,9 @@ extends Control
 ## dedo. Sigue un indice de toque concreto, asi que funciona a la vez que
 ## se pulsan botones de habilidad con el otro pulgar (multitouch).
 ## En PC tambien responde al raton real, util para probar sin movil.
+##
+## Ajustes (GameSettings): modo flotante o fijo, tamano, opacidad y modo
+## zurdo (el joystick pasa a la derecha; MatchHud mueve su zona).
 
 const NO_TOUCH: int = -1
 ## Indice ficticio para el raton, que no tiene indice de toque.
@@ -22,9 +25,26 @@ var _center: Vector2 = Vector2.ZERO
 var _knob: Vector2 = Vector2.ZERO
 
 
+## Radio exportado; el efectivo se escala con controls_scale.
+var _base_radius: float = 0.0
+
+
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	resized.connect(queue_redraw)
+	_base_radius = radius
+	_apply_settings()
+	GameSettings.changed.connect(func(_key: StringName, _value: Variant) -> void: _apply_settings())
+
+
+func _apply_settings() -> void:
+	radius = _base_radius * float(GameSettings.get_value(&"controls_scale"))
+	modulate.a = float(GameSettings.get_value(&"controls_opacity"))
+	queue_redraw()
+
+
+func is_fixed() -> bool:
+	return int(GameSettings.get_value(&"joystick_mode")) == GameSettings.JoystickMode.FIXED
 
 
 func _input(event: InputEvent) -> void:
@@ -71,9 +91,16 @@ func _handle_press(index: int, screen_position: Vector2, pressed: bool) -> void:
 			return
 		if not get_global_rect().has_point(screen_position):
 			return
+		var local := screen_position - global_position
+		if is_fixed():
+			# Fijo: solo responde cerca de su sitio y no se desplaza.
+			if local.distance_to(_rest_center()) > radius * 1.6:
+				return
+			_center = _rest_center()
+		else:
+			_center = local
 		_touch_index = index
-		_center = screen_position - global_position
-		_knob = Vector2.ZERO
+		_knob = (local - _center).limit_length(radius)
 		get_viewport().set_input_as_handled()
 		queue_redraw()
 	elif index == _touch_index:
@@ -92,4 +119,7 @@ func _handle_drag(index: int, screen_position: Vector2) -> void:
 
 
 func _rest_center() -> Vector2:
-	return Vector2(radius + 48.0, size.y - radius - 48.0)
+	var y := size.y - radius - 48.0
+	if bool(GameSettings.get_value(&"left_handed")):
+		return Vector2(size.x - radius - 48.0, y)
+	return Vector2(radius + 48.0, y)

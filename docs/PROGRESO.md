@@ -61,6 +61,21 @@ Deuda tecnica conocida:
 
 Ver `docs/features/005-interfaz-y-audio.md`.
 
+## Experiencia movil de primera vez (feature 006)  [IMPLEMENTADA, FALTA PROBAR EN MOVIL]
+
+- [x] Pantalla de carga rotativa (7 variantes en `data/ui/loading/`).
+- [x] Cuenta del jugador (`PlayerProfile`): nombre, personaje principal,
+      trofeos, nivel de cuenta, monedas, gemas, recompensa diaria y camino
+      de trofeos.
+- [x] Creacion de perfil la primera vez.
+- [x] Tutorial jugable de 5 pasos, con mano guia; se puede saltar y repetir.
+- [x] Pantalla de inicio estilo brawler con personaje destacado.
+- [x] Ajustes en pestanas: audio, graficos, controles tactiles, juego/idioma, cuenta.
+- [x] Ingles para menus, tutorial y ajustes (`data/i18n/en.json`).
+- [x] Prueba de humo `tests/FirstRunSmokeTest.tscn` y capturas `tests/ScreenshotTour.tscn`.
+- [ ] Tienda, eventos y pase (los botones existen y dicen "Proximamente").
+- [ ] Traducir el resto de pantallas (Mi Personaje, selector, nombres de habilidades).
+
 ## Fase 2 - Sistema de Datos y Clases  [IMPLEMENTADA, PENDIENTE DE PRUEBA]
 
 - [x] `ClassData`, `AbilityData`, `TalentData`, `GearData` como Resource.
