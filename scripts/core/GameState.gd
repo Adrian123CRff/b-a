@@ -17,6 +17,14 @@ const SAVE_VERSION: int = 1
 const CLASS_PATHS: Dictionary[StringName, String] = {
 	&"shadow_mage": "res://data/classes/shadow_mage.tres",
 	&"ironveil": "res://data/classes/ironveil.tres",
+	&"rogue_human": "res://data/classes/rogue_human.tres",
+	&"rogue_undead": "res://data/classes/rogue_undead.tres",
+	&"hunter_human": "res://data/classes/hunter_human.tres",
+	&"hunter_undead": "res://data/classes/hunter_undead.tres",
+	&"rogue_elf": "res://data/classes/rogue_elf.tres",
+	&"rogue_orc": "res://data/classes/rogue_orc.tres",
+	&"hunter_elf": "res://data/classes/hunter_elf.tres",
+	&"hunter_orc": "res://data/classes/hunter_orc.tres",
 }
 const PROGRESSION: ProgressionData = preload("res://data/progression/progression.tres")
 const PVP_RULES: PvpRulesData = preload("res://data/rules/pvp_rules.tres")

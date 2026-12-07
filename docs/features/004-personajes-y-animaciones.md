@@ -1,7 +1,8 @@
 # Feature 004 - Personajes y animaciones
 
-Estado: IMPLEMENTADA para Shadow Mage, Ironveil y los 3 enemigos de la
-Cripta Olvidada (Necrofago, Bruto, Hechicero Maldito). Verificada en Godot 4.7 headless
+Estado: IMPLEMENTADA para Shadow Mage, Ironveil, los 3 enemigos de la
+Cripta Olvidada (Necrofago, Bruto, Hechicero Maldito) y las 4 clases con
+raza (Picaro y Cazador, Humano y No-muerto; ver `docs/RAZAS_Y_CLASES.md`). Verificada en Godot 4.7 headless
 (prueba de humo 35/35) y con capturas renderizadas de la arena.
 Rama: `claude/project-thread-utxfl0` (sale de `claude/project-thread-phah13`).
 
@@ -79,6 +80,26 @@ corta atras. Silueta ancha y baja, contraria a la del mago. Paleta acero
 | Bruto de la Cripta | Masivo, hombrera de craneo, punos con nudillera | idle, run, attack, cast_quake, hurt, death |
 | Hechicero Maldito | Calavera encapuchada que flota, varita con llama verde | idle, run, attack, hurt, death |
 
+## 3d. Clases con raza (Picaro y Cazador: Humano, No-muerto, Elfo, Orco)
+
+Un mismo cuerpo humanoide con un "look" por raza (`tools/art/gen_races.py`):
+Humano con piel calida y acero; No-muerto con piel gris verdosa, ojos que
+brillan, jirones y armas toxicas o espectrales.
+
+| Clase | Animaciones |
+| --- | --- |
+| Picaro | idle, run, attack, cast_lunge + dash, cast_spin, cast_throw, cast_buff, hurt, death |
+| Cazador | idle, run, attack, cast_power, cast_volley, cast_skill, hurt, death |
+
+VFX en `art/vfx/races/` (`tools/art/gen_vfx_races.py`): flechas normal,
+necrotica y de hueso, cortes de acero y putrido, torbellino, nube de plaga,
+lluvia de flechas normal y espectral, red, lamento, y los sellos/auras de
+veneno, necrosis, enredado, pavor, huesos quebradizos, evasion y
+voluntad imperecedera.
+
+El selector de personaje (`ClassCard`) muestra ahora el sprite animado de
+cada clase; al elegirla hace su ataque.
+
 ## 4. Efectos de habilidades
 
 | Efecto | Habilidad | Campo de datos |
@@ -127,6 +148,8 @@ python3 tools/art/gen_vfx_shadow_mage.py    # sus efectos
 python3 tools/art/gen_ironveil.py           # Ironveil
 python3 tools/art/gen_vfx_ironveil.py       # efectos de Ironveil y aura del Velo
 python3 tools/art/gen_enemies.py            # enemigos PvE y sus efectos
+python3 tools/art/gen_races.py              # Picaro y Cazador (Humano / No-muerto)
+python3 tools/art/gen_vfx_races.py          # sus efectos
 python3 tools/art/apply_visuals.py          # enlaza el arte con los .tres de datos
 ```
 
@@ -148,5 +171,5 @@ en Aseprite/LibreSprite es valido: basta con respetar el tamano de celda
 ## 7. Pendiente
 
 - Vistas arriba/abajo (ahora solo izquierda/derecha con volteo).
-- Las otras 3 clases base del GDD (faltan sus nombres y kits en docs).
+- Talentos de las clases con raza.
 - Sonido de lanzamiento e impacto.

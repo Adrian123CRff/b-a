@@ -3,8 +3,8 @@ extends Button
 ## Tarjeta de una clase en el selector de personaje.
 ##
 ## Es un Button en modo interruptor: el tema da los estados normal,
-## pulsado (seleccionada) y foco. El retrato es provisional (silueta del
-## color de la clase) hasta que existan los sprites del personaje.
+## pulsado (seleccionada) y foco. El retrato es el sprite animado de la
+## clase (ClassData.sprite_frames); sin sprites, una silueta de su color.
 
 const CARD_SIZE: Vector2 = Vector2(220, 300)
 const MAX_DIFFICULTY: int = 3
@@ -14,6 +14,7 @@ var class_data: ClassData
 var level: int = 0
 
 var _time: float = 0.0
+var _sprite: AnimatedSprite2D
 
 
 func _ready() -> void:
@@ -21,7 +22,38 @@ func _ready() -> void:
 	custom_minimum_size = CARD_SIZE
 	focus_mode = Control.FOCUS_ALL
 	set_meta(&"sfx", &"ui_select")
-	toggled.connect(func(_on: bool) -> void: queue_redraw())
+	toggled.connect(_on_toggled)
+	_setup_sprite.call_deferred()
+
+
+## Escala del retrato y fila de los pies en el frame (ver CharacterVisual).
+const PORTRAIT_SCALE: float = 3.0
+const PORTRAIT_FEET_ROW: float = 44.0
+
+
+func _setup_sprite() -> void:
+	if class_data == null or class_data.sprite_frames == null:
+		return
+	_sprite = AnimatedSprite2D.new()
+	_sprite.sprite_frames = class_data.sprite_frames
+	_sprite.scale = Vector2.ONE * PORTRAIT_SCALE
+	var frame_height := 48.0
+	var texture := class_data.sprite_frames.get_frame_texture(&"idle", 0)
+	if texture != null:
+		frame_height = texture.get_height()
+	var feet := Vector2(CARD_SIZE.x * 0.5, 118.0 + 62.0)
+	_sprite.position = feet - Vector2(0, (PORTRAIT_FEET_ROW - frame_height * 0.5) * PORTRAIT_SCALE)
+	add_child(_sprite)
+	_sprite.play(&"idle")
+	queue_redraw()
+
+
+func _on_toggled(on: bool) -> void:
+	# Al elegirla, el personaje hace su ataque y vuelve a reposo.
+	if _sprite != null and on and _sprite.sprite_frames.has_animation(&"attack"):
+		_sprite.play(&"attack")
+		_sprite.animation_finished.connect(func() -> void: _sprite.play(&"idle"), CONNECT_ONE_SHOT)
+	queue_redraw()
 
 
 func _process(delta: float) -> void:
@@ -45,6 +77,9 @@ func _draw() -> void:
 	draw_arc(Vector2.ZERO, 54.0, 0.0, TAU, 40, Color(color, 0.8), 3.0, true)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
+	if _sprite != null:
+		_draw_labels(font)
+		return
 	# Silueta provisional: cabeza, capa y ojos.
 	var body_top := center + Vector2(0, -14 + bob)
 	var cloak := PackedVector2Array([
@@ -55,6 +90,10 @@ func _draw() -> void:
 	draw_circle(body_top + Vector2(-7, -16), 3.5, Color.WHITE)
 	draw_circle(body_top + Vector2(7, -16), 3.5, Color.WHITE)
 
+	_draw_labels(font)
+
+
+func _draw_labels(font: Font) -> void:
 	if level > 0:
 		var badge := Vector2(size.x - 34.0, 30.0)
 		draw_circle(badge, 20.0, Color(0.05, 0.05, 0.1, 0.85))

@@ -14,6 +14,16 @@ extends Resource
 ## Talentos de la clase. Cada nivel de talento (tier) ofrece dos opciones.
 @export var talents: Array[TalentData] = []
 
+@export_group("Raza y arquetipo")
+## Raza del personaje (human, undead...). La misma clase cambia de kit
+## segun la raza: un Picaro No-muerto no usa las habilidades de uno Humano.
+## Ver docs/RAZAS_Y_CLASES.md. Vacio = clase sin variante de raza.
+@export var race: StringName
+@export var race_name: String
+## Clase base comun a todas sus razas (rogue, hunter...).
+@export var archetype: StringName
+@export var archetype_name: String
+
 @export_group("IA")
 ## Distancia que intenta mantener el bot con esta clase.
 @export var ai_preferred_distance: float = 300.0

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ClassData.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="a"]
+[ext_resource type="Resource" path="res://data/abilities/hu_necrotic_arrow.tres" id="a1"]
+[ext_resource type="Resource" path="res://data/abilities/hu_bone_arrow.tres" id="a2"]
+[ext_resource type="Resource" path="res://data/abilities/hu_banshee_wail.tres" id="a3"]
+[ext_resource type="Resource" path="res://data/abilities/hu_spirit_volley.tres" id="a4"]
+[ext_resource type="SpriteFrames" path="res://art/characters/hunter_undead/hunter_undead_frames.tres" id="v_sprite_frames"]
+
+[resource]
+script = ExtResource("1")
+id = &"hunter_undead"
+display_name = "Cazador No-muerto"
+role = "DPS a distancia / Desgaste"
+description = "Arquero espectral: pudre a distancia, debilita huesos y espanta con su lamento."
+difficulty = 2
+max_health = 95
+move_speed = 260.0
+body_color = Color(0.43, 1.0, 0.9, 1.0)
+base_abilities = Array[ExtResource("a")]([ExtResource("a1"), ExtResource("a2"), ExtResource("a3"), ExtResource("a4")])
+ai_preferred_distance = 320.0
+ai_aggression = 0.5
+xp_reward = 0
+race = &"undead"
+race_name = "No-muerto"
+archetype = &"hunter"
+archetype_name = "Cazador"
+sprite_frames = ExtResource("v_sprite_frames")

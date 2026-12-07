@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ClassData.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="a"]
+[ext_resource type="Resource" path="res://data/abilities/he_moon_arrow.tres" id="a1"]
+[ext_resource type="Resource" path="res://data/abilities/he_root_arrow.tres" id="a2"]
+[ext_resource type="Resource" path="res://data/abilities/he_starfall.tres" id="a3"]
+[ext_resource type="Resource" path="res://data/abilities/he_forest_veil.tres" id="a4"]
+[ext_resource type="SpriteFrames" path="res://art/characters/hunter_elf/hunter_elf_frames.tres" id="v_sprite_frames"]
+
+[resource]
+script = ExtResource("1")
+id = &"hunter_elf"
+display_name = "Cazador Elfo"
+role = "DPS a distancia / Control"
+description = "Centinela lunar: el mejor alcance, inmoviliza con raices y castiga con estrellas."
+difficulty = 2
+max_health = 90
+move_speed = 270.0
+body_color = Color(0.75, 0.86, 1.0, 1.0)
+base_abilities = Array[ExtResource("a")]([ExtResource("a1"), ExtResource("a2"), ExtResource("a3"), ExtResource("a4")])
+ai_preferred_distance = 360.0
+ai_aggression = 0.5
+xp_reward = 0
+race = &"elf"
+race_name = "Elfo"
+archetype = &"hunter"
+archetype_name = "Cazador"
+sprite_frames = ExtResource("v_sprite_frames")
