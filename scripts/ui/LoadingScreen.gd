@@ -2,8 +2,12 @@ extends Node2D
 ## Pantalla de carga: una arena de fondo, dos luchadores enfrentados sobre
 ## circulos runicos, el logo y una barra "Cargando arena... 75%".
 ##
-## Carga en segundo plano la escena de SceneRouter.pending_route (y los
-## recursos extra de pending_preload) con ResourceLoader.load_threaded_*.
+## Carga la escena de SceneRouter.pending_route (y los recursos extra de
+## pending_preload) de uno en uno, un recurso por frame, en el hilo
+## principal. Antes usaba ResourceLoader.load_threaded_*, pero en algunos
+## PC (Windows, desde el editor) la carga en hilos se quedaba colgada y la
+## barra no llegaba nunca al 100%. Ademas hay un tope de seguridad
+## (MAX_SECONDS): pase lo que pase, la pantalla de carga sigue adelante.
 ## Cada vez sale una variante distinta de data/ui/loading/ (rotativa);
 ## al entrar a una partida, la variante usa la arena elegida y el
 ## personaje del jugador a la izquierda.
@@ -11,6 +15,8 @@ extends Node2D
 const VIGNETTE_DIR: String = "res://data/ui/loading/"
 ## Tiempo minimo en pantalla: que se lea el consejo y no parpadee.
 const MIN_SECONDS: float = 1.6
+## Tope de seguridad: si algo se atasca, se continua igualmente.
+const MAX_SECONDS: float = 10.0
 const MAP_SCENE: PackedScene = preload("res://scenes/arena/ArenaMap.tscn")
 const TIPS: Array[String] = [
 	"Toca una habilidad para lanzarla con auto-apuntado; mantén y arrastra para apuntar tú.",
@@ -24,6 +30,8 @@ const TIPS: Array[String] = [
 ]
 
 var _paths: PackedStringArray = PackedStringArray()
+## Indice del siguiente recurso de _paths por cargar.
+var _next_index: int = 0
 var _elapsed: float = 0.0
 var _shown_progress: float = 0.0
 var _finished: bool = false
@@ -47,6 +55,7 @@ func _process(delta: float) -> void:
 	if _finished:
 		return
 	_elapsed += delta
+	_load_next()
 	var real := _real_progress()
 	# La barra avanza suave y nunca pasa del tiempo minimo.
 	var cap := clampf(_elapsed / MIN_SECONDS, 0.0, 1.0)
@@ -54,9 +63,12 @@ func _process(delta: float) -> void:
 	_shown_progress = move_toward(_shown_progress, target, delta * 1.5)
 	_bar.value = _shown_progress * 100.0
 	_percent.text = "%d%%" % roundi(_shown_progress * 100.0)
-	if real >= 1.0 and _shown_progress >= 1.0:
+	var done := real >= 1.0 and _shown_progress >= 1.0
+	if not done and _elapsed >= MAX_SECONDS:
+		push_warning("LoadingScreen: la carga tardo mas de %.0f s (%d/%d recursos); se continua igualmente." % [MAX_SECONDS, _next_index, _paths.size()])
+		done = true
+	if done:
 		_finished = true
-		_collect()
 		SceneRouter.finish_loading()
 
 
@@ -73,29 +85,28 @@ func _start_loading() -> void:
 		if not _paths.has(path) and ResourceLoader.exists(path):
 			_paths.append(path)
 	SceneRouter.pending_preload = PackedStringArray()
-	for path in _paths:
-		ResourceLoader.load_threaded_request(path)
+
+
+## Carga un recurso por frame para que la barra y la animacion sigan vivas.
+## El destino va el ultimo: los recursos extra ya estan en cache para entonces.
+func _load_next() -> void:
+	if _next_index >= _paths.size():
+		return
+	# Orden: extras primero (indices 1..n-1) y el destino (indice 0) al final.
+	var index := _next_index + 1 if _next_index + 1 < _paths.size() else 0
+	var path := _paths[index]
+	var resource := load(path)
+	if resource == null:
+		push_error("LoadingScreen: no se pudo cargar %s." % path)
+	else:
+		_loaded.append(resource)
+	_next_index += 1
 
 
 func _real_progress() -> float:
 	if _paths.is_empty():
 		return 1.0
-	var total := 0.0
-	for path in _paths:
-		var progress: Array = []
-		match ResourceLoader.load_threaded_get_status(path, progress):
-			ResourceLoader.THREAD_LOAD_LOADED, ResourceLoader.THREAD_LOAD_FAILED, ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-				total += 1.0
-			_:
-				total += float(progress[0]) if not progress.is_empty() else 0.0
-	return total / _paths.size()
-
-
-func _collect() -> void:
-	for path in _paths:
-		var resource := ResourceLoader.load_threaded_get(path)
-		if resource != null:
-			_loaded.append(resource)
+	return float(_next_index) / _paths.size()
 
 
 # --- Variante -----------------------------------------------------------------------
