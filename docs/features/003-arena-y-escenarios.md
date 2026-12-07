@@ -94,10 +94,15 @@ ejecutarlo. Si se anade un tile, hay que declararlo tambien en
 
 ## 5. Pendiente / ideas
 
-- Ordenar por Y (y-sort) personajes y pilares para que un personaje
-  detras de un pilar quede tapado. Ahora los personajes siempre van encima.
-- Que los proyectiles choquen con muros y pilares (es de jugabilidad:
-  hoy son dirigidos y no fallan). Los obstaculos ya estan en la capa 1.
-- Que el bot esquive obstaculos (`ArenaMap.is_walkable` sirve de base).
+- ~~Ordenar por Y personajes y pilares~~: hecho. `ArenaTest` y `Enemies`
+  ordenan por Y y `SolidLayer` tambien; el suelo va en z -10, las areas y
+  el apuntado en -5, proyectiles y destellos en 5, numeros en 10
+  (constantes `ArenaMap.Z_*`).
+- ~~Proyectiles contra obstaculos~~: hecho. Chocan con muros, pilares,
+  cristales y braseros (`ArenaMap.find_projectile_block`), no con abismos.
+  El auto-apuntado prefiere enemigos a la vista.
+- ~~Bot que esquiva obstaculos~~: hecho. Si un obstaculo tapa al rival,
+  lo rodea con `ArenaMap.find_path` (AStarGrid2D); si el siguiente paso
+  choca, cambia de lado; no dispara contra un pilar.
 - Selector de arena en el lobby.
 - Probar en Android el coste de las luces; si cuesta, bajar `max_lights`.

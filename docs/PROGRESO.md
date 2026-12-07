@@ -35,8 +35,8 @@ jugando en el editor y en un movil Android.
 
 Deuda tecnica conocida:
 
-- Los proyectiles son dirigidos y no fallan. Para un arena shooter
-  conviene pasar a disparos que puedan esquivarse.
+- Los proyectiles son dirigidos: solo fallan si un obstaculo se cruza.
+  Para un arena shooter conviene pasar a disparos que puedan esquivarse.
 - El dano por tiempo de la Marca tambien se amplifica con su propio
   multiplicador (4 -> 5 por tick). Decidir si es intencionado.
 - ~~No hay camara~~: resuelto en la feature 003 (camara, arenas, ambiente).
@@ -49,6 +49,7 @@ Deuda tecnica conocida:
 - [x] Camara que sigue al jugador, limitada al mapa, con temblor.
 - [x] Iluminacion de ambiente, runas animadas y particulas.
 - [x] Prueba de humo `tests/ArenaMapSmokeTest.tscn` y validador de mapas.
+- [x] Proyectiles que chocan con obstaculos, bot con camino A* y orden en Y.
 
 ## Interfaz y audio  [IMPLEMENTADO, FALTA PROBAR EN MOVIL]
 
