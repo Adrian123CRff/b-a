@@ -1,4 +1,4 @@
-# Feature 003 - Personajes y animaciones (Shadow Mage)
+# Feature 004 - Personajes y animaciones (Shadow Mage)
 
 Estado: IMPLEMENTADA para el Shadow Mage. Verificada en Godot 4.7 headless
 (prueba de humo 35/35) y con capturas renderizadas de la arena.

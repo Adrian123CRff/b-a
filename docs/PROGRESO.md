@@ -45,7 +45,7 @@ Deuda tecnica conocida:
 
 Sin comenzar. Ver el plan de desarrollo.
 
-## Arte y animaciones (feature 003)  [SHADOW MAGE HECHO]
+## Arte y animaciones (feature 004)  [SHADOW MAGE HECHO]
 
 - [x] Sprites originales del Shadow Mage: idle, run, attack, cast_nova,
       cast_mark, hurt, death.
