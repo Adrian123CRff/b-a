@@ -3,23 +3,22 @@ extends RefCounted
 ## Atajos para construir UI por codigo con un estilo comun.
 ##
 ## Las pantallas de menu se construyen por codigo para poder cambiarlas
-## rapido sin pelear con el editor; cuando el arte final llegue, se puede
-## pasar a escenas con un Theme sin tocar la logica.
+## rapido sin pelear con el editor. Botones y paneles toman su estilo del
+## tema global (art/ui/nexus_theme.tres); aqui solo hay atajos.
 
 const BACKGROUND: Color = Color(0.07, 0.07, 0.1)
 const PANEL: Color = Color(0.12, 0.12, 0.17)
-const ACCENT: Color = Color(1.0, 0.85, 0.35)
+const ACCENT: Color = Color(0.78, 0.68, 1.0)
 const MUTED: Color = Color(1, 1, 1, 0.6)
 ## Alto minimo de cualquier boton: comodo para un dedo.
 const BUTTON_HEIGHT: float = 60.0
 
 
+## Fondo animado comun a todos los menus (ver MenuBackdrop).
 static func background(parent: Control) -> void:
-	var rect := ColorRect.new()
-	rect.color = BACKGROUND
-	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
-	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(rect)
+	var backdrop := MenuBackdrop.new()
+	backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
+	parent.add_child(backdrop)
 
 
 static func label(text: String, font_size: int = 18, color: Color = Color.WHITE) -> Label:
@@ -50,11 +49,8 @@ static func button(text: String, font_size: int = 20) -> Button:
 
 static func panel(min_width: float = 0.0) -> PanelContainer:
 	var result := PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = PANEL
-	style.set_corner_radius_all(10)
-	style.set_content_margin_all(18)
-	result.add_theme_stylebox_override("panel", style)
+	# El estilo sale del tema global (art/ui/nexus_theme.tres).
+	result.theme_type_variation = &"CardPanel"
 	result.custom_minimum_size = Vector2(min_width, 0)
 	return result
 

@@ -50,6 +50,16 @@ Deuda tecnica conocida:
 - [x] Iluminacion de ambiente, runas animadas y particulas.
 - [x] Prueba de humo `tests/ArenaMapSmokeTest.tscn` y validador de mapas.
 
+## Interfaz y audio  [IMPLEMENTADO, FALTA PROBAR EN MOVIL]
+
+- [x] Menu principal, selector de personaje y modo, pausa, opciones.
+- [x] HUD pulido: vida con rastro de dano, marcador/oleadas, cronometro,
+      cuenta atras, avisos, resultados con estadisticas, XP y botin.
+- [x] Tema visual tactil global y transiciones entre pantallas.
+- [x] Buses de audio, SoundManager, efectos y musica originales.
+
+Ver `docs/features/005-interfaz-y-audio.md`.
+
 ## Fase 2 - Sistema de Datos y Clases  [IMPLEMENTADA, PENDIENTE DE PRUEBA]
 
 - [x] `ClassData`, `AbilityData`, `TalentData`, `GearData` como Resource.
@@ -71,7 +81,7 @@ Deuda tecnica conocida:
 - [x] 2 clases: Shadow Mage (distancia) e Ironveil (cuerpo a cuerpo, carga).
 - [x] Talentos (3 filas x 2 opciones por clase) y gear PvP con topes.
 - [x] Bot que usa cualquier clase con parametros de IA por clase.
-- [ ] Sonido y VFX mas alla de placeholders.
+- [x] Sonido original (efectos y musica). VFX siguen siendo placeholders.
 - [ ] 2v2.
 
 ## Fase 5 - PvE Instanciado Basico  [IMPLEMENTADA, PENDIENTE DE PRUEBA]

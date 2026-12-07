@@ -38,6 +38,9 @@ var selected_arena_id: StringName = &"foso_del_nexo"
 var last_match_result: MatchResult = MatchResult.NONE
 ## Recompensas de la ultima partida (ver grant_match_rewards).
 var last_report: Dictionary = {}
+## Marcador de la sesion contra el bot (no se guarda: se reinicia al abrir).
+var session_wins: int = 0
+var session_losses: int = 0
 
 var _class_cache: Dictionary[StringName, ClassData] = {}
 ## class_id (String) -> {"level", "xp", "talents": {tier(String): id}, "equipped": {"pvp"/"pve": {slot(String): id}}}
@@ -210,6 +213,11 @@ func build_bot_class() -> ClassData:
 
 func report_match_result(result: MatchResult) -> void:
 	last_match_result = result
+	match result:
+		MatchResult.VICTORY:
+			session_wins += 1
+		MatchResult.DEFEAT:
+			session_losses += 1
 
 
 ## Devuelve el resultado pendiente y lo limpia, para que no se muestre dos veces.

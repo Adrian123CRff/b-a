@@ -21,7 +21,8 @@ Un script y la escena que lo usa comparten nombre: `Lobby.tscn` / `Lobby.gd`.
 scenes/     escenas por area de juego (main, lobby, arena, characters, ui)
 scripts/    logica por dominio (core, combat, movement, data, ai, ui)
 data/       recursos .tres de balance (classes, abilities, effects, talents, gear)
-art/        sprites, vfx y assets de UI
+art/        sprites, vfx y assets de UI (tema global en art/ui/nexus_theme.tres)
+audio/      sfx/*.wav y music/*.ogg (generados por tools/audio/)
 tests/      escenas y scripts de prueba aislados
 docs/       plan, convenciones y documentacion tecnica
 ```
@@ -93,7 +94,16 @@ Nunca uses como `class_name` un nombre que ya exista en Godot (por
 ejemplo `VirtualJoystick`, que es nativa desde 4.7): el proyecto no abre.
 Ante la duda, busca el nombre en la referencia de clases de la version.
 
-## 7. Commits
+## 7. Interfaz y audio
+
+- Textos y estilos vienen del tema global; en las escenas se usan
+  variaciones (`AccentButton`, `MutedLabel`...) en vez de overrides sueltos.
+- Cambios de pantalla siempre con `SceneRouter.goto()`.
+- Sonidos siempre con `SoundManager`; no crear AudioStreamPlayers sueltos.
+  Sonido de habilidad = `audio/sfx/cast_<ability_id>.wav`.
+- Ver `docs/features/005-interfaz-y-audio.md`.
+
+## 8. Commits
 
 Formato: `tipo: descripcion corta en minusculas`.
 
@@ -101,19 +111,20 @@ Tipos: `feat`, `fix`, `refactor`, `chore`, `docs`, `test`, `art`, `balance`.
 
 Un commit = una feature que funciona. No se commitea codigo que no corre.
 
-## 8. Comandos utiles
+## 9. Comandos utiles
 
 ```bash
 godot                                  # abrir el editor en este proyecto
 godot --headless --import              # reimportar assets sin abrir el editor
 godot --headless --quit-after 120      # arrancar el juego y detectar errores
 godot --headless res://tests/CombatSmokeTest.tscn   # prueba de humo del combate
+godot --headless res://tests/UiFlowSmokeTest.tscn   # menus, pausa y resultados
 godot --headless res://tests/ArenaMapSmokeTest.tscn # prueba de humo de las arenas
 python tools/arena/validate_layouts.py              # valida los mapas sin Godot
 python tools/arena/generate_tileset.py              # regenera el tileset del Nexo
 ```
 
-## 9. Resolucion base
+## 10. Resolucion base
 
 1280x720, estiramiento `canvas_items` con aspecto `expand`.
 El filtro de texturas por defecto es `Nearest` para conservar el pixel art nitido.
