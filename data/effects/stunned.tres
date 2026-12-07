@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="StatusEffectData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/StatusEffectData.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://art/vfx/races/stunned_aura_frames.tres" id="v_overlay_frames"]
+
+[resource]
+script = ExtResource("1")
+id = &"stunned"
+display_name = "Aturdido"
+duration = 1.0
+damage_per_tick = 0
+tick_interval = 1.0
+damage_taken_multiplier = 1.0
+move_speed_multiplier = 0.15
+vfx_color = Color(1.0, 0.9, 0.47, 1.0)
+overlay_frames = ExtResource("v_overlay_frames")
+overlay_on_body = true

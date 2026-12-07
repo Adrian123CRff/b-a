@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ClassData.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="a"]
+[ext_resource type="Resource" path="res://data/abilities/ho_serrated_arrow.tres" id="a1"]
+[ext_resource type="Resource" path="res://data/abilities/ho_throwing_axe.tres" id="a2"]
+[ext_resource type="Resource" path="res://data/abilities/ho_war_cry.tres" id="a3"]
+[ext_resource type="Resource" path="res://data/abilities/ho_bear_trap.tres" id="a4"]
+[ext_resource type="SpriteFrames" path="res://art/characters/hunter_orc/hunter_orc_frames.tres" id="v_sprite_frames"]
+
+[resource]
+script = ExtResource("1")
+id = &"hunter_orc"
+display_name = "Cazador Orco"
+role = "DPS a distancia / Aturdir"
+description = "Rastreador de guerra: menos alcance, mas golpe. Desangra, aturde con hachas y cepos."
+difficulty = 1
+max_health = 110
+move_speed = 255.0
+body_color = Color(1.0, 0.47, 0.24, 1.0)
+base_abilities = Array[ExtResource("a")]([ExtResource("a1"), ExtResource("a2"), ExtResource("a3"), ExtResource("a4")])
+ai_preferred_distance = 300.0
+ai_aggression = 0.55
+xp_reward = 0
+race = &"orc"
+race_name = "Orco"
+archetype = &"hunter"
+archetype_name = "Cazador"
+sprite_frames = ExtResource("v_sprite_frames")

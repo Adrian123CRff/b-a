@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/brittle.tres" id="2"]
+[ext_resource type="SpriteFrames" path="res://art/vfx/races/bone_arrow_projectile_frames.tres" id="v_projectile_frames"]
+[ext_resource type="SpriteFrames" path="res://art/vfx/races/necro_impact_frames.tres" id="v_impact_frames"]
+
+[resource]
+script = ExtResource("1")
+id = &"hu_bone_arrow"
+display_name = "Flecha de Hueso"
+description = "Astilla los huesos: el objetivo recibe un 15% mas de dano 4 s."
+hotkey_label = "E"
+targeting = 1
+cast_range = 500.0
+cooldown = 6.0
+damage = 16
+heal = 0
+area_radius = 0.0
+impact_delay = 0.0
+projectile_speed = 1200.0
+dash_to_target = false
+status_effect = ExtResource("2")
+unlock_level = 1
+vfx_color = Color(0.43, 1.0, 0.9, 1.0)
+cast_animation = &"cast_power"
+projectile_frames = ExtResource("v_projectile_frames")
+impact_frames = ExtResource("v_impact_frames")

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://art/vfx/races/arrow_projectile_frames.tres" id="v_projectile_frames"]
+[ext_resource type="SpriteFrames" path="res://art/vfx/races/arrow_impact_frames.tres" id="v_impact_frames"]
+
+[resource]
+script = ExtResource("1")
+id = &"hh_piercing_arrow"
+display_name = "Flecha Perforante"
+description = "Tensa el arco al maximo: flecha lenta de recargar y muy danina."
+hotkey_label = "E"
+targeting = 1
+cast_range = 520.0
+cooldown = 5.0
+damage = 24
+heal = 0
+area_radius = 0.0
+impact_delay = 0.0
+projectile_speed = 1300.0
+dash_to_target = false
+unlock_level = 1
+vfx_color = Color(1.0, 0.75, 0.35, 1.0)
+cast_animation = &"cast_power"
+projectile_frames = ExtResource("v_projectile_frames")
+impact_frames = ExtResource("v_impact_frames")
