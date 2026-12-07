@@ -1,6 +1,8 @@
-[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AbilityData" format=3]
 
 [ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://art/vfx/shadow_mage/shadow_dart_projectile_frames.tres" id="v_projectile_frames"]
+[ext_resource type="SpriteFrames" path="res://art/vfx/shadow_mage/shadow_dart_impact_frames.tres" id="v_impact_frames"]
 
 [resource]
 script = ExtResource("1")
@@ -12,6 +14,13 @@ targeting = 1
 cast_range = 420.0
 cooldown = 1.2
 damage = 18
+heal = 0
+area_radius = 0.0
+impact_delay = 0.0
 projectile_speed = 900.0
+dash_to_target = false
 unlock_level = 1
-vfx_color = Color(0.62, 0.3, 0.95, 1)
+vfx_color = Color(0.62, 0.3, 0.95, 1.0)
+cast_animation = &"attack"
+projectile_frames = ExtResource("v_projectile_frames")
+impact_frames = ExtResource("v_impact_frames")

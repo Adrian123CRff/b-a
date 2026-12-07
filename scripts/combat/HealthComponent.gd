@@ -19,6 +19,16 @@ func _ready() -> void:
 	health_changed.emit(current_health, max_health)
 
 
+## Fija la vida maxima y rellena la vida actual.
+## Lo usa Combatant al aplicar su ClassData: en Godot los hijos ejecutan
+## _ready antes que el padre, asi que cambiar solo max_health despues
+## dejaria current_health con el valor por defecto.
+func setup(new_max_health: int) -> void:
+	max_health = maxi(new_max_health, 1)
+	current_health = max_health
+	health_changed.emit(current_health, max_health)
+
+
 func is_alive() -> bool:
 	return current_health > 0
 

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/intimidated.tres" id="2"]
+[ext_resource type="SpriteFrames" path="res://art/vfx/races/war_cry_blast_frames.tres" id="v_impact_frames"]
+
+[resource]
+script = ExtResource("1")
+id = &"ho_war_cry"
+display_name = "Grito de Guerra"
+description = "Ruge: los enemigos cercanos reciben un 20% mas de dano 3 s."
+hotkey_label = "R"
+targeting = 0
+cast_range = 0.0
+cooldown = 11.0
+damage = 6
+heal = 0
+area_radius = 150.0
+impact_delay = 0.2
+projectile_speed = 0.0
+dash_to_target = false
+status_effect = ExtResource("2")
+unlock_level = 1
+vfx_color = Color(1.0, 0.47, 0.24, 1.0)
+cast_animation = &"cast_skill"
+impact_frames = ExtResource("v_impact_frames")

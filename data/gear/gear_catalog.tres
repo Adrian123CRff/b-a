@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="GearCatalogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/GearCatalogData.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/GearData.gd" id="g"]
+[ext_resource type="Resource" path="res://data/gear/pve_iron_blade.tres" id="i0"]
+[ext_resource type="Resource" path="res://data/gear/pve_runed_focus.tres" id="i1"]
+[ext_resource type="Resource" path="res://data/gear/pve_leather_coat.tres" id="i2"]
+[ext_resource type="Resource" path="res://data/gear/pve_crypt_plate.tres" id="i3"]
+[ext_resource type="Resource" path="res://data/gear/pve_swift_charm.tres" id="i4"]
+[ext_resource type="Resource" path="res://data/gear/pve_bone_relic.tres" id="i5"]
+[ext_resource type="Resource" path="res://data/gear/pvp_gladius.tres" id="i6"]
+[ext_resource type="Resource" path="res://data/gear/pvp_arena_vest.tres" id="i7"]
+[ext_resource type="Resource" path="res://data/gear/pvp_duel_band.tres" id="i8"]
+[ext_resource type="Resource" path="res://data/gear/pvp_champion_crown.tres" id="i9"]
+
+[resource]
+script = ExtResource("1")
+items = Array[ExtResource("g")]([ExtResource("i0"), ExtResource("i1"), ExtResource("i2"), ExtResource("i3"), ExtResource("i4"), ExtResource("i5"), ExtResource("i6"), ExtResource("i7"), ExtResource("i8"), ExtResource("i9")])

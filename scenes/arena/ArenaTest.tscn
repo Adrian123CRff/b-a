@@ -1,114 +1,50 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/core/ArenaController.gd" id="1_arena"]
 [ext_resource type="PackedScene" path="res://scenes/characters/Combatant.tscn" id="2_combatant"]
-[ext_resource type="Script" path="res://scripts/ui/MoveMarker.gd" id="3_marker"]
+[ext_resource type="Script" path="res://scripts/ui/AimIndicator.gd" id="3_aim"]
 [ext_resource type="Script" path="res://scripts/core/InputRouter.gd" id="4_input"]
-[ext_resource type="Resource" path="res://data/classes/shadow_mage.tres" id="5_class"]
-[ext_resource type="Script" path="res://scripts/ui/AbilityBar.gd" id="6_ability_bar"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
-size = Vector2(1064, 24)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom"]
-size = Vector2(1064, 24)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_left"]
-size = Vector2(24, 608)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_right"]
-size = Vector2(24, 608)
+[ext_resource type="PackedScene" path="res://scenes/arena/ArenaMap.tscn" id="9_map"]
+[ext_resource type="Script" path="res://scripts/arena/ArenaCamera.gd" id="10_camera"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MatchHud.tscn" id="11_hud"]
 
 [node name="ArenaTest" type="Node2D"]
+y_sort_enabled = true
 script = ExtResource("1_arena")
 
-[node name="Floor" type="ColorRect" parent="."]
-offset_left = 120.0
-offset_top = 80.0
-offset_right = 1160.0
-offset_bottom = 640.0
-color = Color(0.137255, 0.145098, 0.192157, 1)
-mouse_filter = 2
-
-[node name="Walls" type="StaticBody2D" parent="."]
-
-[node name="Top" type="CollisionShape2D" parent="Walls"]
-position = Vector2(640, 68)
-shape = SubResource("RectangleShape2D_top")
-
-[node name="Bottom" type="CollisionShape2D" parent="Walls"]
-position = Vector2(640, 652)
-shape = SubResource("RectangleShape2D_bottom")
-
-[node name="Left" type="CollisionShape2D" parent="Walls"]
-position = Vector2(108, 360)
-shape = SubResource("RectangleShape2D_left")
-
-[node name="Right" type="CollisionShape2D" parent="Walls"]
-position = Vector2(1172, 360)
-shape = SubResource("RectangleShape2D_right")
-
-[node name="MoveMarker" type="Node2D" parent="."]
+[node name="Map" parent="." instance=ExtResource("9_map")]
 unique_name_in_owner = true
-script = ExtResource("3_marker")
 
-[node name="Diamond" type="Polygon2D" parent="MoveMarker"]
-color = Color(1, 0.882353, 0.541176, 1)
-polygon = PackedVector2Array(0, -11, 15, 0, 0, 11, -15, 0)
+[node name="AimIndicator" type="Node2D" parent="."]
+unique_name_in_owner = true
+z_index = -5
+script = ExtResource("3_aim")
 
 [node name="Player" parent="." instance=ExtResource("2_combatant")]
 unique_name_in_owner = true
-position = Vector2(400, 470)
-display_name = "Jugador"
-body_color = Color(0.360784, 0.580392, 0.960784, 1)
-class_data = ExtResource("5_class")
+position = Vector2(360, 470)
+display_name = "Tu"
 
-[node name="Dummy" parent="." instance=ExtResource("2_combatant")]
+[node name="Enemies" type="Node2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(720, 360)
-team = 1
-display_name = "Muneco"
-body_color = Color(0.898039, 0.352941, 0.380392, 1)
+y_sort_enabled = true
 
-[node name="InputRouter" type="Node" parent="."]
+[node name="Camera" type="Camera2D" parent="." node_paths=PackedStringArray("target", "map")]
+unique_name_in_owner = true
+script = ExtResource("10_camera")
+target = NodePath("../Player")
+map = NodePath("../Map")
+
+[node name="Effects" type="Node2D" parent="."]
+unique_name_in_owner = true
+z_index = 10
+
+[node name="InputRouter" type="Node" parent="." node_paths=PackedStringArray("combatant", "joystick", "ability_bar", "aim_indicator")]
 script = ExtResource("4_input")
 combatant = NodePath("../Player")
-arena = NodePath("..")
+joystick = NodePath("../HUD/SafeArea/Joystick")
+ability_bar = NodePath("../HUD/SafeArea/AbilityBar")
+aim_indicator = NodePath("../AimIndicator")
 
-[node name="HUD" type="CanvasLayer" parent="."]
-
-[node name="StatusLabel" type="Label" parent="HUD"]
+[node name="HUD" parent="." instance=ExtResource("11_hud")]
 unique_name_in_owner = true
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 72
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="BackButton" type="Button" parent="HUD"]
-unique_name_in_owner = true
-offset_left = 16.0
-offset_top = 16.0
-offset_right = 196.0
-offset_bottom = 56.0
-text = "Volver al lobby"
-
-[node name="HintLabel" type="Label" parent="HUD"]
-offset_left = 16.0
-offset_top = 668.0
-offset_right = 900.0
-offset_bottom = 696.0
-theme_override_font_sizes/font_size = 18
-text = "Tap sobre el enemigo para seleccionarlo. Q: Dardo | W: Nova (tap para confirmar) | E: Marca | Esc: cancelar/volver"
-
-[node name="AbilityBar" type="HBoxContainer" parent="HUD"]
-unique_name_in_owner = true
-offset_left = 434.0
-offset_top = 590.0
-offset_right = 914.0
-offset_bottom = 664.0
-theme_override_constants/separation = 12
-script = ExtResource("6_ability_bar")

@@ -20,8 +20,9 @@ Un script y la escena que lo usa comparten nombre: `Lobby.tscn` / `Lobby.gd`.
 ```
 scenes/     escenas por area de juego (main, lobby, arena, characters, ui)
 scripts/    logica por dominio (core, combat, movement, data, ai, ui)
-data/       recursos .tres de balance (classes, abilities, talents, gear)
-art/        sprites, vfx y assets de UI
+data/       recursos .tres de balance (classes, abilities, effects, talents, gear)
+art/        sprites, vfx y assets de UI (tema global en art/ui/nexus_theme.tres)
+audio/      sfx/*.wav y music/*.ogg (generados por tools/audio/)
 tests/      escenas y scripts de prueba aislados
 docs/       plan, convenciones y documentacion tecnica
 ```
@@ -69,17 +70,40 @@ Si para balancear hay que tocar codigo, el diseno del dato esta mal.
 ## 6. Input
 
 Acciones definidas en el Input Map, nunca teclas literales en el codigo.
+La plataforma principal es movil (horizontal); PC sirve para probar rapido.
 
 | Accion | PC | Movil |
 | --- | --- | --- |
-| `move_command` | Click izquierdo | Tap (emulado desde touch) |
-| `ability_1` | Q | Boton de HUD |
-| `ability_2` | W | Boton de HUD |
-| `ability_3` | E | Boton de HUD |
+| `move_left/right/up/down` | WASD o flechas | Joystick virtual (pulgar izquierdo) |
+| `ability_1` | Q o 1 | Boton grande de la barra |
+| `ability_2` | E o 2 | Boton de la barra |
+| `ability_3` | R o 3 | Boton de la barra |
+| `ability_4` | F o 4 | Boton de la barra (se desbloquea en nivel 3) |
+| `ui_cancel` | Esc | Boton "Salir" |
 
-El juego se disena para mouse y touch a la vez desde el primer dia.
+Botones de habilidad: toque corto = apuntado automatico al enemigo mas
+cercano; mantener y arrastrar = apuntado manual, se lanza al soltar;
+volver al centro del boton y soltar = cancelar.
 
-## 7. Commits
+`InputRouter` es la unica capa que conoce teclado, raton o touch. Los
+controles tactiles siguen su propio indice de toque (multitouch), y
+descartan los eventos de raton emulados desde touch
+(`InputEvent.DEVICE_ID_EMULATION`) para no procesar un toque dos veces.
+
+Nunca uses como `class_name` un nombre que ya exista en Godot (por
+ejemplo `VirtualJoystick`, que es nativa desde 4.7): el proyecto no abre.
+Ante la duda, busca el nombre en la referencia de clases de la version.
+
+## 7. Interfaz y audio
+
+- Textos y estilos vienen del tema global; en las escenas se usan
+  variaciones (`AccentButton`, `MutedLabel`...) en vez de overrides sueltos.
+- Cambios de pantalla siempre con `SceneRouter.goto()`.
+- Sonidos siempre con `SoundManager`; no crear AudioStreamPlayers sueltos.
+  Sonido de habilidad = `audio/sfx/cast_<ability_id>.wav`.
+- Ver `docs/features/005-interfaz-y-audio.md`.
+
+## 8. Commits
 
 Formato: `tipo: descripcion corta en minusculas`.
 
@@ -87,16 +111,20 @@ Tipos: `feat`, `fix`, `refactor`, `chore`, `docs`, `test`, `art`, `balance`.
 
 Un commit = una feature que funciona. No se commitea codigo que no corre.
 
-## 8. Comandos utiles
+## 9. Comandos utiles
 
 ```bash
 godot                                  # abrir el editor en este proyecto
 godot --headless --import              # reimportar assets sin abrir el editor
 godot --headless --quit-after 120      # arrancar el juego y detectar errores
 godot --headless res://tests/CombatSmokeTest.tscn   # prueba de humo del combate
+godot --headless res://tests/UiFlowSmokeTest.tscn   # menus, pausa y resultados
+godot --headless res://tests/ArenaMapSmokeTest.tscn # prueba de humo de las arenas
+python tools/arena/validate_layouts.py              # valida los mapas sin Godot
+python tools/arena/generate_tileset.py              # regenera el tileset del Nexo
 ```
 
-## 9. Resolucion base
+## 10. Resolucion base
 
 1280x720, estiramiento `canvas_items` con aspecto `expand`.
 El filtro de texturas por defecto es `Nearest` para conservar el pixel art nitido.

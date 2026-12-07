@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/veil.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"veil_of_shadows"
+display_name = "Velo de Sombras"
+description = "Te envuelve en sombras: mas velocidad y menos dano recibido durante 2.5 s."
+hotkey_label = "F"
+targeting = 0
+cast_range = 0.0
+cooldown = 12.0
+damage = 0
+heal = 0
+area_radius = 0.0
+impact_delay = 0.0
+projectile_speed = 0.0
+dash_to_target = false
+status_effect = ExtResource("2")
+unlock_level = 3
+vfx_color = Color(0.45, 0.3, 0.7, 1.0)
+cast_animation = &"cast_veil"

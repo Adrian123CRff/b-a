@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/forest_veil.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"he_forest_veil"
+display_name = "Fundirse con el Bosque"
+description = "Se vuelve casi intangible: 40% menos dano y +50% velocidad 2.5 s."
+hotkey_label = "F"
+targeting = 0
+cast_range = 0.0
+cooldown = 15.0
+damage = 0
+heal = 0
+area_radius = 0.0
+impact_delay = 0.0
+projectile_speed = 0.0
+dash_to_target = false
+status_effect = ExtResource("2")
+unlock_level = 3
+vfx_color = Color(0.75, 0.86, 1.0, 1.0)
+cast_animation = &"cast_skill"

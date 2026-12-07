@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://art/vfx/ironveil/earthshatter_blast_frames.tres" id="v_impact_frames"]
+[ext_resource type="SpriteFrames" path="res://art/vfx/ironveil/earthshatter_rune_frames.tres" id="v_telegraph_frames"]
+
+[resource]
+script = ExtResource("1")
+id = &"brute_quake"
+display_name = "Pisoton"
+description = "Area alrededor del bruto con aviso largo."
+hotkey_label = "E"
+targeting = 0
+cast_range = 0.0
+cooldown = 5.0
+damage = 20
+heal = 0
+area_radius = 150.0
+impact_delay = 0.9
+projectile_speed = 0.0
+dash_to_target = false
+unlock_level = 1
+vfx_color = Color(0.95, 0.4, 0.15, 0.7)
+cast_animation = &"cast_quake"
+impact_frames = ExtResource("v_impact_frames")
+telegraph_frames = ExtResource("v_telegraph_frames")

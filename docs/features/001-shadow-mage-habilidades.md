@@ -1,6 +1,7 @@
 # Feature 001 - Shadow Mage: sistema de habilidades base
 
-Estado: PENDIENTE DE REVISION HUMANA
+Estado: IMPLEMENTADA. El apuntado de la seccion 2 se reemplazo por el de la
+feature 002 (joystick + barra tactil); el resto sigue vigente.
 Fase del plan: 1 (Prototipo de Combate), sistemas 4 y 5 del orden recomendado.
 Fuente de diseno: GDD seccion 4 (Shadow Mage) y seccion 3.2 (niveles).
 

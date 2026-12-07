@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/Lobby.gd" id="1_lobby"]
+[ext_resource type="PackedScene" path="res://scenes/ui/OptionsPanel.tscn" id="3_options"]
 
 [node name="Lobby" type="Control"]
 layout_mode = 3
@@ -11,48 +12,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_lobby")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Options" parent="." instance=ExtResource("3_options")]
+unique_name_in_owner = true
+visible = false
+z_index = 10
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.0705882, 0.0705882, 0.101961, 1)
-
-[node name="Center" type="CenterContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBox" type="VBoxContainer" parent="Center"]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="Title" type="Label" parent="Center/VBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 56
-text = "NEXUS ARENA"
-horizontal_alignment = 1
-
-[node name="ResultLabel" type="Label" parent="Center/VBox"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 32)
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-horizontal_alignment = 1
-
-[node name="PlayButton" type="Button" parent="Center/VBox"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(380, 56)
-layout_mode = 2
-text = "Arena de prueba (1v1 vs Bot)"
-
-[node name="QuitButton" type="Button" parent="Center/VBox"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(380, 56)
-layout_mode = 2
-text = "Salir"
