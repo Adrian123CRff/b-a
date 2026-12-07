@@ -5,37 +5,55 @@ Estado actual: ver `docs/PROGRESO.md`.
 
 ## 1. Objetivo del Proyecto
 
-> Decision 2026-12-05: movil primero, en horizontal. Control: joystick
-> virtual a la izquierda para moverse y barra de botones de habilidad
-> abajo a la derecha (toque = auto, arrastrar = apuntar). PC queda como
-> plataforma de pruebas con WASD + Q/E/R. Ver `docs/features/002-controles-moviles-y-bot.md`.
+> Vision vigente (confirmada 2026-12-07): **brawler de arena para MOVIL**,
+> en horizontal, de partidas cortas, en la linea de los brawlers moviles
+> del mercado pero con identidad propia: razas + clases (cada combinacion
+> tiene su kit, ver `docs/RAZAS_Y_CLASES.md`), PvP y PvE instanciado y
+> estetica pixel art oscura del Nexo. PC queda como plataforma de pruebas
+> (WASD + Q/E/R). El GDD original describia un MMO de tocar para moverse y
+> seleccionar objetivo; esa parte queda descartada.
 
-Crear un juego 2D lobby-based de arena PvP y PvE instanciado para PC y movil, con control tap/click, clases profundas, gear PvP/PvE separado y estetica pixel art premium.
+Crear un juego 2D movil de arena PvP y PvE con:
 
-El objetivo de produccion recomendado no debe ser construir todo el GDD desde el inicio. Primero se debe validar el nucleo:
+- **Control de brawler**: joystick virtual a la izquierda, botones de
+  habilidad a la derecha (toque = auto-apuntado, arrastrar = apuntar).
+- **Partidas rapidas** (1-3 minutos) que se encadenan desde una pantalla
+  de inicio con un boton JUGAR grande.
+- **Cuenta y meta-progresion**: perfil con nombre y personaje principal,
+  trofeos, nivel de cuenta, monedas/gemas, recompensa diaria, camino de
+  trofeos; progreso por personaje (niveles, talentos, gear).
+- **Experiencia de primera vez completa**: pantalla de carga, creacion de
+  perfil, tutorial jugable y ajustes de movil (graficos, controles
+  tactiles, audio, idioma).
 
-- Combate 2D tap/click divertido.
-- Una clase jugable con habilidades reales.
-- Una arena 1v1 local o contra bot.
-- Una estructura de datos escalable para clases, habilidades, talentos y gear.
-- UI simple de lobby para entrar a una partida.
+El objetivo de produccion no es construir todo a la vez. Primero se valida
+el nucleo: combate tactil divertido, una arena 1v1 contra bot y el bucle
+inicio -> partida -> recompensa -> inicio.
 
 ## 2. Alcance Recomendado del MVP
 
-El MVP debe probar que Nexus Arena funciona como juego antes de invertir en sistemas grandes.
+### Experiencia movil (flujo de pantallas)
+
+Lo que un jugador ve en orden. Ver `docs/features/006-experiencia-movil-primera-vez.md`.
+
+1. Pantalla de carga con arte (rota entre variantes: arena + dos luchadores).
+2. Primera vez: crear perfil (nombre) y elegir personaje principal.
+3. Tutorial jugable guiado (se puede saltar y repetir desde Ajustes).
+4. Pantalla de inicio: perfil, trofeos, monedas/gemas, personaje destacado,
+   Mi Personaje, Equipo, selector de modo y JUGAR.
+5. Carga -> partida -> resultados (XP, trofeos, monedas, botin) -> inicio.
+6. Ajustes accesibles desde inicio y pausa.
 
 ### MVP jugable
 
-- Una arena PvP 1v1.
-- Dos personajes usando la misma clase o dos clases simples.
-- Movimiento tap/click.
-- 3 habilidades activas base.
-- Vida, energia/cooldowns, dano, curacion o escudo simple.
-- Victoria/derrota.
-- Menu principal basico.
-- Selector de personaje/clase.
-- Build exportable desde datos, aunque todavia sea sencilla.
-- Arte placeholder con sprites simples.
+- Una arena PvP 1v1 contra bot.
+- Varias clases/razas con 3-4 habilidades.
+- Joystick + botones con auto-apuntado.
+- Vida, cooldowns, dano, curacion o escudo simple.
+- Victoria/derrota con recompensas.
+- Flujo movil completo (lista de arriba).
+- Build Android exportable.
+- Arte pixel art original (placeholder aceptable mientras se valida).
 
 ### Fuera del MVP
 
@@ -44,8 +62,8 @@ El MVP debe probar que Nexus Arena funciona como juego antes de invertir en sist
 - 5v5.
 - Gremios.
 - Raids.
-- Tienda.
-- Pase de temporada.
+- Tienda real (monedas/gemas ya existen pero no se gastan).
+- Pase de temporada y eventos (la pantalla de inicio ya tiene su sitio).
 - Invasiones PvPvE.
 - Sistema completo de talentos de las 5 clases.
 
@@ -137,7 +155,7 @@ Duracion estimada: 1-2 semanas.
 
 Entregables:
 
-- Movimiento tap/click.
+- Movimiento con joystick virtual (WASD en PC).
 - Personaje con vida, colisiones y orientacion.
 - Sistema basico de habilidades.
 - Cooldowns.
@@ -190,10 +208,14 @@ Entregables:
 - Entrada a arena 1v1.
 - Retorno al lobby al terminar partida.
 - Persistencia local temporal del roster.
+- Experiencia movil de primera vez: pantalla de carga, creacion de perfil
+  con personaje principal, tutorial jugable, ajustes completos y pantalla
+  de inicio estilo brawler (feature 006).
 
 Criterio de terminado:
 
-- El flujo completo funciona: abrir juego, elegir personaje, entrar a arena, jugar, terminar, volver al lobby.
+- El flujo completo funciona: abrir juego, crear perfil, tutorial, inicio,
+  JUGAR, partida, resultados con trofeos y monedas, volver al inicio.
 
 ### Fase 4 - Vertical Slice PvP 1v1 / 2v2
 
@@ -290,7 +312,7 @@ Criterio de terminado:
 ## 6. Orden Recomendado de Sistemas
 
 1. Proyecto base y control de versiones.
-2. Movimiento tap/click.
+2. Movimiento con joystick virtual (WASD en PC).
 3. Combatant + vida + muerte.
 4. Habilidades activas.
 5. Cooldowns y UI HUD.
@@ -374,9 +396,12 @@ Cinco clases con tres ramas cada una pueden explotar en complejidad. Primero cre
 
 Sprites frame-by-frame de 64x80 con VFX HD requieren mucho tiempo. Usar placeholders hasta que el combate este validado.
 
-### Movil + PC
+### Movil primero
 
-Disenar desde el inicio para ambas entradas: mouse y touch. La UI debe probarse temprano en resoluciones moviles.
+Todo se disena para pulgares en horizontal: botones de 64 px o mas, nada
+interactivo donde se apoyan las manos salvo los controles de juego, zona
+segura del notch, partidas cortas y que una llamada pause la partida. PC
+sirve para probar rapido. La UI debe probarse pronto en un movil real.
 
 ## 10. Primer Sprint Recomendado
 
@@ -384,7 +409,7 @@ Duracion: 1 semana.
 
 Objetivo:
 
-Tener una arena de prueba ejecutable con movimiento tap/click y un personaje con vida.
+Tener una arena de prueba ejecutable con movimiento con joystick y un personaje con vida.
 
 Tareas:
 
@@ -417,7 +442,8 @@ Una vertical slice convincente de Nexus Arena debe incluir:
 - Arte temporal legible.
 - Musica/sonido minimo.
 - Fin de partida.
-- Build exportable para PC.
+- Flujo movil completo: carga, perfil, tutorial, inicio, ajustes.
+- Build exportable para Android (y PC para pruebas).
 
 Esta version es la mejor candidata para mostrar a testers, amigos o posibles colaboradores.
 
@@ -428,7 +454,7 @@ El siguiente paso recomendado es construir la base tecnica del Sprint 1:
 1. Ordenar la estructura de carpetas.
 2. Crear escena principal.
 3. Crear arena de prueba.
-4. Implementar movimiento tap/click.
+4. Implementar movimiento con joystick.
 5. Implementar vida y dano.
 
 Despues de eso, se puede empezar a convertir el GDD en tareas tecnicas pequenas y commits verificables.
