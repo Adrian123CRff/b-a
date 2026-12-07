@@ -55,6 +55,27 @@ VISUALS = {
 		"overlay_frames": f"frames:{IV}bastion_aura_frames.tres",
 		"overlay_on_body": "true",
 	},
+	"data/enemies/ghoul.tres": {"sprite_frames": "frames:res://art/characters/enemies/ghoul/ghoul_frames.tres"},
+	"data/enemies/brute.tres": {"sprite_frames": "frames:res://art/characters/enemies/brute/brute_frames.tres"},
+	"data/enemies/hexer.tres": {"sprite_frames": "frames:res://art/characters/enemies/hexer/hexer_frames.tres"},
+	"data/abilities/ghoul_claw.tres": {
+		"cast_animation": '&"attack"',
+		"impact_frames": f"frames:{EN}claw_slash_frames.tres",
+	},
+	"data/abilities/hex_bolt.tres": {
+		"cast_animation": '&"attack"',
+		"projectile_frames": f"frames:{EN}hex_bolt_projectile_frames.tres",
+		"impact_frames": f"frames:{EN}hex_bolt_impact_frames.tres",
+	},
+	"data/abilities/brute_smash.tres": {
+		"cast_animation": '&"attack"',
+		"impact_frames": f"frames:{IV}melee_impact_frames.tres",
+	},
+	"data/abilities/brute_quake.tres": {
+		"cast_animation": '&"cast_quake"',
+		"impact_frames": f"frames:{IV}earthshatter_blast_frames.tres",
+		"telegraph_frames": f"frames:{IV}earthshatter_rune_frames.tres",
+	},
 }
 
 

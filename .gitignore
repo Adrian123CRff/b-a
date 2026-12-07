@@ -19,3 +19,4 @@ export_credentials.cfg
 *.keystore
 *.jks
 .env
+__pycache__/

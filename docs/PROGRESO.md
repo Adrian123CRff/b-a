@@ -75,10 +75,13 @@ Deuda tecnica conocida:
 
 Sin comenzar (online, alpha, live ops). Ver el plan de desarrollo.
 
-## Arte y animaciones (feature 004)  [SHADOW MAGE HECHO]
+## Arte y animaciones (feature 004)  [HEROES Y ENEMIGOS HECHOS]
 
 - [x] Sprites originales del Shadow Mage: idle, run, attack, cast_nova,
       cast_mark, hurt, death.
 - [x] VFX de las 3 habilidades y sello de la Marca.
 - [x] Vitrina `tests/CharacterShowcase.tscn` para revisar animaciones.
-- [ ] Siguiente clase con el mismo pipeline.
+- [x] Ironveil: 9 animaciones y VFX (golpe, carga, quiebratierra, bastion).
+- [x] Velo de Sombras del Shadow Mage.
+- [x] Enemigos PvE: Necrofago, Bruto, Hechicero Maldito.
+- [ ] Clases restantes del GDD con el mismo pipeline.
