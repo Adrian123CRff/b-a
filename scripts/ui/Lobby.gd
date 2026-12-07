@@ -146,6 +146,12 @@ func _build_top_bar() -> void:
 	fill.bg_color = Color(0.35, 0.75, 1.0)
 	fill.set_corner_radius_all(6)
 	_xp_bar.add_theme_stylebox_override("fill", fill)
+	var track := StyleBoxFlat.new()
+	track.bg_color = Color(0.03, 0.03, 0.08)
+	track.border_color = Color(0.35, 0.75, 1.0, 0.5)
+	track.set_border_width_all(1)
+	track.set_corner_radius_all(6)
+	_xp_bar.add_theme_stylebox_override("background", track)
 	info.add_child(_xp_bar)
 
 	# Trofeos.

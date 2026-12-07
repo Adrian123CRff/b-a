@@ -71,6 +71,10 @@ func setup(controller: Node, map: ArenaMap, player: Combatant, hud: MatchHud) ->
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build_overlay()
+	# La ayuda fija del HUD se solapa con las instrucciones del tutorial.
+	var hint := _hud.get_node_or_null("%HintLabel") as CanvasItem
+	if hint != null:
+		hint.hide()
 	_player.abilities.ability_used.connect(_on_ability_used)
 	_player.health.health_changed.connect(_on_player_health_changed)
 	var bar := _hud.get_node("%AbilityBar") as AbilityBar

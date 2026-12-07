@@ -150,7 +150,7 @@ func _build_ui(vignette: LoadingVignetteData) -> void:
 	add_child(dim_layer)
 	var dim := ColorRect.new()
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	dim.color = Color(0.02, 0.01, 0.06, 0.45)
+	dim.color = Color(0.02, 0.01, 0.06, 0.3)
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dim_layer.add_child(dim)
 
@@ -177,15 +177,15 @@ func _build_ui(vignette: LoadingVignetteData) -> void:
 		tagline.set_anchors_preset(Control.PRESET_CENTER_TOP)
 		tagline.offset_left = -300
 		tagline.offset_right = 300
-		tagline.offset_top = 196
-		tagline.offset_bottom = 226
+		tagline.offset_top = 232
+		tagline.offset_bottom = 262
 		root.add_child(tagline)
 
 	# Barra de progreso abajo al centro.
 	var bottom := VBoxContainer.new()
 	bottom.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	bottom.offset_left = -300
-	bottom.offset_right = 300
+	bottom.offset_left = -270
+	bottom.offset_right = 270
 	bottom.offset_top = -150
 	bottom.offset_bottom = -24
 	bottom.add_theme_constant_override("separation", 8)
@@ -197,7 +197,7 @@ func _build_ui(vignette: LoadingVignetteData) -> void:
 	_caption.add_theme_constant_override("outline_size", 6)
 	bottom.add_child(_caption)
 	var bar_holder := Control.new()
-	bar_holder.custom_minimum_size = Vector2(600, 38)
+	bar_holder.custom_minimum_size = Vector2(540, 38)
 	bottom.add_child(bar_holder)
 	_bar = ProgressBar.new()
 	_bar.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -228,7 +228,7 @@ func _add_fighter(root: Control, data: ClassData, rune: Color, right_side: bool)
 	fighter.idle_action_interval = 2.4 if right_side else 2.0
 	fighter.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	fighter.feet_margin = 70.0
-	var anchor := 0.78 if right_side else 0.22
+	var anchor := 0.84 if right_side else 0.16
 	fighter.anchor_left = anchor
 	fighter.anchor_right = anchor
 	fighter.anchor_top = 1.0
@@ -248,8 +248,9 @@ func _add_fighter(root: Control, data: ClassData, rune: Color, right_side: bool)
 	name_label.anchor_bottom = 1.0
 	name_label.offset_left = -200
 	name_label.offset_right = 200
-	name_label.offset_top = -100
-	name_label.offset_bottom = -70
+	# Encima de la cabeza, para no chocar con la barra.
+	name_label.offset_top = -390
+	name_label.offset_bottom = -360
 	root.add_child(name_label)
 
 

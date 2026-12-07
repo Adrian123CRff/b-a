@@ -195,7 +195,7 @@ func _hero_button(data: ClassData) -> Button:
 	var button := Button.new()
 	button.toggle_mode = true
 	button.button_group = _hero_group
-	button.custom_minimum_size = Vector2(168, 168)
+	button.custom_minimum_size = Vector2(168, 180)
 	button.set_meta(&"sfx", &"ui_select")
 	var box := UiKit.vbox(2)
 	box.set_anchors_preset(Control.PRESET_FULL_RECT)
