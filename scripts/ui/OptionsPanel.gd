@@ -248,7 +248,7 @@ func _add_account_section(parent: Control) -> void:
 			PlayerProfile.rename(name_edit.text)
 			feedback.text = tr("Nombre guardado.")
 		else:
-			feedback.text = tr(error)
+			feedback.text = error
 			SoundManager.play_ui(&"ui_error"))
 
 	var tutorial := Button.new()

@@ -103,7 +103,7 @@ func _show_name_step() -> void:
 func _confirm_name() -> void:
 	var error := PlayerProfile.validate_name(_name_edit.text)
 	if not error.is_empty():
-		_error_label.text = tr(error)
+		_error_label.text = error
 		SoundManager.play_ui(&"ui_error")
 		return
 	PlayerProfile.player_name = _name_edit.text.strip_edges()

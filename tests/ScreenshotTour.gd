@@ -53,6 +53,17 @@ func _run() -> void:
 		await _wait(0.4)
 		await _shot("9_ajustes_%d" % tab)
 	options.close()
+	GameSettings.set_value(&"language", "en")
+	SceneRouter.goto(&"lobby")
+	await _wait(1.2)
+	await _shot("10_inicio_ingles")
+	GameSettings.set_value(&"language", "es")
+	GameState.selected_class_id = &"rogue_orc"
+	SceneRouter.goto(&"main")
+	await _wait(2.0)
+	await _shot("11_carga_2")
+	await _wait(2.0)
+	await _shot("12_inicio_otro_personaje")
 	get_tree().quit()
 
 

@@ -184,10 +184,10 @@ func _build_ui(vignette: LoadingVignetteData) -> void:
 	# Barra de progreso abajo al centro.
 	var bottom := VBoxContainer.new()
 	bottom.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	bottom.offset_left = -270
-	bottom.offset_right = 270
+	bottom.offset_left = -420
+	bottom.offset_right = 420
 	bottom.offset_top = -150
-	bottom.offset_bottom = -24
+	bottom.offset_bottom = -16
 	bottom.add_theme_constant_override("separation", 8)
 	bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(bottom)
@@ -198,6 +198,7 @@ func _build_ui(vignette: LoadingVignetteData) -> void:
 	bottom.add_child(_caption)
 	var bar_holder := Control.new()
 	bar_holder.custom_minimum_size = Vector2(540, 38)
+	bar_holder.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	bottom.add_child(bar_holder)
 	_bar = ProgressBar.new()
 	_bar.set_anchors_preset(Control.PRESET_FULL_RECT)

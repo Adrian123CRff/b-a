@@ -65,16 +65,16 @@ func has_profile() -> bool:
 	return not player_name.is_empty() and main_class_id != &""
 
 
-## Devuelve un texto de error o "" si el nombre vale.
+## Devuelve un texto de error (ya traducido) o "" si el nombre vale.
 static func validate_name(value: String) -> String:
 	var clean := value.strip_edges()
 	if clean.length() < NAME_MIN:
-		return "El nombre necesita al menos %d letras." % NAME_MIN
+		return TranslationServer.translate("El nombre necesita al menos %d letras.") % NAME_MIN
 	if clean.length() > NAME_MAX:
-		return "Máximo %d caracteres." % NAME_MAX
+		return TranslationServer.translate("Máximo %d caracteres.") % NAME_MAX
 	for c in clean:
 		if not (c.is_valid_identifier() or c == " " or c.is_valid_int() or c in "áéíóúñÁÉÍÓÚÑü-."):
-			return "Usa solo letras, números, espacios, guion o punto."
+			return TranslationServer.translate("Usa solo letras, números, espacios, guion o punto.")
 	return ""
 
 

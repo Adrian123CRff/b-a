@@ -11,8 +11,6 @@ extends Control
 signal tapped
 
 const FEET_ROW: float = 44.0
-## Animaciones que se prueban, en orden, al hacer una accion.
-const ACTION_ANIMS: Array[StringName] = [&"attack", &"cast_nova", &"cast_mark", &"cast_veil", &"cast_charge", &"cast_bastion"]
 
 @export var frames: SpriteFrames:
 	set(value):
@@ -71,10 +69,11 @@ func _gui_input(event: InputEvent) -> void:
 func play_action() -> void:
 	if frames == null or _sprite == null:
 		return
+	# Acciones: "attack" y cualquier "cast_*" que tenga el personaje.
 	var available: Array[StringName] = []
-	for anim in ACTION_ANIMS:
-		if frames.has_animation(anim):
-			available.append(anim)
+	for anim in frames.get_animation_names():
+		if anim == "attack" or anim.begins_with("cast_"):
+			available.append(StringName(anim))
 	if available.is_empty():
 		return
 	var anim := available[_action_cursor % available.size()]

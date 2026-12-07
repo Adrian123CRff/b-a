@@ -328,7 +328,7 @@ func _fill_stats(report: Dictionary) -> void:
 		rows.append(["Botín", loot.display_name, LOOT_COLOR])
 	for row in rows:
 		var name_label := Label.new()
-		name_label.text = row[0]
+		name_label.text = tr(row[0])
 		name_label.theme_type_variation = &"MutedLabel"
 		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_stats_grid.add_child(name_label)
