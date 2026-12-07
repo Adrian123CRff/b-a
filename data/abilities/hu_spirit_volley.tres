@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/necrosis.tres" id="2"]
+[ext_resource type="SpriteFrames" path="res://art/vfx/races/spirit_rune_frames.tres" id="v_telegraph_frames"]
+[ext_resource type="SpriteFrames" path="res://art/vfx/races/spirit_blast_frames.tres" id="v_impact_frames"]
+
+[resource]
+script = ExtResource("1")
+id = &"hu_spirit_volley"
+display_name = "Descarga Espectral"
+description = "Flechas fantasma caen sobre la zona y dejan necrosis."
+hotkey_label = "F"
+targeting = 2
+cast_range = 480.0
+cooldown = 10.0
+damage = 20
+heal = 0
+area_radius = 120.0
+impact_delay = 0.8
+projectile_speed = 0.0
+dash_to_target = false
+status_effect = ExtResource("2")
+unlock_level = 3
+vfx_color = Color(0.43, 1.0, 0.9, 1.0)
+cast_animation = &"cast_volley"
+telegraph_frames = ExtResource("v_telegraph_frames")
+impact_frames = ExtResource("v_impact_frames")

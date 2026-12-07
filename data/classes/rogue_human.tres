@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ClassData.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="a"]
+[ext_resource type="Resource" path="res://data/abilities/rh_thrust.tres" id="a1"]
+[ext_resource type="Resource" path="res://data/abilities/rh_lunge.tres" id="a2"]
+[ext_resource type="Resource" path="res://data/abilities/rh_blade_flurry.tres" id="a3"]
+[ext_resource type="Resource" path="res://data/abilities/rh_evasion.tres" id="a4"]
+[ext_resource type="SpriteFrames" path="res://art/characters/rogue_human/rogue_human_frames.tres" id="v_sprite_frames"]
+
+[resource]
+script = ExtResource("1")
+id = &"rogue_human"
+display_name = "Picaro Humano"
+role = "DPS cuerpo a cuerpo / Movilidad"
+description = "Duelista agil: entra con Embestida, castiga de cerca y sale ileso con Evasion."
+difficulty = 2
+max_health = 105
+move_speed = 285.0
+body_color = Color(0.85, 0.88, 0.95, 1.0)
+base_abilities = Array[ExtResource("a")]([ExtResource("a1"), ExtResource("a2"), ExtResource("a3"), ExtResource("a4")])
+ai_preferred_distance = 60.0
+ai_aggression = 0.6
+xp_reward = 0
+race = &"human"
+race_name = "Humano"
+archetype = &"rogue"
+archetype_name = "Picaro"
+sprite_frames = ExtResource("v_sprite_frames")

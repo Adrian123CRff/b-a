@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/plague_poison.tres" id="2"]
+[ext_resource type="SpriteFrames" path="res://art/vfx/races/rot_slash_frames.tres" id="v_impact_frames"]
+
+[resource]
+script = ExtResource("1")
+id = &"ru_grave_leap"
+display_name = "Salto Sepulcral"
+description = "Salta sobre el enemigo y le inocula la plaga."
+hotkey_label = "E"
+targeting = 1
+cast_range = 330.0
+cooldown = 7.0
+damage = 10
+heal = 0
+area_radius = 0.0
+impact_delay = 0.0
+projectile_speed = 0.0
+dash_to_target = true
+dash_speed = 1050.0
+status_effect = ExtResource("2")
+unlock_level = 1
+vfx_color = Color(0.5, 0.9, 0.25, 1.0)
+cast_animation = &"cast_lunge"
+impact_frames = ExtResource("v_impact_frames")

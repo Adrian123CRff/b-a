@@ -7,6 +7,10 @@ extends Node2D
 const CLASS_PATHS: Array[String] = [
 	"res://data/classes/shadow_mage.tres",
 	"res://data/classes/ironveil.tres",
+	"res://data/classes/rogue_human.tres",
+	"res://data/classes/rogue_undead.tres",
+	"res://data/classes/hunter_human.tres",
+	"res://data/classes/hunter_undead.tres",
 	"res://data/enemies/ghoul.tres",
 	"res://data/enemies/brute.tres",
 	"res://data/enemies/hexer.tres",

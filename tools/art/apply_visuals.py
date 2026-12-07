@@ -14,6 +14,7 @@ import re
 SM = "res://art/vfx/shadow_mage/"
 IV = "res://art/vfx/ironveil/"
 EN = "res://art/vfx/enemies/"
+RA = "res://art/vfx/races/"
 
 # ruta del .tres -> {propiedad: valor}; los valores "frames:<ruta>" se
 # convierten en ExtResource de tipo SpriteFrames.
@@ -76,6 +77,42 @@ VISUALS = {
 		"impact_frames": f"frames:{IV}earthshatter_blast_frames.tres",
 		"telegraph_frames": f"frames:{IV}earthshatter_rune_frames.tres",
 	},
+	# --- Razas: Picaro y Cazador (Humano / No-muerto) ---
+	"data/classes/rogue_human.tres": {"sprite_frames": "frames:res://art/characters/rogue_human/rogue_human_frames.tres"},
+	"data/classes/rogue_undead.tres": {"sprite_frames": "frames:res://art/characters/rogue_undead/rogue_undead_frames.tres"},
+	"data/classes/hunter_human.tres": {"sprite_frames": "frames:res://art/characters/hunter_human/hunter_human_frames.tres"},
+	"data/classes/hunter_undead.tres": {"sprite_frames": "frames:res://art/characters/hunter_undead/hunter_undead_frames.tres"},
+	"data/abilities/rh_thrust.tres": {"cast_animation": '&"attack"', "impact_frames": f"frames:{RA}steel_slash_frames.tres"},
+	"data/abilities/rh_lunge.tres": {"cast_animation": '&"cast_lunge"', "impact_frames": f"frames:{RA}steel_slash_frames.tres"},
+	"data/abilities/rh_blade_flurry.tres": {"cast_animation": '&"cast_spin"', "impact_frames": f"frames:{RA}blade_whirl_blast_frames.tres"},
+	"data/abilities/rh_evasion.tres": {"cast_animation": '&"cast_buff"'},
+	"data/abilities/ru_rot_blade.tres": {"cast_animation": '&"attack"', "impact_frames": f"frames:{RA}rot_slash_frames.tres"},
+	"data/abilities/ru_grave_leap.tres": {"cast_animation": '&"cast_lunge"', "impact_frames": f"frames:{RA}rot_slash_frames.tres"},
+	"data/abilities/ru_plague_cloud.tres": {"cast_animation": '&"cast_throw"',
+		"telegraph_frames": f"frames:{RA}plague_rune_frames.tres", "impact_frames": f"frames:{RA}plague_cloud_frames.tres"},
+	"data/abilities/ru_deathless.tres": {"cast_animation": '&"cast_buff"'},
+	"data/abilities/hh_true_shot.tres": {"cast_animation": '&"attack"',
+		"projectile_frames": f"frames:{RA}arrow_projectile_frames.tres", "impact_frames": f"frames:{RA}arrow_impact_frames.tres"},
+	"data/abilities/hh_piercing_arrow.tres": {"cast_animation": '&"cast_power"',
+		"projectile_frames": f"frames:{RA}arrow_projectile_frames.tres", "impact_frames": f"frames:{RA}arrow_impact_frames.tres"},
+	"data/abilities/hh_arrow_volley.tres": {"cast_animation": '&"cast_volley"',
+		"telegraph_frames": f"frames:{RA}volley_rune_frames.tres", "impact_frames": f"frames:{RA}volley_blast_frames.tres"},
+	"data/abilities/hh_hunting_net.tres": {"cast_animation": '&"cast_skill"',
+		"telegraph_frames": f"frames:{RA}net_rune_frames.tres", "impact_frames": f"frames:{RA}net_blast_frames.tres"},
+	"data/abilities/hu_necrotic_arrow.tres": {"cast_animation": '&"attack"',
+		"projectile_frames": f"frames:{RA}necro_arrow_projectile_frames.tres", "impact_frames": f"frames:{RA}necro_impact_frames.tres"},
+	"data/abilities/hu_bone_arrow.tres": {"cast_animation": '&"cast_power"',
+		"projectile_frames": f"frames:{RA}bone_arrow_projectile_frames.tres", "impact_frames": f"frames:{RA}necro_impact_frames.tres"},
+	"data/abilities/hu_banshee_wail.tres": {"cast_animation": '&"cast_skill"', "impact_frames": f"frames:{RA}wail_blast_frames.tres"},
+	"data/abilities/hu_spirit_volley.tres": {"cast_animation": '&"cast_volley"',
+		"telegraph_frames": f"frames:{RA}spirit_rune_frames.tres", "impact_frames": f"frames:{RA}spirit_blast_frames.tres"},
+	"data/effects/plague_poison.tres": {"overlay_frames": f"frames:{RA}poison_mark_frames.tres"},
+	"data/effects/necrosis.tres": {"overlay_frames": f"frames:{RA}necrosis_mark_frames.tres"},
+	"data/effects/snared.tres": {"overlay_frames": f"frames:{RA}snared_mark_frames.tres"},
+	"data/effects/dread.tres": {"overlay_frames": f"frames:{RA}dread_aura_frames.tres", "overlay_on_body": "true"},
+	"data/effects/brittle.tres": {"overlay_frames": f"frames:{RA}brittle_aura_frames.tres", "overlay_on_body": "true"},
+	"data/effects/evasion.tres": {"overlay_frames": f"frames:{RA}evasion_aura_frames.tres", "overlay_on_body": "true"},
+	"data/effects/undying.tres": {"overlay_frames": f"frames:{RA}undying_aura_frames.tres", "overlay_on_body": "true"},
 }
 
 

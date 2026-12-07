@@ -104,4 +104,7 @@ Sin comenzar (online, alpha, live ops). Ver el plan de desarrollo.
 - [x] Ironveil: 9 animaciones y VFX (golpe, carga, quiebratierra, bastion).
 - [x] Velo de Sombras del Shadow Mage.
 - [x] Enemigos PvE: Necrofago, Bruto, Hechicero Maldito.
-- [ ] Clases restantes del GDD con el mismo pipeline.
+- [x] Sistema raza + clase (`docs/RAZAS_Y_CLASES.md`): Picaro y Cazador en
+      Humano y No-muerto, jugables, con sprites, animaciones y VFX.
+- [x] Selector de personaje con el sprite animado de cada clase.
+- [ ] Talentos de las clases con raza; razas Elfo y Orco.
