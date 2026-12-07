@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=43 format=3]
+[gd_resource type="SpriteFrames" load_steps=48 format=3]
 
 [ext_resource type="Texture2D" path="res://art/characters/shadow_mage/shadow_mage_sheet.png" id="1_sheet"]
 
@@ -122,49 +122,69 @@ region = Rect2(256, 192, 64, 48)
 atlas = ExtResource("1_sheet")
 region = Rect2(320, 192, 64, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hurt_0"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_cast_veil_0"]
 atlas = ExtResource("1_sheet")
 region = Rect2(0, 240, 64, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hurt_1"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_cast_veil_1"]
 atlas = ExtResource("1_sheet")
 region = Rect2(64, 240, 64, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hurt_2"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_cast_veil_2"]
 atlas = ExtResource("1_sheet")
 region = Rect2(128, 240, 64, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_death_0"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_cast_veil_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(192, 240, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cast_veil_4"]
+atlas = ExtResource("1_sheet")
+region = Rect2(256, 240, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hurt_0"]
 atlas = ExtResource("1_sheet")
 region = Rect2(0, 288, 64, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_death_1"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_hurt_1"]
 atlas = ExtResource("1_sheet")
 region = Rect2(64, 288, 64, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_death_2"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_hurt_2"]
 atlas = ExtResource("1_sheet")
 region = Rect2(128, 288, 64, 48)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_death_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 336, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_death_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(64, 336, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_death_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(128, 336, 64, 48)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_death_3"]
 atlas = ExtResource("1_sheet")
-region = Rect2(192, 288, 64, 48)
+region = Rect2(192, 336, 64, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_death_4"]
 atlas = ExtResource("1_sheet")
-region = Rect2(256, 288, 64, 48)
+region = Rect2(256, 336, 64, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_death_5"]
 atlas = ExtResource("1_sheet")
-region = Rect2(320, 288, 64, 48)
+region = Rect2(320, 336, 64, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_death_6"]
 atlas = ExtResource("1_sheet")
-region = Rect2(384, 288, 64, 48)
+region = Rect2(384, 336, 64, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_death_7"]
 atlas = ExtResource("1_sheet")
-region = Rect2(448, 288, 64, 48)
+region = Rect2(448, 336, 64, 48)
 
 [resource]
 animations = [{
@@ -281,6 +301,26 @@ animations = [{
 }],
 "loop": false,
 "name": &"cast_mark",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cast_veil_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cast_veil_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cast_veil_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cast_veil_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cast_veil_4")
+}],
+"loop": false,
+"name": &"cast_veil",
 "speed": 12.0
 }, {
 "frames": [{

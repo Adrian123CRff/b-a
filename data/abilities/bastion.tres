@@ -21,3 +21,4 @@ dash_to_target = false
 status_effect = ExtResource("2")
 unlock_level = 1
 vfx_color = Color(0.85, 0.75, 0.4, 1.0)
+cast_animation = &"cast_bastion"

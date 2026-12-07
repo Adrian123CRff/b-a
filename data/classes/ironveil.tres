@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://data/abilities/bastion.tres" id="a3"]
 [ext_resource type="Resource" path="res://data/abilities/earthshatter.tres" id="a4"]
 [ext_resource type="Script" path="res://scripts/data/TalentData.gd" id="t"]
+[ext_resource type="SpriteFrames" path="res://art/characters/ironveil/ironveil_frames.tres" id="v_sprite_frames"]
 
 [sub_resource type="Resource" id="tal_1"]
 script = ExtResource("t")
@@ -113,3 +114,4 @@ talents = Array[ExtResource("t")]([SubResource("tal_1"), SubResource("tal_2"), S
 ai_preferred_distance = 55.0
 ai_aggression = 0.6
 xp_reward = 0
+sprite_frames = ExtResource("v_sprite_frames")
