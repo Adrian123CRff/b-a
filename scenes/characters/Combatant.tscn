@@ -34,6 +34,7 @@ shape = SubResource("CircleShape2D_body")
 
 [node name="HealthBar" type="ProgressBar" parent="."]
 unique_name_in_owner = true
+z_index = 8
 offset_left = -32.0
 offset_top = -92.0
 offset_right = 32.0

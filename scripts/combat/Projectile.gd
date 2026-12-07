@@ -1,7 +1,9 @@
 class_name AbilityProjectile
 extends Node2D
-## Proyectil dirigido: persigue al centro del objetivo y no falla.
-## Si el objetivo muere en vuelo, se descarta sin aplicar nada.
+## Proyectil dirigido: persigue al centro del objetivo.
+## Si el objetivo muere en vuelo, se descarta sin aplicar nada. Si en la
+## arena hay un muro, pilar, cristal o brasero por medio, choca con el y
+## no hace dano: ponerse detras de un obstaculo cubre.
 
 ## Distancia a la que se considera que el proyectil ha impactado.
 const HIT_DISTANCE: float = 10.0
@@ -14,8 +16,12 @@ var target: Combatant
 var source: Combatant
 var ability: AbilityData
 
+var _map: ArenaMap
+
 
 func _ready() -> void:
+	z_index = ArenaMap.Z_AIR_FX
+	_map = get_tree().get_first_node_in_group(&"arena_map") as ArenaMap
 	if ability.projectile_frames != null:
 		var sprite := AnimatedSprite2D.new()
 		sprite.sprite_frames = ability.projectile_frames
@@ -39,7 +45,13 @@ func _physics_process(delta: float) -> void:
 		_hit()
 		return
 	rotation = global_position.angle_to_point(aim)
-	global_position = global_position.move_toward(aim, step)
+	var next := global_position.move_toward(aim, step)
+	if _map != null:
+		var blocked_at := _map.find_projectile_block(global_position, next)
+		if blocked_at != Vector2.INF:
+			_hit_obstacle(blocked_at)
+			return
+	global_position = next
 
 
 func _hit() -> void:
@@ -48,4 +60,10 @@ func _hit() -> void:
 		target.effects.apply(ability.status_effect)
 	if ability.damage > 0:
 		target.take_damage(ability.damage)
+	queue_free()
+
+
+func _hit_obstacle(at: Vector2) -> void:
+	global_position = at
+	VfxBurst.spawn(get_parent(), ability.impact_frames, global_position, PIXEL_SCALE * 0.7, rotation)
 	queue_free()

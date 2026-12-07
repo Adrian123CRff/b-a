@@ -14,10 +14,14 @@ config/name="Nexus Arena"
 run/main_scene="res://scenes/main/Main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+config/quit_on_go_back=false
 
 [autoload]
 
 GameState="*res://scripts/core/GameState.gd"
+GameSettings="*res://scripts/core/GameSettings.gd"
+SoundManager="*res://scripts/audio/SoundManager.gd"
+ScreenTransition="*res://scripts/ui/ScreenTransition.gd"
 SceneRouter="*res://scripts/core/SceneRouter.gd"
 
 [display]
@@ -27,6 +31,11 @@ window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=4
+
+[gui]
+
+theme/custom="res://art/ui/nexus_theme.tres"
+common/drop_mouse_on_gui_input_disabled=true
 
 [input]
 

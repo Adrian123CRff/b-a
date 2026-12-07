@@ -32,6 +32,16 @@ const TILE_RUNE := Vector2i(6, 1)
 const TILE_CONDUIT := Vector2i(7, 1)
 
 const WALKABLE_SYMBOLS: String = ".,+=gAB"
+## Lo que detiene un proyectil: muros, pilares, cristales y braseros.
+## Los abismos no: por encima de un pozo se puede disparar.
+const PROJECTILE_BLOCKING_SYMBOLS: String = "#o*L"
+## Capas de dibujo. Los personajes y los obstaculos van en 0 ordenados por
+## Y; el suelo y las areas por debajo, los numeros y destellos por encima.
+const Z_VOID: int = -20
+const Z_FLOOR: int = -10
+const Z_GROUND_FX: int = -5
+const Z_AIR_FX: int = 5
+const Z_OVERLAY: int = 10
 ## Distancia de los pies al centro del circulo de colision del
 ## Combatant; se suma al centro del tile para que aparezca centrado.
 const SPAWN_FOOT_OFFSET := Vector2(0, 18)
@@ -49,6 +59,8 @@ var _flicker_lights: Array[PointLight2D] = []
 var _flicker_base: Array[float] = []
 var _time: float = 0.0
 var _light_texture: GradientTexture2D
+var _void: Polygon2D
+var _astar: AStarGrid2D
 
 @onready var _floor_layer: TileMapLayer = %FloorLayer
 @onready var _decor_layer: TileMapLayer = %DecorLayer
@@ -60,6 +72,20 @@ var _light_texture: GradientTexture2D
 
 
 func _ready() -> void:
+	add_to_group(&"arena_map")
+	# El suelo va por debajo de todo lo que se ordena por Y; los obstaculos
+	# (SolidLayer) se ordenan con los personajes: si pasas por detras de un
+	# pilar, el pilar te tapa.
+	y_sort_enabled = true
+	_solid_layer.y_sort_enabled = true
+	for layer: TileMapLayer in [_floor_layer, _decor_layer, _rune_layer]:
+		layer.z_index = Z_FLOOR
+	_motes.z_index = Z_AIR_FX
+	_void = Polygon2D.new()
+	_void.name = "Void"
+	_void.z_index = Z_VOID
+	add_child(_void)
+	move_child(_void, 0)
 	var selected := _load_selected_layout()
 	if selected != null:
 		layout = selected
@@ -84,6 +110,7 @@ func build() -> void:
 		child.queue_free()
 	_flicker_lights.clear()
 	_flicker_base.clear()
+	_astar = null
 	_spawns = {Combatant.Team.PLAYER: [], Combatant.Team.ENEMY: []}
 	if layout == null or layout.rows.is_empty():
 		push_error("ArenaMap: no hay ArenaLayout asignado.")
@@ -135,7 +162,7 @@ func build() -> void:
 	_ambient.color = layout.ambient_color if lights_enabled else Color.WHITE
 	_build_lights(crystals, braziers, core_sum / core_count if core_count > 0 else Vector2.INF)
 	_build_motes()
-	queue_redraw()
+	_build_void()
 
 
 ## Punto de aparicion global para un equipo. Con varios jugadores por
@@ -180,12 +207,112 @@ static func list_arena_ids() -> Array[StringName]:
 	return ids
 
 
-func _draw() -> void:
-	# Fondo enorme del vacio: rellena lo que la camara muestre fuera del
-	# mapa en pantallas mas anchas que 16:9.
-	if layout != null:
-		draw_rect(Rect2(-4096, -4096, 8192 + layout.get_size().x * TILE_SIZE,
-				8192 + layout.get_size().y * TILE_SIZE), layout.void_color)
+## Verdadero si un proyectil que pasa por este punto choca con algo.
+func blocks_projectiles(world_position: Vector2) -> bool:
+	if layout == null:
+		return false
+	return PROJECTILE_BLOCKING_SYMBOLS.contains(layout.get_symbol(world_to_cell(world_position)))
+
+
+## Primer punto del segmento en el que un proyectil chocaria, o
+## Vector2.INF si el camino esta libre. Muestrea cada cuarto de casilla.
+func find_projectile_block(from: Vector2, to: Vector2) -> Vector2:
+	return _first_cell_hit(from, to, true)
+
+
+## Verdadero si se puede ir andando en linea recta (sin abismos ni muros).
+## Muestrea el segmento; `clearance` ensancha la comprobacion a los lados
+## para que un cuerpo con radio no roce las esquinas.
+func has_walkable_line(from: Vector2, to: Vector2, clearance: float = 0.0) -> bool:
+	if _first_cell_hit(from, to, false) != Vector2.INF:
+		return false
+	if clearance <= 0.0 or from.is_equal_approx(to):
+		return true
+	var side := (to - from).normalized().orthogonal() * clearance
+	return _first_cell_hit(from + side, to + side, false) == Vector2.INF \
+			and _first_cell_hit(from - side, to - side, false) == Vector2.INF
+
+
+## Camino andando entre dos puntos globales, como lista de puntos globales
+## (centros de casilla, el ultimo es `to` si es pisable). Vacio si no hay
+## camino. Usa A* sobre la rejilla del mapa; las diagonales solo se usan
+## si no recortan una esquina.
+func find_path(from: Vector2, to: Vector2) -> PackedVector2Array:
+	var result := PackedVector2Array()
+	if layout == null:
+		return result
+	var grid := _get_astar()
+	var from_cell := world_to_cell(from)
+	var to_cell := _nearest_walkable_cell(world_to_cell(to))
+	if not grid.is_in_boundsv(from_cell) or not grid.is_in_boundsv(to_cell):
+		return result
+	var cells := grid.get_id_path(from_cell, to_cell, true)
+	for i in cells.size():
+		# La primera casilla es donde ya estamos.
+		if i == 0 and cells.size() > 1:
+			continue
+		result.append(to_global(_floor_layer.map_to_local(cells[i])))
+	if not result.is_empty() and is_walkable(to) and to_cell == world_to_cell(to):
+		result[result.size() - 1] = to
+	return result
+
+
+func _first_cell_hit(from: Vector2, to: Vector2, for_projectiles: bool) -> Vector2:
+	if layout == null:
+		return Vector2.INF
+	var length := from.distance_to(to)
+	var steps := maxi(1, ceili(length / (TILE_SIZE * 0.25)))
+	for i in steps + 1:
+		var point := from.lerp(to, float(i) / steps)
+		var blocked := blocks_projectiles(point) if for_projectiles else not is_walkable(point)
+		if blocked:
+			return point
+	return Vector2.INF
+
+
+func _get_astar() -> AStarGrid2D:
+	if _astar != null:
+		return _astar
+	_astar = AStarGrid2D.new()
+	var size := layout.get_size()
+	_astar.region = Rect2i(Vector2i.ZERO, size)
+	_astar.cell_size = Vector2(TILE_SIZE, TILE_SIZE)
+	_astar.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	_astar.default_compute_heuristic = AStarGrid2D.HEURISTIC_OCTILE
+	_astar.default_estimate_heuristic = AStarGrid2D.HEURISTIC_OCTILE
+	_astar.update()
+	for y in size.y:
+		for x in size.x:
+			var cell := Vector2i(x, y)
+			if not WALKABLE_SYMBOLS.contains(layout.get_symbol(cell)):
+				_astar.set_point_solid(cell, true)
+	return _astar
+
+
+## La casilla pisable mas cercana (en anillos) por si el destino cae en un
+## obstaculo, p. ej. un rival pegado a un pilar.
+func _nearest_walkable_cell(cell: Vector2i) -> Vector2i:
+	var grid := _get_astar()
+	if grid.is_in_boundsv(cell) and not grid.is_point_solid(cell):
+		return cell
+	for radius in range(1, 4):
+		for dy in range(-radius, radius + 1):
+			for dx in range(-radius, radius + 1):
+				var candidate := cell + Vector2i(dx, dy)
+				if grid.is_in_boundsv(candidate) and not grid.is_point_solid(candidate):
+					return candidate
+	return cell
+
+
+## Fondo enorme del vacio: rellena lo que la camara muestre fuera del mapa
+## en pantallas mas anchas que 16:9. Es un hijo con z bajo para quedar
+## debajo del suelo aunque el mapa se ordene por Y.
+func _build_void() -> void:
+	var size := Vector2(layout.get_size() * TILE_SIZE)
+	_void.color = layout.void_color
+	_void.polygon = PackedVector2Array([
+		Vector2(-4096, -4096), Vector2(size.x + 4096, -4096),
+		Vector2(size.x + 4096, size.y + 4096), Vector2(-4096, size.y + 4096)])
 
 
 func _load_selected_layout() -> ArenaLayout:
