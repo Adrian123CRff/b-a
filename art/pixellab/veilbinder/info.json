@@ -1,0 +1,75 @@
+{
+  "class": "veilbinder",
+  "pixellab_character_id": "15dd9370-0028-4eb8-aedf-9f3a753ad4c2",
+  "generator": "PixelLab create_character mode=v3, size=64, view=low top-down, selective outline, high detail",
+  "direction": "east (mirar a la derecha); para la izquierda, flip_h",
+  "base": {
+    "file": "veilbinder_base.png",
+    "frame_size": [
+      64,
+      64
+    ]
+  },
+  "animation_frame_size": [
+    88,
+    88
+  ],
+  "note": "Las animaciones vienen en un lienzo mayor que el base (personaje + espacio para moverse); el personaje esta centrado con los pies hacia abajo. Sin reescalar.",
+  "animations": {
+    "idle": {
+      "frames": 4,
+      "files": "veilbinder_idle_0.png .. veilbinder_idle_3.png",
+      "frame_size": [
+        88,
+        88
+      ],
+      "fps_suggested": 10,
+      "pixellab_animation_group_id": "c2e60ebb-d3e4-469f-bbbe-deef4a0d0fe5",
+      "template": "v3 custom (action_description), sin plantilla de esqueleto, keep_first_frame=false"
+    },
+    "walk": {
+      "frames": 8,
+      "files": "veilbinder_walk_0.png .. veilbinder_walk_7.png",
+      "frame_size": [
+        88,
+        88
+      ],
+      "fps_suggested": 10,
+      "pixellab_animation_group_id": "99f2e6b9-22fe-43cf-9a06-7316fb904557",
+      "template": "v3 custom (action_description), sin plantilla de esqueleto, keep_first_frame=false"
+    },
+    "attack": {
+      "frames": 6,
+      "files": "veilbinder_attack_0.png .. veilbinder_attack_5.png",
+      "frame_size": [
+        88,
+        88
+      ],
+      "fps_suggested": 10,
+      "pixellab_animation_group_id": "b79d2bcf-e49f-433e-ba37-0164d1181090",
+      "template": "v3 custom (action_description), sin plantilla de esqueleto, keep_first_frame=false"
+    },
+    "hurt": {
+      "frames": 4,
+      "files": "veilbinder_hurt_0.png .. veilbinder_hurt_3.png",
+      "frame_size": [
+        88,
+        88
+      ],
+      "fps_suggested": 10,
+      "pixellab_animation_group_id": "bd3bbf69-2835-47d6-958b-7c6535546435",
+      "template": "v3 custom (action_description), sin plantilla de esqueleto, keep_first_frame=false"
+    },
+    "death": {
+      "frames": 6,
+      "files": "veilbinder_death_0.png .. veilbinder_death_5.png",
+      "frame_size": [
+        88,
+        88
+      ],
+      "fps_suggested": 10,
+      "pixellab_animation_group_id": "65b397b1-f9dc-45ea-94c8-1a1be2c57fb7",
+      "template": "v3 custom (action_description), sin plantilla de esqueleto, keep_first_frame=false"
+    }
+  }
+}

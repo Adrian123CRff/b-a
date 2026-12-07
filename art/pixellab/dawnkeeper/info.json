@@ -1,0 +1,75 @@
+{
+  "class": "dawnkeeper",
+  "pixellab_character_id": "1c807d7f-f0d6-4db2-82b7-e4487e82c01b",
+  "generator": "PixelLab create_character mode=v3, size=64, view=low top-down, selective outline, high detail",
+  "direction": "east (mirar a la derecha); para la izquierda, flip_h",
+  "base": {
+    "file": "dawnkeeper_base.png",
+    "frame_size": [
+      64,
+      64
+    ]
+  },
+  "animation_frame_size": [
+    84,
+    84
+  ],
+  "note": "Las animaciones vienen en un lienzo mayor que el base (personaje + espacio para moverse); el personaje esta centrado con los pies hacia abajo. Sin reescalar.",
+  "animations": {
+    "idle": {
+      "frames": 4,
+      "files": "dawnkeeper_idle_0.png .. dawnkeeper_idle_3.png",
+      "frame_size": [
+        84,
+        84
+      ],
+      "fps_suggested": 10,
+      "pixellab_animation_group_id": "82748403-8631-452a-b89a-be2de0372911",
+      "template": "v3 custom (action_description), sin plantilla de esqueleto, keep_first_frame=false"
+    },
+    "walk": {
+      "frames": 8,
+      "files": "dawnkeeper_walk_0.png .. dawnkeeper_walk_7.png",
+      "frame_size": [
+        84,
+        84
+      ],
+      "fps_suggested": 10,
+      "pixellab_animation_group_id": "0385b576-673f-48b8-95af-60cdd11bf39d",
+      "template": "v3 custom (action_description), sin plantilla de esqueleto, keep_first_frame=false"
+    },
+    "attack": {
+      "frames": 6,
+      "files": "dawnkeeper_attack_0.png .. dawnkeeper_attack_5.png",
+      "frame_size": [
+        84,
+        84
+      ],
+      "fps_suggested": 10,
+      "pixellab_animation_group_id": "aaf75ed2-fd35-4356-973f-39e9ab95657c",
+      "template": "v3 custom (action_description), sin plantilla de esqueleto, keep_first_frame=false"
+    },
+    "hurt": {
+      "frames": 4,
+      "files": "dawnkeeper_hurt_0.png .. dawnkeeper_hurt_3.png",
+      "frame_size": [
+        84,
+        84
+      ],
+      "fps_suggested": 10,
+      "pixellab_animation_group_id": "702e5c82-a3a9-4f54-be6c-92f1f5f622e0",
+      "template": "v3 custom (action_description), sin plantilla de esqueleto, keep_first_frame=false"
+    },
+    "death": {
+      "frames": 6,
+      "files": "dawnkeeper_death_0.png .. dawnkeeper_death_5.png",
+      "frame_size": [
+        84,
+        84
+      ],
+      "fps_suggested": 10,
+      "pixellab_animation_group_id": "5d18060b-d746-4b8d-9cb6-fc287ee4ed23",
+      "template": "v3 custom (action_description), sin plantilla de esqueleto, keep_first_frame=false"
+    }
+  }
+}
