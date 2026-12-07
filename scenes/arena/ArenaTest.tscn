@@ -1,13 +1,11 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/core/ArenaController.gd" id="1_arena"]
 [ext_resource type="PackedScene" path="res://scenes/characters/Combatant.tscn" id="2_combatant"]
 [ext_resource type="Script" path="res://scripts/ui/AimIndicator.gd" id="3_aim"]
 [ext_resource type="Script" path="res://scripts/core/InputRouter.gd" id="4_input"]
-[ext_resource type="Resource" path="res://data/classes/shadow_mage.tres" id="5_class"]
 [ext_resource type="Script" path="res://scripts/ui/AbilityBar.gd" id="6_ability_bar"]
 [ext_resource type="Script" path="res://scripts/ui/ThumbJoystick.gd" id="7_joystick"]
-[ext_resource type="Script" path="res://scripts/ai/SimpleBotController.gd" id="8_bot"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
 size = Vector2(1064, 24)
@@ -79,24 +77,12 @@ script = ExtResource("3_aim")
 unique_name_in_owner = true
 position = Vector2(360, 470)
 display_name = "Tu"
-class_data = ExtResource("5_class")
 
-[node name="Bot" parent="." instance=ExtResource("2_combatant")]
+[node name="Enemies" type="Node2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(920, 280)
-team = 1
-display_name = "Bot"
-body_color = Color(0.898039, 0.352941, 0.380392, 1)
-class_data = ExtResource("5_class")
-use_class_color = false
 
 [node name="Effects" type="Node2D" parent="."]
 unique_name_in_owner = true
-
-[node name="BotController" type="Node" parent="." node_paths=PackedStringArray("combatant", "opponent")]
-script = ExtResource("8_bot")
-combatant = NodePath("../Bot")
-opponent = NodePath("../Player")
 
 [node name="InputRouter" type="Node" parent="." node_paths=PackedStringArray("combatant", "joystick", "ability_bar", "aim_indicator")]
 script = ExtResource("4_input")
@@ -118,6 +104,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Joystick" type="Control" parent="HUD/SafeArea"]
+unique_name_in_owner = true
 layout_mode = 1
 anchor_top = 0.3
 anchor_right = 0.45
@@ -127,6 +114,7 @@ mouse_filter = 2
 script = ExtResource("7_joystick")
 
 [node name="AbilityBar" type="Control" parent="HUD/SafeArea"]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -217,7 +205,7 @@ offset_bottom = 84.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.55)
 theme_override_font_sizes/font_size = 14
-text = "Pulgar izquierdo: mover | Botones: toca = auto, arrastra = apuntar | PC: WASD + Q/E/R"
+text = "Pulgar izquierdo: mover | Botones: toca = auto, arrastra = apuntar | PC: WASD + Q/E/R/F"
 horizontal_alignment = 1
 
 [node name="ToastLabel" type="Label" parent="HUD/SafeArea"]

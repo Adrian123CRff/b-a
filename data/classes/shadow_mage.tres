@@ -1,19 +1,117 @@
-[gd_resource type="Resource" script_class="ClassData" load_steps=6 format=3]
+[gd_resource type="Resource" script_class="ClassData" format=3]
 
 [ext_resource type="Script" path="res://scripts/data/ClassData.gd" id="1"]
-[ext_resource type="Resource" path="res://data/abilities/shadow_dart.tres" id="2"]
-[ext_resource type="Resource" path="res://data/abilities/umbral_nova.tres" id="3"]
-[ext_resource type="Resource" path="res://data/abilities/mark_of_decay.tres" id="4"]
-[ext_resource type="SpriteFrames" path="res://art/characters/shadow_mage/shadow_mage_frames.tres" id="5_frames"]
+[ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="a"]
+[ext_resource type="Resource" path="res://data/abilities/shadow_dart.tres" id="a1"]
+[ext_resource type="Resource" path="res://data/abilities/umbral_nova.tres" id="a2"]
+[ext_resource type="Resource" path="res://data/abilities/mark_of_decay.tres" id="a3"]
+[ext_resource type="Resource" path="res://data/abilities/veil_of_shadows.tres" id="a4"]
+[ext_resource type="Script" path="res://scripts/data/TalentData.gd" id="t"]
+[ext_resource type="SpriteFrames" path="res://art/characters/shadow_mage/shadow_mage_frames.tres" id="v_frames"]
+
+[sub_resource type="Resource" id="tal_1"]
+script = ExtResource("t")
+id = &"sm_sharp_darts"
+display_name = "Dardos Afilados"
+description = "Dardo de Sombra hace un 20% mas de dano."
+tier = 1
+required_level = 2
+target_ability_id = &"shadow_dart"
+damage_multiplier = 1.2
+cooldown_multiplier = 1.0
+range_bonus = 0.0
+area_radius_bonus = 0.0
+bonus_max_health = 0
+move_speed_multiplier = 1.0
+
+[sub_resource type="Resource" id="tal_2"]
+script = ExtResource("t")
+id = &"sm_wide_nova"
+display_name = "Nova Amplia"
+description = "Nova Umbria gana 30 de radio."
+tier = 1
+required_level = 2
+target_ability_id = &"umbral_nova"
+damage_multiplier = 1.0
+cooldown_multiplier = 1.0
+range_bonus = 0.0
+area_radius_bonus = 30.0
+bonus_max_health = 0
+move_speed_multiplier = 1.0
+
+[sub_resource type="Resource" id="tal_3"]
+script = ExtResource("t")
+id = &"sm_lingering_mark"
+display_name = "Marca Persistente"
+description = "Marca de Decadencia recarga un 30% mas rapido."
+tier = 2
+required_level = 5
+target_ability_id = &"mark_of_decay"
+damage_multiplier = 1.0
+cooldown_multiplier = 0.7
+range_bonus = 0.0
+area_radius_bonus = 0.0
+bonus_max_health = 0
+move_speed_multiplier = 1.0
+
+[sub_resource type="Resource" id="tal_4"]
+script = ExtResource("t")
+id = &"sm_shadow_skin"
+display_name = "Piel de Sombra"
+description = "+25 de vida maxima."
+tier = 2
+required_level = 5
+target_ability_id = &""
+damage_multiplier = 1.0
+cooldown_multiplier = 1.0
+range_bonus = 0.0
+area_radius_bonus = 0.0
+bonus_max_health = 25
+move_speed_multiplier = 1.0
+
+[sub_resource type="Resource" id="tal_5"]
+script = ExtResource("t")
+id = &"sm_swift_veil"
+display_name = "Velo Agil"
+description = "Velo de Sombras recarga un 40% mas rapido."
+tier = 3
+required_level = 8
+target_ability_id = &"veil_of_shadows"
+damage_multiplier = 1.0
+cooldown_multiplier = 0.6
+range_bonus = 0.0
+area_radius_bonus = 0.0
+bonus_max_health = 0
+move_speed_multiplier = 1.0
+
+[sub_resource type="Resource" id="tal_6"]
+script = ExtResource("t")
+id = &"sm_abyssal_reach"
+display_name = "Alcance Abisal"
+description = "Dardo de Sombra gana 80 de alcance."
+tier = 3
+required_level = 8
+target_ability_id = &"shadow_dart"
+damage_multiplier = 1.0
+cooldown_multiplier = 1.0
+range_bonus = 80.0
+area_radius_bonus = 0.0
+bonus_max_health = 0
+move_speed_multiplier = 1.0
 
 [resource]
 script = ExtResource("1")
 id = &"shadow_mage"
 display_name = "Shadow Mage"
-role = "DPS / Control"
+role = "DPS a distancia / Control"
+description = "Castiga desde lejos con areas y debilita con su marca. Fragil si lo alcanzan."
 difficulty = 2
 max_health = 100
 move_speed = 260.0
-body_color = Color(0.36, 0.58, 0.96, 1)
-base_abilities = Array[Resource]([ExtResource("2"), ExtResource("3"), ExtResource("4")])
-sprite_frames = ExtResource("5_frames")
+body_color = Color(0.36, 0.58, 0.96, 1.0)
+base_abilities = Array[ExtResource("a")]([ExtResource("a1"), ExtResource("a2"), ExtResource("a3"), ExtResource("a4")])
+talents = Array[ExtResource("t")]([SubResource("tal_1"), SubResource("tal_2"), SubResource("tal_3"), SubResource("tal_4"), SubResource("tal_5"), SubResource("tal_6")])
+ai_preferred_distance = 300.0
+ai_aggression = 0.45
+xp_reward = 0
+sprite_frames = ExtResource("v_frames")

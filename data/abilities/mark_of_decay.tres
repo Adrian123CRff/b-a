@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="AbilityData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="AbilityData" format=3]
 
 [ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/decay.tres" id="2"]
@@ -12,7 +12,13 @@ hotkey_label = "R"
 targeting = 1
 cast_range = 380.0
 cooldown = 10.0
+damage = 0
+heal = 0
+area_radius = 0.0
+impact_delay = 0.0
+projectile_speed = 0.0
+dash_to_target = false
 status_effect = ExtResource("2")
 unlock_level = 1
-vfx_color = Color(0.62, 0.2, 0.8, 1)
+vfx_color = Color(0.62, 0.2, 0.8, 1.0)
 cast_animation = &"cast_mark"

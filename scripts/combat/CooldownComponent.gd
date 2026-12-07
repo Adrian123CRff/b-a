@@ -23,6 +23,10 @@ func start(ability_id: StringName, duration: float) -> void:
 	cooldown_started.emit(ability_id, duration)
 
 
+func reset() -> void:
+	_remaining.clear()
+
+
 func is_ready(ability_id: StringName) -> bool:
 	return get_remaining(ability_id) <= 0.0
 

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GearData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/GearData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"pve_runed_focus"
+display_name = "Foco Runico"
+slot = 0
+mode = 1
+rarity = 1
+bonus_max_health = 0
+damage_multiplier = 1.15
+cooldown_multiplier = 1.0
+move_speed_multiplier = 1.0

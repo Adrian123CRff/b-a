@@ -1,6 +1,12 @@
 class_name AbilityData
 extends Resource
 ## Datos balanceables de una habilidad.
+##
+## Tipos de apuntado:
+## - SELF: sobre el lanzador. Con area_radius > 0 crea un area centrada en el.
+## - TARGET: sobre un enemigo. Con projectile_speed > 0 lanza un proyectil;
+##   con dash_to_target, el lanzador carga hasta el objetivo y golpea al llegar.
+## - GROUND: area en un punto del suelo, con retardo telegrafiado.
 
 enum Targeting { SELF, TARGET, GROUND }
 
@@ -17,6 +23,8 @@ enum Targeting { SELF, TARGET, GROUND }
 @export var area_radius: float = 0.0
 @export var impact_delay: float = 0.0
 @export var projectile_speed: float = 0.0
+@export var dash_to_target: bool = false
+@export var dash_speed: float = 950.0
 @export var status_effect: StatusEffectData
 @export var unlock_level: int = 1
 @export var vfx_color: Color = Color(0.55, 0.3, 0.9)

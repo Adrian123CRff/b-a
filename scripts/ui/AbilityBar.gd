@@ -14,8 +14,10 @@ signal aim_cancelled(index: int)
 ## Centro de cada boton respecto a la esquina inferior derecha de la barra.
 ## El primero (la habilidad de uso constante) es el mas grande y el mas
 ## cercano al pulgar; los demas forman un arco a su alrededor.
-const SLOT_CENTERS: Array[Vector2] = [Vector2(-110, -110), Vector2(-265, -78), Vector2(-212, -228)]
-const SLOT_SIZES: Array[float] = [128.0, 96.0, 96.0]
+const SLOT_CENTERS: Array[Vector2] = [
+	Vector2(-110, -110), Vector2(-265, -78), Vector2(-212, -228), Vector2(-80, -268),
+]
+const SLOT_SIZES: Array[float] = [128.0, 96.0, 96.0, 88.0]
 
 var _combatant: Combatant
 var _buttons: Array[AbilityButton] = []
@@ -28,11 +30,13 @@ func _ready() -> void:
 func bind_combatant(combatant: Combatant) -> void:
 	_combatant = combatant
 	_combatant.abilities.ability_failed.connect(_on_ability_failed)
+	_combatant.abilities.abilities_changed.connect(_rebuild)
 	_rebuild()
 
 
 func _rebuild() -> void:
 	for button in _buttons:
+		remove_child(button)
 		button.queue_free()
 	_buttons.clear()
 	var abilities := _combatant.abilities.get_abilities()
