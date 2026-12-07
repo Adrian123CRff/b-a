@@ -41,6 +41,16 @@ Deuda tecnica conocida:
   multiplicador (4 -> 5 por tick). Decidir si es intencionado.
 - No hay camara: la arena cabe en 1280x720.
 
+## Interfaz y audio (adelanto de Fases 3 y 4)  [IMPLEMENTADO, FALTA MOVIL]
+
+- [x] Menu principal, selector de personaje, pausa, opciones y resultados.
+- [x] HUD pulido: vida con rastro de dano, marcador, cronometro, cuenta atras.
+- [x] Tema visual tactil global.
+- [x] Buses de audio, SoundManager, efectos y musica originales.
+- [x] El jugador usa la clase elegida en el selector.
+
+Ver `docs/features/003-interfaz-y-audio.md`.
+
 ## Fases 2 a 8
 
 Sin comenzar. Ver el plan de desarrollo.
