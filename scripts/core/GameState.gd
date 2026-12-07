@@ -30,6 +30,10 @@ var selected_class_id: StringName = &"shadow_mage"
 ## Un valor de GameMode. Se guarda como int para asignarlo desde la UI sin casts.
 var selected_mode: int = GameMode.PVP_BOT
 
+## Id de la arena elegida. Debe coincidir con un recurso de
+## res://data/arenas/ (ver ArenaMap.list_arena_ids()).
+var selected_arena_id: StringName = &"foso_del_nexo"
+
 ## Resultado de la ultima partida. El lobby lo consume al volver de la arena.
 var last_match_result: MatchResult = MatchResult.NONE
 ## Recompensas de la ultima partida (ver grant_match_rewards).
