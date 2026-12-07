@@ -1,0 +1,75 @@
+{
+  "class": "ironveil",
+  "pixellab_character_id": "25337af7-d20e-4503-9c71-3eb85dc95150",
+  "generator": "PixelLab create_character mode=v3, size=64, view=low top-down, selective outline, high detail",
+  "direction": "east (mirar a la derecha); para la izquierda, flip_h",
+  "base": {
+    "file": "ironveil_base.png",
+    "frame_size": [
+      64,
+      64
+    ]
+  },
+  "animation_frame_size": [
+    88,
+    88
+  ],
+  "note": "Las animaciones vienen en un lienzo mayor que el base (personaje + espacio para moverse); el personaje esta centrado con los pies hacia abajo. Sin reescalar.",
+  "animations": {
+    "idle": {
+      "frames": 4,
+      "files": "ironveil_idle_0.png .. ironveil_idle_3.png",
+      "frame_size": [
+        88,
+        88
+      ],
+      "fps_suggested": 10,
+      "pixellab_animation_group_id": "c2b42055-c46d-48d5-b824-9108ba424f02",
+      "template": "v3 custom (action_description), sin plantilla de esqueleto, keep_first_frame=false"
+    },
+    "walk": {
+      "frames": 8,
+      "files": "ironveil_walk_0.png .. ironveil_walk_7.png",
+      "frame_size": [
+        88,
+        88
+      ],
+      "fps_suggested": 10,
+      "pixellab_animation_group_id": "41e068e8-8058-43a9-bbfc-d9c4be8411e2",
+      "template": "v3 custom (action_description), sin plantilla de esqueleto, keep_first_frame=false"
+    },
+    "attack": {
+      "frames": 6,
+      "files": "ironveil_attack_0.png .. ironveil_attack_5.png",
+      "frame_size": [
+        88,
+        88
+      ],
+      "fps_suggested": 10,
+      "pixellab_animation_group_id": "8bf2167e-281d-4ed7-a1b6-975de79040b5",
+      "template": "v3 custom (action_description), sin plantilla de esqueleto, keep_first_frame=false"
+    },
+    "hurt": {
+      "frames": 4,
+      "files": "ironveil_hurt_0.png .. ironveil_hurt_3.png",
+      "frame_size": [
+        88,
+        88
+      ],
+      "fps_suggested": 10,
+      "pixellab_animation_group_id": "3021865d-5a30-4ba1-9e70-ff70865e8783",
+      "template": "v3 custom (action_description), sin plantilla de esqueleto, keep_first_frame=false"
+    },
+    "death": {
+      "frames": 6,
+      "files": "ironveil_death_0.png .. ironveil_death_5.png",
+      "frame_size": [
+        88,
+        88
+      ],
+      "fps_suggested": 10,
+      "pixellab_animation_group_id": "38502aa5-829d-4a8e-b099-5ab20abd4d1c",
+      "template": "v3 custom (action_description), sin plantilla de esqueleto, keep_first_frame=false"
+    }
+  }
+}
