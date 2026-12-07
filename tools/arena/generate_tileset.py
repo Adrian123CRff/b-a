@@ -1,7 +1,9 @@
 """Genera el tileset original de las arenas de Nexus Arena.
 
 Uso:  python tools/arena/generate_tileset.py
-Salida: art/arena/nexus_tileset.png (atlas 8x3 de tiles 32x32).
+Salida: art/arena/nexus_tileset.png (atlas 8x3; se dibuja a 32x32 px de
+arte y se amplia x2 a tiles de 64x64, la misma densidad de pixel que los
+personajes).
 
 El arte es 100% procedural y original: losas de piedra pizarra con
 juntas, conductos de energia cian (el "Nexo") y acentos violeta.
@@ -251,6 +253,7 @@ def main():
         for x, img in enumerate(row):
             atlas.paste(img, (x * T, y * T))
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    atlas = atlas.resize((atlas.width * 2, atlas.height * 2), Image.NEAREST)
     atlas.save(OUT)
     print("escrito", OUT)
 

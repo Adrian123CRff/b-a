@@ -1,5 +1,10 @@
 # Razas y clases - Nexus Arena
 
+> **ARCHIVADO (2026-12-07):** Picaro y Cazador con sus razas se quitaron del
+> juego (feature 008). Solo quedan las 5 clases base del GDD. Este documento
+> queda como referencia por si se recuperan las razas (estan en el
+> historial de git).
+
 Documento vivo. Define como se combinan razas y clases y el kit de cada
 combinacion jugable. Los numeros viven en `data/` (aqui son referencia).
 

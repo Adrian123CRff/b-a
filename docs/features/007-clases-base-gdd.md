@@ -19,7 +19,7 @@ No debe: cambiar el balance de las clases existentes.
 Prueba: tests/CombatSmokeTest.tscn y tests/CharacterShowcase.tscn (F6).
 ```
 
-## 2. Encaje con las razas
+## 2. Encaje con las razas (superado: las razas se quitaron en la feature 008)
 
 Las 5 clases del GDD son los **heroes base del roster** y no tienen raza
 (como Shadow Mage e Ironveil). Picaro y Cazador, con sus 4 razas, siguen

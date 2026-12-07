@@ -11,6 +11,7 @@ Una fase solo se marca completa cuando cumple su criterio de terminado.
 - [x] Formato de arte 64x80 del GDD soportado en todo el juego.
 - [x] Sprites de PixelLab de las 5 clases base (idle, run, attack, hurt, death).
 - [ ] Animaciones de lanzamiento propias por habilidad (hoy usan attack + VFX).
+- [x] Roster = solo las 5 clases base; arena-mazmorra "Cripta del Juramento" a escala de los heroes (feature 008).
 - [ ] Nivel maximo 20, Ultimate, talentos en 3 ramas, encantamientos.
 
 ## Fase 0 - Preparacion del Proyecto  [COMPLETA]

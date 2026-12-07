@@ -20,14 +20,6 @@ const CLASS_PATHS: Dictionary[StringName, String] = {
 	&"dawnkeeper": "res://data/classes/dawnkeeper.tres",
 	&"shadowblade": "res://data/classes/shadowblade.tres",
 	&"veilbinder": "res://data/classes/veilbinder.tres",
-	&"rogue_human": "res://data/classes/rogue_human.tres",
-	&"rogue_undead": "res://data/classes/rogue_undead.tres",
-	&"hunter_human": "res://data/classes/hunter_human.tres",
-	&"hunter_undead": "res://data/classes/hunter_undead.tres",
-	&"rogue_elf": "res://data/classes/rogue_elf.tres",
-	&"rogue_orc": "res://data/classes/rogue_orc.tres",
-	&"hunter_elf": "res://data/classes/hunter_elf.tres",
-	&"hunter_orc": "res://data/classes/hunter_orc.tres",
 }
 const PROGRESSION: ProgressionData = preload("res://data/progression/progression.tres")
 const PVP_RULES: PvpRulesData = preload("res://data/rules/pvp_rules.tres")
@@ -44,7 +36,7 @@ var selected_mode: int = GameMode.PVP_BOT
 
 ## Id de la arena elegida. Debe coincidir con un recurso de
 ## res://data/arenas/ (ver ArenaMap.list_arena_ids()).
-var selected_arena_id: StringName = &"foso_del_nexo"
+var selected_arena_id: StringName = &"cripta_del_juramento"
 
 ## Resultado de la ultima partida. El lobby lo consume al volver de la arena.
 var last_match_result: MatchResult = MatchResult.NONE

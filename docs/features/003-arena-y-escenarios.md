@@ -1,6 +1,6 @@
 # Feature 003 - Arenas, escenarios, camara y ambiente
 
-Estado: IMPLEMENTADA. Pruebas de humo pasadas en Godot 4.7.1 (headless) y
+Estado: IMPLEMENTADA. (2026-12-07: casillas de 64 px y tileset por arena, ver feature 008.) Pruebas de humo pasadas en Godot 4.7.1 (headless) y
 capturas renderizadas; falta jugarla en un Android real.
 Fase del plan: 1-4 (arena jugable -> "1 arena pulida" de la vertical slice).
 

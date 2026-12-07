@@ -11,7 +11,9 @@ extends Node2D
 ## La arena que se carga es GameState.selected_arena_id si existe su
 ## recurso en data/arenas/; si no, la exportada en `layout`.
 
-const TILE_SIZE: int = 32
+## Casillas de 64 px: el arte se dibuja a 32 px y se amplia x2, la misma
+## densidad de pixel que los personajes (un heroe mide unas 2 casillas).
+const TILE_SIZE: int = 64
 const ARENA_DIR: String = "res://data/arenas/"
 const SOURCE_ID: int = 0
 
@@ -30,8 +32,18 @@ const TILE_PIT := Vector2i(5, 1)
 const TILE_PIT_EDGE := Vector2i(0, 2)
 const TILE_RUNE := Vector2i(6, 1)
 const TILE_CONDUIT := Vector2i(7, 1)
+## Solo en tilesets que los tengan (p. ej. la mazmorra); si no, se usa el
+## suelo o la fachada normal.
+const TILE_WALL_FACE_UPPER := Vector2i(1, 2)
+const TILE_FLOOR_BONES := Vector2i(5, 2)
+const TILE_FLOOR_BLOOD := Vector2i(6, 2)
+const TILE_FLOOR_MOSS := Vector2i(7, 2)
+const EXTRA_FLOOR_VARIANTS: Array[Vector2i] = [Vector2i(0, 3), Vector2i(1, 3), Vector2i(2, 3), Vector2i(3, 3)]
+## Las luces de braseros y faroles van a la altura de la llama (los
+## obstaculos altos se dibujan hacia arriba desde su casilla).
+const FLAME_LIGHT_OFFSET := Vector2(0, -44)
 
-const WALKABLE_SYMBOLS: String = ".,+=gAB"
+const WALKABLE_SYMBOLS: String = ".,+=gABbrm"
 ## Lo que detiene un proyectil: muros, pilares, cristales y braseros.
 ## Los abismos no: por encima de un pozo se puede disparar.
 const PROJECTILE_BLOCKING_SYMBOLS: String = "#o*L"
@@ -116,6 +128,7 @@ func build() -> void:
 		push_error("ArenaMap: no hay ArenaLayout asignado.")
 		return
 
+	_apply_tileset()
 	var size := layout.get_size()
 	var crystals: Array[Vector2] = []
 	var braziers: Array[Vector2] = []
@@ -133,6 +146,11 @@ func build() -> void:
 				"#":
 					var below := layout.get_symbol(cell + Vector2i.DOWN)
 					var tile := TILE_WALL_FACE if below != "#" and below != "_" else TILE_WALL_TOP
+					if tile == TILE_WALL_TOP and below == "#" and _has_tile(TILE_WALL_FACE_UPPER):
+						# Muro de dos casillas: la de arriba es la parte alta de la fachada.
+						var below2 := layout.get_symbol(cell + Vector2i(0, 2))
+						if below2 != "#" and below2 != "_":
+							tile = TILE_WALL_FACE_UPPER
 					_solid_layer.set_cell(cell, SOURCE_ID, tile)
 				"_":
 					var above := layout.get_symbol(cell + Vector2i.UP)
@@ -142,10 +160,10 @@ func build() -> void:
 					_solid_layer.set_cell(cell, SOURCE_ID, TILE_PILLAR)
 				"*":
 					_solid_layer.set_cell(cell, SOURCE_ID, TILE_CRYSTAL)
-					crystals.append(center)
+					crystals.append(center + (FLAME_LIGHT_OFFSET if _is_tall(TILE_CRYSTAL) else Vector2.ZERO))
 				"L":
 					_solid_layer.set_cell(cell, SOURCE_ID, TILE_BRAZIER)
-					braziers.append(center)
+					braziers.append(center + (FLAME_LIGHT_OFFSET if _is_tall(TILE_BRAZIER) else Vector2.ZERO))
 				"+":
 					_rune_layer.set_cell(cell, SOURCE_ID, TILE_RUNE)
 					core_sum += center
@@ -334,10 +352,35 @@ func _floor_variant(cell: Vector2i, symbol: String) -> Vector2i:
 		return TILE_FLOOR_CRACKED
 	if symbol == "g":
 		return TILE_GRATE
+	for pair: Array in [["b", TILE_FLOOR_BONES], ["r", TILE_FLOOR_BLOOD], ["m", TILE_FLOOR_MOSS]]:
+		if symbol == pair[0] and _has_tile(pair[1]):
+			return pair[1]
 	var h := absi((cell.x * 73856093) ^ (cell.y * 19349663)) % 10
 	if h < 5:
 		return FLOOR_VARIANTS[0]
+	if h >= 8 and _has_tile(EXTRA_FLOOR_VARIANTS[0]):
+		return EXTRA_FLOOR_VARIANTS[(h + cell.x) % EXTRA_FLOOR_VARIANTS.size()]
 	return FLOOR_VARIANTS[1 + h % 3]
+
+
+## Usa el tileset del mapa (ArenaLayout.tileset) en todas las capas.
+func _apply_tileset() -> void:
+	if layout.tileset == null:
+		return
+	for layer: TileMapLayer in [_floor_layer, _decor_layer, _rune_layer, _solid_layer]:
+		if layer.tile_set != layout.tileset:
+			layer.tile_set = layout.tileset
+
+
+func _has_tile(coords: Vector2i) -> bool:
+	var source := _solid_layer.tile_set.get_source(SOURCE_ID) as TileSetAtlasSource
+	return source != null and source.has_tile(coords)
+
+
+## Verdadero si el obstaculo ocupa 2 casillas de alto en el atlas.
+func _is_tall(coords: Vector2i) -> bool:
+	var source := _solid_layer.tile_set.get_source(SOURCE_ID) as TileSetAtlasSource
+	return source != null and source.has_tile(coords) and source.get_tile_size_in_atlas(coords).y > 1
 
 
 func _build_lights(crystals: Array[Vector2], braziers: Array[Vector2], core: Vector2) -> void:
@@ -345,17 +388,17 @@ func _build_lights(crystals: Array[Vector2], braziers: Array[Vector2], core: Vec
 		return
 	var budget: int = int(max_lights * 0.5) if OS.has_feature("mobile") else max_lights
 	if core != Vector2.INF and budget > 0:
-		_add_light(core, layout.core_light_color, 260.0, 1.1, false)
+		_add_light(core, layout.core_light_color, 380.0, 1.1, false)
 		budget -= 1
 	for pos: Vector2 in braziers:
 		if budget <= 0:
 			break
-		_add_light(pos, layout.brazier_light_color, 200.0, 1.0, true)
+		_add_light(pos, layout.brazier_light_color, 320.0, 1.05, true)
 		budget -= 1
 	for pos: Vector2 in crystals:
 		if budget <= 0:
 			break
-		_add_light(pos, layout.crystal_light_color, 150.0, 0.85, false)
+		_add_light(pos, layout.crystal_light_color, 230.0, 0.9, false)
 		budget -= 1
 
 
@@ -406,8 +449,8 @@ func _build_motes() -> void:
 	_motes.gravity = Vector2.ZERO
 	_motes.initial_velocity_min = 6.0
 	_motes.initial_velocity_max = 18.0
-	_motes.scale_amount_min = 1.0
-	_motes.scale_amount_max = 2.5
+	_motes.scale_amount_min = 2.0
+	_motes.scale_amount_max = 4.0
 	var fade := Gradient.new()
 	fade.set_color(0, Color(layout.mote_color, 0.0))
 	fade.set_color(1, Color(layout.mote_color, 0.0))

@@ -3,7 +3,7 @@
 Uso:  python tools/arena/validate_layouts.py
 Comprueba: filas del mismo ancho, simbolos conocidos, borde cerrado,
 spawns de ambos equipos, simetria rotacional (justo para 1v1) y que un
-cuerpo de 2x2 tiles pueda ir de cada spawn a todos los demas.
+cuerpo (radio 20 px, cabe en 1 casilla de 64) pueda ir de cada spawn a todos los demas.
 Las reglas de simbolos deben coincidir con scripts/arena/ArenaMap.gd.
 """
 import re
@@ -12,7 +12,7 @@ from collections import deque
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-WALKABLE = set(".,+=gAB")
+WALKABLE = set(".,+=gABbrm")
 SOLID = set("#o*L_")
 KNOWN = WALKABLE | SOLID
 SWAP = {"A": "B", "B": "A"}
@@ -57,9 +57,8 @@ def check(rows):
         errors.append("faltan spawns de algun equipo (A y B)")
 
     def fits(c, r):
-        # un combatiente (radio 20) necesita un hueco de 2x2 tiles de 32
-        return all(0 <= c + dc < w and 0 <= r + dr < h and rows[r + dr][c + dc] in WALKABLE
-                   for dc in (0, 1) for dr in (0, 1))
+        # un combatiente (radio 20 px) cabe en una casilla de 64 px
+        return 0 <= c < w and 0 <= r < h and rows[r][c] in WALKABLE
 
     def anchor(c, r):
         for dc, dr in ((0, 0), (-1, 0), (0, -1), (-1, -1)):
@@ -71,7 +70,7 @@ def check(rows):
     for c, r in spawns:
         a = anchor(c, r)
         if a is None:
-            errors.append(f"spawn ({c},{r}) sin espacio libre de 2x2")
+            errors.append(f"spawn ({c},{r}) sin espacio libre")
         else:
             anchors.append(a)
     if anchors:
@@ -88,10 +87,10 @@ def check(rows):
             if a not in seen:
                 errors.append(f"spawn cerca de {a} inalcanzable desde el primero")
         free = sum(1 for r in range(h) for c in range(w) if rows[r][c] in WALKABLE)
-        reach = {(c + dc, r + dr) for c, r in seen for dc in (0, 1) for dr in (0, 1)}
+        reach = seen
         lost = free - len(reach)
         if lost > free * 0.05:
-            errors.append(f"{lost} casillas libres no las alcanza un cuerpo (huecos de 1 tile?)")
+            errors.append(f"{lost} casillas libres no las alcanza un cuerpo (zonas cerradas?)")
     return errors
 
 

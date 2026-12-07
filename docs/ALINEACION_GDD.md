@@ -30,5 +30,5 @@ cerrar cada feature. GDD: `docs/GDD.md` (texto) y
 | Formatos PvP | 1v1, 2v2, 3v3, 5v5 | Solo 1v1 contra bot | Pendiente (requiere aliados y online). |
 | Aliados | Ironveil protege, Dawnkeeper cura aliados, Veilbinder buffa aliados | No hay aliados en partida: sus efectos van al propio heroe | Cuando haya 2v2+, los buffs/curas se extienden a aliados (ver feature 007). |
 | Hub social, gremios, eventos, tienda, invasion PvPvE | Si | No | Fuera del MVP. |
-| Razas | No aparecen | Picaro y Cazador con 4 razas (Humano, No-muerto, Elfo, Orco) | Extra del proyecto: se mantienen como clases adicionales; las 5 base del GDD no tienen raza. Confirmar con el usuario. |
+| Razas | No aparecen | Ninguna: Picaro y Cazador se quitaron (feature 008) | Alineado. |
 | Arte por Aseprite | Animador humano en Aseprite | Generadores Python (provisional) + PixelLab (MCP) | `tools/art/import_pixellab.py` mete cualquier tira PNG en el formato del juego. |
