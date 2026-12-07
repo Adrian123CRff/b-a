@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"shield_bash"
+display_name = "Golpe de Escudo"
+description = "Golpe cuerpo a cuerpo con el escudo."
+hotkey_label = "Q"
+targeting = 1
+cast_range = 85.0
+cooldown = 0.9
+damage = 15
+heal = 0
+area_radius = 0.0
+impact_delay = 0.0
+projectile_speed = 0.0
+dash_to_target = false
+unlock_level = 1
+vfx_color = Color(0.9, 0.75, 0.35, 1.0)

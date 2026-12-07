@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GearData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/GearData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"pvp_champion_crown"
+display_name = "Corona del Campeon"
+slot = 2
+mode = 0
+rarity = 2
+bonus_max_health = 20
+damage_multiplier = 1.08
+cooldown_multiplier = 0.93
+move_speed_multiplier = 1.0

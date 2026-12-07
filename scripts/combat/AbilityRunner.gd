@@ -11,6 +11,11 @@ extends Node
 
 signal ability_used(ability: AbilityData)
 signal ability_failed(ability: AbilityData, reason: String)
+## La lista de habilidades cambio (al aplicar otra clase o un loadout).
+signal abilities_changed
+
+## Distancia a la que se detiene una carga antes del objetivo.
+const DASH_STOP_DISTANCE: float = 52.0
 
 ## Angulo maximo entre la direccion apuntada a mano y un enemigo para que
 ## una habilidad TARGET lo elija. Es la ayuda de apuntado tactil.
@@ -26,6 +31,7 @@ func _ready() -> void:
 
 func set_abilities(values: Array[AbilityData]) -> void:
 	_abilities = values.duplicate()
+	abilities_changed.emit()
 
 
 func get_abilities() -> Array[AbilityData]:
@@ -54,6 +60,8 @@ func _try_cast(index: int, manual: bool, world_point: Vector2) -> bool:
 		return _fail(ability, "combatiente muerto")
 	if not _owner.cooldowns.is_ready(ability.id):
 		return _fail(ability, "en cooldown")
+	if _owner.movement.is_dashing():
+		return _fail(ability, "en plena carga")
 
 	match ability.targeting:
 		AbilityData.Targeting.TARGET:
@@ -63,7 +71,11 @@ func _try_cast(index: int, manual: bool, world_point: Vector2) -> bool:
 			_owner.set_target(target)
 			_owner.face_towards(target.global_position)
 			_commit(ability)
-			if ability.projectile_speed > 0.0:
+			if ability.dash_to_target:
+				_owner.movement.dash_finished.connect(
+						_on_dash_finished.bind(ability, target), CONNECT_ONE_SHOT)
+				_owner.movement.dash_to(target, ability.dash_speed, DASH_STOP_DISTANCE)
+			elif ability.projectile_speed > 0.0:
 				_spawn_projectile(ability, target)
 			else:
 				_apply_to_enemy(ability, target)
@@ -81,8 +93,12 @@ func _try_cast(index: int, manual: bool, world_point: Vector2) -> bool:
 			_spawn_ground_aoe(ability, ground_point)
 		AbilityData.Targeting.SELF:
 			_commit(ability)
-			if ability.status_effect != null:
-				_owner.effects.apply(ability.status_effect)
+			if ability.area_radius > 0.0:
+				# Area centrada en el lanzador: el efecto va a los enemigos.
+				_spawn_ground_aoe(ability, _owner.global_position)
+			else:
+				if ability.status_effect != null:
+					_owner.effects.apply(ability.status_effect)
 			if ability.heal > 0:
 				_owner.health.heal(ability.heal)
 	return true
@@ -96,6 +112,12 @@ func _commit(ability: AbilityData) -> void:
 func _fail(ability: AbilityData, reason: String) -> bool:
 	ability_failed.emit(ability, reason)
 	return false
+
+
+func _on_dash_finished(reached: bool, ability: AbilityData, target: Combatant) -> void:
+	if not reached or not is_instance_valid(target) or not target.is_alive() or not _owner.is_alive():
+		return
+	_apply_to_enemy(ability, target)
 
 
 func _pick_target(ability: AbilityData, manual: bool, world_point: Vector2) -> Combatant:

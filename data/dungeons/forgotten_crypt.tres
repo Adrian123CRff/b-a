@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="DungeonData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DungeonData.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/WaveData.gd" id="w"]
+[ext_resource type="Script" path="res://scripts/data/ClassData.gd" id="c"]
+[ext_resource type="Script" path="res://scripts/data/GearData.gd" id="gd"]
+[ext_resource type="Resource" path="res://data/enemies/ghoul.tres" id="eg"]
+[ext_resource type="Resource" path="res://data/enemies/hexer.tres" id="eh"]
+[ext_resource type="Resource" path="res://data/enemies/brute.tres" id="eb"]
+[ext_resource type="Resource" path="res://data/gear/pve_iron_blade.tres" id="l0"]
+[ext_resource type="Resource" path="res://data/gear/pve_runed_focus.tres" id="l1"]
+[ext_resource type="Resource" path="res://data/gear/pve_leather_coat.tres" id="l2"]
+[ext_resource type="Resource" path="res://data/gear/pve_crypt_plate.tres" id="l3"]
+[ext_resource type="Resource" path="res://data/gear/pve_swift_charm.tres" id="l4"]
+[ext_resource type="Resource" path="res://data/gear/pve_bone_relic.tres" id="l5"]
+
+[sub_resource type="Resource" id="wave_1"]
+script = ExtResource("w")
+enemies = Array[ExtResource("c")]([ExtResource("eg"), ExtResource("eg"), ExtResource("eg")])
+delay = 1.0
+
+[sub_resource type="Resource" id="wave_2"]
+script = ExtResource("w")
+enemies = Array[ExtResource("c")]([ExtResource("eg"), ExtResource("eg"), ExtResource("eh"), ExtResource("eh")])
+delay = 1.5
+
+[sub_resource type="Resource" id="wave_3"]
+script = ExtResource("w")
+enemies = Array[ExtResource("c")]([ExtResource("eb"), ExtResource("eg"), ExtResource("eg"), ExtResource("eh")])
+delay = 1.5
+
+[resource]
+script = ExtResource("1")
+id = &"forgotten_crypt"
+display_name = "Cripta Olvidada"
+waves = Array[ExtResource("w")]([SubResource("wave_1"), SubResource("wave_2"), SubResource("wave_3")])
+loot_table = Array[ExtResource("gd")]([ExtResource("l0"), ExtResource("l1"), ExtResource("l2"), ExtResource("l3"), ExtResource("l4"), ExtResource("l5")])

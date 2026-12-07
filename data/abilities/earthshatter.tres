@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"earthshatter"
+display_name = "Quiebratierra"
+description = "Golpea el suelo y dana a los enemigos a tu alrededor."
+hotkey_label = "F"
+targeting = 0
+cast_range = 0.0
+cooldown = 9.0
+damage = 24
+heal = 0
+area_radius = 130.0
+impact_delay = 0.35
+projectile_speed = 0.0
+dash_to_target = false
+unlock_level = 3
+vfx_color = Color(0.8, 0.55, 0.3, 0.7)

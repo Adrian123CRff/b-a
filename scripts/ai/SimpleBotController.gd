@@ -69,12 +69,34 @@ func _try_abilities() -> void:
 		var ability: AbilityData = abilities[index]
 		if not combatant.cooldowns.is_ready(ability.id):
 			continue
-		var used := false
-		if ability.targeting == AbilityData.Targeting.GROUND:
-			if combatant.global_position.distance_to(opponent.global_position) > ability.cast_range:
-				continue
-			used = combatant.abilities.use_ability_at(index, opponent.global_position)
-		else:
-			used = combatant.abilities.use_ability(index)
-		if used:
+		if _try_ability(index, ability):
 			return
+
+
+func _try_ability(index: int, ability: AbilityData) -> bool:
+	var distance := combatant.global_position.distance_to(opponent.global_position)
+	match ability.targeting:
+		AbilityData.Targeting.GROUND:
+			if distance > ability.cast_range:
+				return false
+			return combatant.abilities.use_ability_at(index, opponent.global_position)
+		AbilityData.Targeting.SELF:
+			if ability.area_radius > 0.0:
+				# Area propia: solo si el rival esta dentro.
+				if distance > ability.area_radius * 0.9:
+					return false
+			elif combatant.health.current_health > combatant.health.max_health * 0.6:
+				# Defensiva o de huida: la guarda para cuando va perdiendo.
+				return false
+			return combatant.abilities.use_ability(index)
+		_:
+			return combatant.abilities.use_ability(index)
+
+
+## Copia los parametros de IA de la clase del combatiente.
+func configure_from_class(data: ClassData) -> void:
+	if data == null:
+		return
+	preferred_distance = data.ai_preferred_distance
+	distance_tolerance = clampf(data.ai_preferred_distance * 0.25, 15.0, 70.0)
+	aggression = data.ai_aggression
