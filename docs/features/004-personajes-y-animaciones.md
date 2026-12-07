@@ -31,7 +31,7 @@ Prueba: tests/CharacterShowcase.tscn (F6) + jugar ArenaTest.
 - **Paleta** (16 colores): indigos `#22143A / #3A2264 / #583892`, ribete
   lavanda `#C4B0E8`, violeta de energia `#964AF0 / #E2BEFF`, madera
   `#4A322A`. Contorno `#120A1C` de 1 px para leerse sobre suelo oscuro.
-- **Escala**: frame de 64x48 px de arte, dibujado a 2x en juego
+- **Escala** (formato antiguo; el GDD pide 64x80, ver feature 007): frame de 64x48 px de arte, dibujado a 2x en juego
   (1 px de arte = 2 px). Pies en la fila 44.
 - **Orientacion**: dibujado mirando a la derecha; `flip_h` lo voltea.
   Mira hacia donde se mueve y, al lanzar, hacia su objetivo.

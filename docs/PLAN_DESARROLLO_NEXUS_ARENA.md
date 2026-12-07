@@ -1,6 +1,6 @@
 # Plan de Desarrollo - Nexus Arena
 
-Fuente: `C:\Users\Adrian Fernandez\Downloads\GDD_Project (1).pdf`
+Fuente: `docs/GDD_Nexus_Arena_v1.1.pdf` (oficial; texto en `docs/GDD.md`, diferencias en `docs/ALINEACION_GDD.md`).
 Estado actual: ver `docs/PROGRESO.md`.
 
 ## 1. Objetivo del Proyecto

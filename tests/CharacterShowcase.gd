@@ -7,14 +7,9 @@ extends Node2D
 const CLASS_PATHS: Array[String] = [
 	"res://data/classes/shadow_mage.tres",
 	"res://data/classes/ironveil.tres",
-	"res://data/classes/rogue_human.tres",
-	"res://data/classes/rogue_undead.tres",
-	"res://data/classes/hunter_human.tres",
-	"res://data/classes/hunter_undead.tres",
-	"res://data/classes/rogue_elf.tres",
-	"res://data/classes/rogue_orc.tres",
-	"res://data/classes/hunter_elf.tres",
-	"res://data/classes/hunter_orc.tres",
+	"res://data/classes/dawnkeeper.tres",
+	"res://data/classes/shadowblade.tres",
+	"res://data/classes/veilbinder.tres",
 	"res://data/enemies/ghoul.tres",
 	"res://data/enemies/brute.tres",
 	"res://data/enemies/hexer.tres",
@@ -67,7 +62,9 @@ func _add_character(anim: StringName, at: Vector2, flipped: bool) -> void:
 	sprite.sprite_frames = _class.sprite_frames
 	sprite.scale = Vector2.ONE * PIXEL_SCALE
 	sprite.flip_h = flipped
-	sprite.position = at + Vector2(0, -40)
+	# Pies alineados en `at` para cualquier alto de frame (48 u 80).
+	var frame_height := CharacterVisual.frames_height(_class.sprite_frames)
+	sprite.position = at - Vector2(0, (CharacterVisual.feet_row(frame_height) - frame_height * 0.5) * PIXEL_SCALE)
 	add_child(sprite)
 	sprite.play(anim)
 	# Las animaciones sin bucle se repiten tras una pausa.

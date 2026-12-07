@@ -1,0 +1,75 @@
+{
+  "class": "shadow_mage",
+  "pixellab_character_id": "1729e9e0-0ad3-4b4d-b42c-71d96fde486f",
+  "generator": "PixelLab create_character mode=v3, size=64, view=low top-down, selective outline, high detail",
+  "direction": "east (mirar a la derecha); para la izquierda, flip_h",
+  "base": {
+    "file": "shadow_mage_base.png",
+    "frame_size": [
+      64,
+      64
+    ]
+  },
+  "animation_frame_size": [
+    84,
+    84
+  ],
+  "note": "Las animaciones vienen en un lienzo mayor que el base (personaje + espacio para moverse); el personaje esta centrado con los pies hacia abajo. Sin reescalar.",
+  "animations": {
+    "idle": {
+      "frames": 4,
+      "files": "shadow_mage_idle_0.png .. shadow_mage_idle_3.png",
+      "frame_size": [
+        84,
+        84
+      ],
+      "fps_suggested": 10,
+      "pixellab_animation_group_id": "f426da79-acaa-4cd6-a303-9adc510022e6",
+      "template": "v3 custom (action_description), sin plantilla de esqueleto, keep_first_frame=false"
+    },
+    "walk": {
+      "frames": 8,
+      "files": "shadow_mage_walk_0.png .. shadow_mage_walk_7.png",
+      "frame_size": [
+        84,
+        84
+      ],
+      "fps_suggested": 10,
+      "pixellab_animation_group_id": "fc955a06-079a-4f19-afb3-26944347ad2c",
+      "template": "v3 custom (action_description), sin plantilla de esqueleto, keep_first_frame=false"
+    },
+    "attack": {
+      "frames": 6,
+      "files": "shadow_mage_attack_0.png .. shadow_mage_attack_5.png",
+      "frame_size": [
+        84,
+        84
+      ],
+      "fps_suggested": 10,
+      "pixellab_animation_group_id": "c390a608-79e3-4bab-86a0-7cf97e51e603",
+      "template": "v3 custom (action_description), sin plantilla de esqueleto, keep_first_frame=false"
+    },
+    "hurt": {
+      "frames": 4,
+      "files": "shadow_mage_hurt_0.png .. shadow_mage_hurt_3.png",
+      "frame_size": [
+        84,
+        84
+      ],
+      "fps_suggested": 10,
+      "pixellab_animation_group_id": "2ac994fc-5f30-47f7-820d-c963ff884cf3",
+      "template": "v3 custom (action_description), sin plantilla de esqueleto, keep_first_frame=false"
+    },
+    "death": {
+      "frames": 6,
+      "files": "shadow_mage_death_0.png .. shadow_mage_death_5.png",
+      "frame_size": [
+        84,
+        84
+      ],
+      "fps_suggested": 10,
+      "pixellab_animation_group_id": "e25d888a-59a7-4f4b-91ff-c9b083765dfb",
+      "template": "v3 custom (action_description), sin plantilla de esqueleto, keep_first_frame=false"
+    }
+  }
+}

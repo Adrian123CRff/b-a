@@ -2,7 +2,7 @@ class_name ArenaLayout
 extends Resource
 ## Descripcion de un mapa de arena como texto.
 ##
-## Cada fila de `rows` es una fila de tiles de 32x32; todas deben tener el
+## Cada fila de `rows` es una fila de casillas de 64x64; todas deben tener el
 ## mismo ancho. ArenaMap la convierte en suelo, muros, obstaculos, luces y
 ## puntos de aparicion, asi que disenar o balancear un mapa no toca codigo.
 ##
@@ -13,6 +13,8 @@ extends Resource
 ##   o  pilar (cobertura)  *  cristal (cobertura + luz fria)
 ##   L  brasero (cobertura + luz calida)        _  abismo (no se cruza a pie)
 ##   A  aparicion equipo jugador                B  aparicion equipo enemigo
+##   b  huesos   r  sangre   m  musgo (suelo decorado; solo en tilesets que
+##      los tengan, como la mazmorra; si no, suelo normal)
 ##
 ## Valida los mapas sin Godot con: python tools/arena/validate_layouts.py
 
@@ -20,6 +22,8 @@ extends Resource
 @export var display_name: String = ""
 @export_multiline var description: String = ""
 @export var rows: PackedStringArray = PackedStringArray()
+## Tileset del mapa. Vacio = el del Nexo (art/arena/nexus_tileset.tres).
+@export var tileset: TileSet
 
 @export_group("Ambiente")
 ## Tinte global de la escena (CanvasModulate). Blanco = sin oscurecer.

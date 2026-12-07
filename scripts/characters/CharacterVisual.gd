@@ -22,8 +22,15 @@ const ANIM_DASH: StringName = &"dash"
 const RUN_SPEED_THRESHOLD: float = 12.0
 ## Escala del pixel art: 1 pixel de arte = 2 pixeles de juego.
 const PIXEL_SCALE: float = 2.0
-## Fila de los pies dentro del frame (ver tools/art/gen_shadow_mage.py).
-const FEET_ROW: float = 44.0
+## Margen de los pies al borde inferior del frame: los pies van en la
+## fila (alto - 4). 64x48 (arte antiguo) -> fila 44; 64x80 (GDD) -> fila 76.
+const FEET_MARGIN: float = 4.0
+## Frames mas altos que esto son el formato del GDD (64x80): personaje
+## mas alto, asi que la barra de vida y el punto de impacto suben.
+const TALL_FRAME_MIN: float = 60.0
+## Cuanto sube la barra de vida y el punto de apuntado con frames altos.
+const TALL_HEALTH_BAR_LIFT: float = 46.0
+const TALL_AIM_OFFSET: Vector2 = Vector2(0, -58)
 const FLASH_SECONDS: float = 0.16
 ## Mezcla del color del combatiente sobre el sprite cuando no usa el de
 ## su clase (p. ej. el bot rojo con la misma clase que el jugador).
@@ -90,7 +97,12 @@ func _setup() -> void:
 	_sprite.sprite_frames = frames
 	_sprite.scale = Vector2.ONE * PIXEL_SCALE
 	var frame_height := _frame_height(frames)
-	_sprite.position = Vector2(0, -(FEET_ROW - frame_height * 0.5) * PIXEL_SCALE)
+	_sprite.position = Vector2(0, -(feet_row(frame_height) - frame_height * 0.5) * PIXEL_SCALE)
+	if frame_height > TALL_FRAME_MIN:
+		_combatant.aim_offset = TALL_AIM_OFFSET
+		var bar := _combatant.get_node_or_null(^"%HealthBar") as Control
+		if bar != null:
+			bar.position.y -= TALL_HEALTH_BAR_LIFT
 	if not _combatant.use_class_color:
 		_sprite.self_modulate = Color.WHITE.lerp(_combatant.body_color, TEAM_TINT_STRENGTH)
 	_facing_left = _combatant.team == Combatant.Team.ENEMY
@@ -119,7 +131,21 @@ func _frame_height(frames: SpriteFrames) -> float:
 		var texture := frames.get_frame_texture(ANIM_IDLE, 0)
 		if texture != null:
 			return float(texture.get_height())
-	return FEET_ROW + 4.0
+	return 48.0
+
+
+## Fila de los pies para un frame de este alto (comun a todo el arte).
+static func feet_row(frame_height: float) -> float:
+	return frame_height - FEET_MARGIN
+
+
+## Alto del frame de idle de unos SpriteFrames (48 si no hay).
+static func frames_height(frames: SpriteFrames) -> float:
+	if frames != null and frames.has_animation(ANIM_IDLE) and frames.get_frame_count(ANIM_IDLE) > 0:
+		var texture := frames.get_frame_texture(ANIM_IDLE, 0)
+		if texture != null:
+			return float(texture.get_height())
+	return 48.0
 
 
 func _play_loop(anim: StringName) -> void:

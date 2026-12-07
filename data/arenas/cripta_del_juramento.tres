@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ArenaLayout" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/arena/ArenaLayout.gd" id="1"]
+[ext_resource type="TileSet" path="res://art/arena/dungeon_tileset.tres" id="2_tiles"]
+
+[resource]
+script = ExtResource("1")
+id = &"cripta_del_juramento"
+display_name = "Cripta del Juramento"
+description = "Primera zona de pelea: una cripta bajo el Nexo. Columnas y faroles de almas para cubrirse, un foso en cada flanco y el circulo de sangre del juramento en el centro."
+rows = PackedStringArray("##############################", "##############################", "#L...b..................m...L#", "#......o............ro.......#", "#...........o...##........*..#", "#.............,.##...........#", "#.A.......L...........___....#", "#......o.....m........___....#", "#..g..........++...b.........#", "#...*....====+...........,...#", "#...,...........+====....*...#", "#.........b...++..........g..#", "#....___........m.....o......#", "#....___...........L.......B.#", "#...........##.,.............#", "#..*........##...o...........#", "#.......or............o......#", "#L...m..................b...L#", "##############################", "##############################")
+tileset = ExtResource("2_tiles")
+ambient_color = Color(0.4, 0.38, 0.5, 1)
+void_color = Color(0.02, 0.015, 0.03, 1)
+crystal_light_color = Color(0.35, 1, 0.78, 1)
+brazier_light_color = Color(1, 0.58, 0.26, 1)
+core_light_color = Color(1, 0.28, 0.34, 1)
+mote_amount = 34
+mote_color = Color(0.95, 0.78, 0.6, 0.35)

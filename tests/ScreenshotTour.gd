@@ -58,7 +58,7 @@ func _run() -> void:
 	await _wait(1.2)
 	await _shot("10_inicio_ingles")
 	GameSettings.set_value(&"language", "es")
-	GameState.selected_class_id = &"rogue_orc"
+	GameState.selected_class_id = &"shadowblade"
 	SceneRouter.goto(&"main")
 	await _wait(2.0)
 	await _shot("11_carga_2")

@@ -1,0 +1,117 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ClassData.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="a"]
+[ext_resource type="Resource" path="res://data/abilities/vb_veil_bolt.tres" id="a1"]
+[ext_resource type="Resource" path="res://data/abilities/vb_binding.tres" id="a2"]
+[ext_resource type="Resource" path="res://data/abilities/vb_power_weave.tres" id="a3"]
+[ext_resource type="Resource" path="res://data/abilities/vb_veil_rupture.tres" id="a4"]
+[ext_resource type="Script" path="res://scripts/data/TalentData.gd" id="t"]
+[ext_resource type="SpriteFrames" path="res://art/characters/veilbinder/veilbinder_frames.tres" id="v_sprite_frames"]
+
+[sub_resource type="Resource" id="tal_1"]
+script = ExtResource("t")
+id = &"vb_sharp_thread"
+display_name = "Hilo Afilado"
+description = "Hilo del Velo hace un 25% mas de dano."
+tier = 1
+required_level = 2
+target_ability_id = &"vb_veil_bolt"
+damage_multiplier = 1.25
+cooldown_multiplier = 1.0
+range_bonus = 0.0
+area_radius_bonus = 0.0
+bonus_max_health = 0
+move_speed_multiplier = 1.0
+
+[sub_resource type="Resource" id="tal_2"]
+script = ExtResource("t")
+id = &"vb_quick_bind"
+display_name = "Ligadura Presta"
+description = "Ligadura recarga un 30% mas rapido."
+tier = 1
+required_level = 2
+target_ability_id = &"vb_binding"
+damage_multiplier = 1.0
+cooldown_multiplier = 0.7
+range_bonus = 0.0
+area_radius_bonus = 0.0
+bonus_max_health = 0
+move_speed_multiplier = 1.0
+
+[sub_resource type="Resource" id="tal_3"]
+script = ExtResource("t")
+id = &"vb_layered"
+display_name = "Capas del Velo"
+description = "+25 de vida maxima."
+tier = 2
+required_level = 5
+target_ability_id = &""
+damage_multiplier = 1.0
+cooldown_multiplier = 1.0
+range_bonus = 0.0
+area_radius_bonus = 0.0
+bonus_max_health = 25
+move_speed_multiplier = 1.0
+
+[sub_resource type="Resource" id="tal_4"]
+script = ExtResource("t")
+id = &"vb_drift"
+display_name = "Deriva"
+description = "+8% de velocidad de movimiento."
+tier = 2
+required_level = 5
+target_ability_id = &""
+damage_multiplier = 1.0
+cooldown_multiplier = 1.0
+range_bonus = 0.0
+area_radius_bonus = 0.0
+bonus_max_health = 0
+move_speed_multiplier = 1.08
+
+[sub_resource type="Resource" id="tal_5"]
+script = ExtResource("t")
+id = &"vb_wide_bind"
+display_name = "Red Amplia"
+description = "Ligadura gana 30 de radio."
+tier = 3
+required_level = 8
+target_ability_id = &"vb_binding"
+damage_multiplier = 1.0
+cooldown_multiplier = 1.0
+range_bonus = 0.0
+area_radius_bonus = 30.0
+bonus_max_health = 0
+move_speed_multiplier = 1.0
+
+[sub_resource type="Resource" id="tal_6"]
+script = ExtResource("t")
+id = &"vb_deep_rupture"
+display_name = "Ruptura Profunda"
+description = "Ruptura del Velo hace un 25% mas de dano."
+tier = 3
+required_level = 8
+target_ability_id = &"vb_veil_rupture"
+damage_multiplier = 1.25
+cooldown_multiplier = 1.0
+range_bonus = 0.0
+area_radius_bonus = 0.0
+bonus_max_health = 0
+move_speed_multiplier = 1.0
+
+[resource]
+script = ExtResource("1")
+id = &"veilbinder"
+display_name = "Veilbinder"
+role = "Hibrido: buffs, debuffs y disrupcion"
+description = "Gana por acumulacion: debilita al rival, se refuerza a si mismo y remata cuando el velo se rompe."
+difficulty = 3
+max_health = 105
+move_speed = 265.0
+body_color = Color(0.36, 0.85, 0.82, 1.0)
+base_abilities = Array[ExtResource("a")]([ExtResource("a1"), ExtResource("a2"), ExtResource("a3"), ExtResource("a4")])
+talents = Array[ExtResource("t")]([SubResource("tal_1"), SubResource("tal_2"), SubResource("tal_3"), SubResource("tal_4"), SubResource("tal_5"), SubResource("tal_6")])
+ai_preferred_distance = 320.0
+ai_aggression = 0.5
+xp_reward = 0
+sprite_frames = ExtResource("v_sprite_frames")

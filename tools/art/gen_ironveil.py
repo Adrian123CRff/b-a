@@ -1,4 +1,8 @@
-"""Genera la hoja de sprites de Ironveil y su SpriteFrames.
+"""AVISO: obsoleto para la clase jugable desde 2026-12-07: sus sprites vienen
+de PixelLab (art/pixellab/, tools/art/import_pixellab.py). Ejecutar esto
+los sobrescribe con el arte antiguo de 64x48.
+
+Genera la hoja de sprites de Ironveil y su SpriteFrames.
 
 Uso (desde la raiz del repo):
 	python3 tools/art/gen_ironveil.py

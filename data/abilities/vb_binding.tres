@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/bound.tres" id="2"]
+[ext_resource type="SpriteFrames" path="res://art/vfx/gdd/snare_blast_frames.tres" id="v_impact_frames"]
+[ext_resource type="SpriteFrames" path="res://art/vfx/gdd/snare_rune_frames.tres" id="v_telegraph_frames"]
+
+[resource]
+script = ExtResource("1")
+id = &"vb_binding"
+display_name = "Ligadura"
+description = "Hilos atan una zona: 10 de dano y Atado (-70% velocidad 1.5 s)."
+hotkey_label = "E"
+targeting = 2
+cast_range = 380.0
+cooldown = 9.0
+damage = 10
+heal = 0
+area_radius = 95.0
+impact_delay = 0.5
+projectile_speed = 0.0
+dash_to_target = false
+dash_speed = 950.0
+status_effect = ExtResource("2")
+unlock_level = 1
+vfx_color = Color(0.36, 0.92, 0.88, 1.0)
+cast_animation = &"cast_bind"
+impact_frames = ExtResource("v_impact_frames")
+telegraph_frames = ExtResource("v_telegraph_frames")

@@ -59,7 +59,7 @@ func _hit() -> void:
 	if ability.status_effect != null:
 		target.effects.apply(ability.status_effect)
 	if ability.damage > 0:
-		target.take_damage(ability.damage)
+		target.take_damage(source.outgoing_damage(ability.damage) if is_instance_valid(source) else ability.damage)
 	queue_free()
 
 

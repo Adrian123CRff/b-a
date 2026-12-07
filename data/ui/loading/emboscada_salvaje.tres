@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="LoadingVignetteData" load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/LoadingVignetteData.gd" id="1_script"]
-[ext_resource type="Resource" path="res://data/classes/rogue_orc.tres" id="2_left"]
-[ext_resource type="Resource" path="res://data/classes/hunter_elf.tres" id="3_right"]
+[ext_resource type="Resource" path="res://data/classes/dawnkeeper.tres" id="2_left"]
+[ext_resource type="Resource" path="res://data/classes/shadowblade.tres" id="3_right"]
 
 [resource]
 script = ExtResource("1_script")

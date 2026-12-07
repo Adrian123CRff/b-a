@@ -1,0 +1,117 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ClassData.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="a"]
+[ext_resource type="Resource" path="res://data/abilities/dk_dawn_lance.tres" id="a1"]
+[ext_resource type="Resource" path="res://data/abilities/dk_solar_aegis.tres" id="a2"]
+[ext_resource type="Resource" path="res://data/abilities/dk_dawn_seal.tres" id="a3"]
+[ext_resource type="Resource" path="res://data/abilities/dk_aurora_prayer.tres" id="a4"]
+[ext_resource type="Script" path="res://scripts/data/TalentData.gd" id="t"]
+[ext_resource type="SpriteFrames" path="res://art/characters/dawnkeeper/dawnkeeper_frames.tres" id="v_sprite_frames"]
+
+[sub_resource type="Resource" id="tal_1"]
+script = ExtResource("t")
+id = &"dk_bright_lance"
+display_name = "Lanza Brillante"
+description = "Lanza de Alba hace un 25% mas de dano."
+tier = 1
+required_level = 2
+target_ability_id = &"dk_dawn_lance"
+damage_multiplier = 1.25
+cooldown_multiplier = 1.0
+range_bonus = 0.0
+area_radius_bonus = 0.0
+bonus_max_health = 0
+move_speed_multiplier = 1.0
+
+[sub_resource type="Resource" id="tal_2"]
+script = ExtResource("t")
+id = &"dk_quick_aegis"
+display_name = "Egida Presta"
+description = "Egida Solar recarga un 30% mas rapido."
+tier = 1
+required_level = 2
+target_ability_id = &"dk_solar_aegis"
+damage_multiplier = 1.0
+cooldown_multiplier = 0.7
+range_bonus = 0.0
+area_radius_bonus = 0.0
+bonus_max_health = 0
+move_speed_multiplier = 1.0
+
+[sub_resource type="Resource" id="tal_3"]
+script = ExtResource("t")
+id = &"dk_devotion"
+display_name = "Devocion"
+description = "+30 de vida maxima."
+tier = 2
+required_level = 5
+target_ability_id = &""
+damage_multiplier = 1.0
+cooldown_multiplier = 1.0
+range_bonus = 0.0
+area_radius_bonus = 0.0
+bonus_max_health = 30
+move_speed_multiplier = 1.0
+
+[sub_resource type="Resource" id="tal_4"]
+script = ExtResource("t")
+id = &"dk_pilgrim"
+display_name = "Peregrina"
+description = "+8% de velocidad de movimiento."
+tier = 2
+required_level = 5
+target_ability_id = &""
+damage_multiplier = 1.0
+cooldown_multiplier = 1.0
+range_bonus = 0.0
+area_radius_bonus = 0.0
+bonus_max_health = 0
+move_speed_multiplier = 1.08
+
+[sub_resource type="Resource" id="tal_5"]
+script = ExtResource("t")
+id = &"dk_wide_seal"
+display_name = "Sello Mayor"
+description = "Sello del Amanecer gana 35 de radio."
+tier = 3
+required_level = 8
+target_ability_id = &"dk_dawn_seal"
+damage_multiplier = 1.0
+cooldown_multiplier = 1.0
+range_bonus = 0.0
+area_radius_bonus = 35.0
+bonus_max_health = 0
+move_speed_multiplier = 1.0
+
+[sub_resource type="Resource" id="tal_6"]
+script = ExtResource("t")
+id = &"dk_endless_dawn"
+display_name = "Alba Eterna"
+description = "Plegaria de Aurora recarga un 35% mas rapido."
+tier = 3
+required_level = 8
+target_ability_id = &"dk_aurora_prayer"
+damage_multiplier = 1.0
+cooldown_multiplier = 0.65
+range_bonus = 0.0
+area_radius_bonus = 0.0
+bonus_max_health = 0
+move_speed_multiplier = 1.0
+
+[resource]
+script = ExtResource("1")
+id = &"dawnkeeper"
+display_name = "Dawnkeeper"
+role = "Soporte: curacion y escudos"
+description = "Aguanta mas que nadie: se cura, se escuda y frena al rival con su sello solar."
+difficulty = 2
+max_health = 120
+move_speed = 255.0
+body_color = Color(0.95, 0.78, 0.42, 1.0)
+base_abilities = Array[ExtResource("a")]([ExtResource("a1"), ExtResource("a2"), ExtResource("a3"), ExtResource("a4")])
+talents = Array[ExtResource("t")]([SubResource("tal_1"), SubResource("tal_2"), SubResource("tal_3"), SubResource("tal_4"), SubResource("tal_5"), SubResource("tal_6")])
+ai_preferred_distance = 260.0
+ai_aggression = 0.45
+xp_reward = 0
+sprite_frames = ExtResource("v_sprite_frames")

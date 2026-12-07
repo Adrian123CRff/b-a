@@ -1,0 +1,117 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ClassData.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="a"]
+[ext_resource type="Resource" path="res://data/abilities/sb_shadow_cut.tres" id="a1"]
+[ext_resource type="Resource" path="res://data/abilities/sb_shadow_step.tres" id="a2"]
+[ext_resource type="Resource" path="res://data/abilities/sb_blade_dance.tres" id="a3"]
+[ext_resource type="Resource" path="res://data/abilities/sb_night_edge.tres" id="a4"]
+[ext_resource type="Script" path="res://scripts/data/TalentData.gd" id="t"]
+[ext_resource type="SpriteFrames" path="res://art/characters/shadowblade/shadowblade_frames.tres" id="v_sprite_frames"]
+
+[sub_resource type="Resource" id="tal_1"]
+script = ExtResource("t")
+id = &"sb_keen_edge"
+display_name = "Filo Agudo"
+description = "Tajo Umbrio hace un 25% mas de dano."
+tier = 1
+required_level = 2
+target_ability_id = &"sb_shadow_cut"
+damage_multiplier = 1.25
+cooldown_multiplier = 1.0
+range_bonus = 0.0
+area_radius_bonus = 0.0
+bonus_max_health = 0
+move_speed_multiplier = 1.0
+
+[sub_resource type="Resource" id="tal_2"]
+script = ExtResource("t")
+id = &"sb_phantom"
+display_name = "Fantasma"
+description = "Paso Sombrio recarga un 30% mas rapido."
+tier = 1
+required_level = 2
+target_ability_id = &"sb_shadow_step"
+damage_multiplier = 1.0
+cooldown_multiplier = 0.7
+range_bonus = 0.0
+area_radius_bonus = 0.0
+bonus_max_health = 0
+move_speed_multiplier = 1.0
+
+[sub_resource type="Resource" id="tal_3"]
+script = ExtResource("t")
+id = &"sb_hardened"
+display_name = "Curtido"
+description = "+25 de vida maxima."
+tier = 2
+required_level = 5
+target_ability_id = &""
+damage_multiplier = 1.0
+cooldown_multiplier = 1.0
+range_bonus = 0.0
+area_radius_bonus = 0.0
+bonus_max_health = 25
+move_speed_multiplier = 1.0
+
+[sub_resource type="Resource" id="tal_4"]
+script = ExtResource("t")
+id = &"sb_fleet"
+display_name = "Pies Ligeros"
+description = "+8% de velocidad de movimiento."
+tier = 2
+required_level = 5
+target_ability_id = &""
+damage_multiplier = 1.0
+cooldown_multiplier = 1.0
+range_bonus = 0.0
+area_radius_bonus = 0.0
+bonus_max_health = 0
+move_speed_multiplier = 1.08
+
+[sub_resource type="Resource" id="tal_5"]
+script = ExtResource("t")
+id = &"sb_wide_dance"
+display_name = "Danza Amplia"
+description = "Danza de Cuchillas gana 30 de radio."
+tier = 3
+required_level = 8
+target_ability_id = &"sb_blade_dance"
+damage_multiplier = 1.0
+cooldown_multiplier = 1.0
+range_bonus = 0.0
+area_radius_bonus = 30.0
+bonus_max_health = 0
+move_speed_multiplier = 1.0
+
+[sub_resource type="Resource" id="tal_6"]
+script = ExtResource("t")
+id = &"sb_long_night"
+display_name = "Noche Larga"
+description = "Filo Nocturno recarga un 35% mas rapido."
+tier = 3
+required_level = 8
+target_ability_id = &"sb_night_edge"
+damage_multiplier = 1.0
+cooldown_multiplier = 0.65
+range_bonus = 0.0
+area_radius_bonus = 0.0
+bonus_max_health = 0
+move_speed_multiplier = 1.0
+
+[resource]
+script = ExtResource("1")
+id = &"shadowblade"
+display_name = "Shadowblade"
+role = "Asesino: rafaga corta y movilidad"
+description = "Salta sobre el rival, lo expone y lo despedaza antes de que reaccione. Fragil si falla."
+difficulty = 3
+max_health = 100
+move_speed = 300.0
+body_color = Color(0.85, 0.2, 0.28, 1.0)
+base_abilities = Array[ExtResource("a")]([ExtResource("a1"), ExtResource("a2"), ExtResource("a3"), ExtResource("a4")])
+talents = Array[ExtResource("t")]([SubResource("tal_1"), SubResource("tal_2"), SubResource("tal_3"), SubResource("tal_4"), SubResource("tal_5"), SubResource("tal_6")])
+ai_preferred_distance = 60.0
+ai_aggression = 0.65
+xp_reward = 0
+sprite_frames = ExtResource("v_sprite_frames")
