@@ -1,6 +1,8 @@
 [gd_resource type="Resource" script_class="AbilityData" format=3]
 
 [ext_resource type="Script" path="res://scripts/data/AbilityData.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://art/vfx/shadow_mage/umbral_nova_rune_frames.tres" id="v_rune"]
+[ext_resource type="SpriteFrames" path="res://art/vfx/shadow_mage/umbral_nova_blast_frames.tres" id="v_blast"]
 
 [resource]
 script = ExtResource("1")
@@ -19,3 +21,6 @@ projectile_speed = 0.0
 dash_to_target = false
 unlock_level = 1
 vfx_color = Color(0.7, 0.28, 0.95, 0.65)
+cast_animation = &"cast_nova"
+impact_frames = ExtResource("v_blast")
+telegraph_frames = ExtResource("v_rune")

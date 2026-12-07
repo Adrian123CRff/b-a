@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/combat/Combatant.gd" id="1_combatant"]
 [ext_resource type="Script" path="res://scripts/combat/HealthComponent.gd" id="2_health"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/combat/CooldownComponent.gd" id="4_cooldown"]
 [ext_resource type="Script" path="res://scripts/combat/StatusEffectComponent.gd" id="5_effects"]
 [ext_resource type="Script" path="res://scripts/combat/AbilityRunner.gd" id="6_abilities"]
+[ext_resource type="PackedScene" path="res://scenes/characters/CharacterVisual.tscn" id="7_visual"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 20.0
@@ -24,6 +25,8 @@ unique_name_in_owner = true
 position = Vector2(0, -30)
 color = Color(0.6, 0.780392, 1, 1)
 polygon = PackedVector2Array(0, -11, 9, 8, -9, 8)
+
+[node name="CharacterVisual" parent="." instance=ExtResource("7_visual")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -18)

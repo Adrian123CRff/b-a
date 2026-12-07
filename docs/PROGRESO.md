@@ -83,3 +83,11 @@ Deuda tecnica conocida:
 ## Fases 6 a 8
 
 Sin comenzar (online, alpha, live ops). Ver el plan de desarrollo.
+
+## Arte y animaciones (feature 004)  [SHADOW MAGE HECHO]
+
+- [x] Sprites originales del Shadow Mage: idle, run, attack, cast_nova,
+      cast_mark, hurt, death.
+- [x] VFX de las 3 habilidades y sello de la Marca.
+- [x] Vitrina `tests/CharacterShowcase.tscn` para revisar animaciones.
+- [ ] Siguiente clase con el mismo pipeline.
