@@ -4,48 +4,15 @@
 [ext_resource type="PackedScene" path="res://scenes/characters/Combatant.tscn" id="2_combatant"]
 [ext_resource type="Script" path="res://scripts/ui/AimIndicator.gd" id="3_aim"]
 [ext_resource type="Script" path="res://scripts/core/InputRouter.gd" id="4_input"]
-[ext_resource type="PackedScene" path="res://scenes/ui/MatchHud.tscn" id="9_hud"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
-size = Vector2(1064, 24)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom"]
-size = Vector2(1064, 24)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_left"]
-size = Vector2(24, 608)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_right"]
-size = Vector2(24, 608)
+[ext_resource type="PackedScene" path="res://scenes/arena/ArenaMap.tscn" id="9_map"]
+[ext_resource type="Script" path="res://scripts/arena/ArenaCamera.gd" id="10_camera"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MatchHud.tscn" id="11_hud"]
 
 [node name="ArenaTest" type="Node2D"]
 script = ExtResource("1_arena")
 
-[node name="Floor" type="ColorRect" parent="."]
-offset_left = 120.0
-offset_top = 80.0
-offset_right = 1160.0
-offset_bottom = 640.0
-mouse_filter = 2
-color = Color(0.137255, 0.145098, 0.192157, 1)
-
-[node name="Walls" type="StaticBody2D" parent="."]
-
-[node name="Top" type="CollisionShape2D" parent="Walls"]
-position = Vector2(640, 68)
-shape = SubResource("RectangleShape2D_top")
-
-[node name="Bottom" type="CollisionShape2D" parent="Walls"]
-position = Vector2(640, 652)
-shape = SubResource("RectangleShape2D_bottom")
-
-[node name="Left" type="CollisionShape2D" parent="Walls"]
-position = Vector2(108, 360)
-shape = SubResource("RectangleShape2D_left")
-
-[node name="Right" type="CollisionShape2D" parent="Walls"]
-position = Vector2(1172, 360)
-shape = SubResource("RectangleShape2D_right")
+[node name="Map" parent="." instance=ExtResource("9_map")]
+unique_name_in_owner = true
 
 [node name="AimIndicator" type="Node2D" parent="."]
 unique_name_in_owner = true
@@ -59,6 +26,12 @@ display_name = "Tu"
 [node name="Enemies" type="Node2D" parent="."]
 unique_name_in_owner = true
 
+[node name="Camera" type="Camera2D" parent="." node_paths=PackedStringArray("target", "map")]
+unique_name_in_owner = true
+script = ExtResource("10_camera")
+target = NodePath("../Player")
+map = NodePath("../Map")
+
 [node name="Effects" type="Node2D" parent="."]
 unique_name_in_owner = true
 
@@ -69,5 +42,5 @@ joystick = NodePath("../HUD/SafeArea/Joystick")
 ability_bar = NodePath("../HUD/SafeArea/AbilityBar")
 aim_indicator = NodePath("../AimIndicator")
 
-[node name="HUD" parent="." instance=ExtResource("9_hud")]
+[node name="HUD" parent="." instance=ExtResource("11_hud")]
 unique_name_in_owner = true

@@ -9,12 +9,26 @@ extends Node2D
 
 ## Tiempo que se ve el destello de la detonacion.
 const FLASH_SECONDS: float = 0.18
+## Radio util en pixeles de arte de los circulos de telegrafo y detonacion
+## (ver tools/art/gen_vfx_shadow_mage.py). Se escalan a area_radius.
+const VFX_ART_RADIUS: float = 30.0
 
 var source: Combatant
 var ability: AbilityData
 
 var _elapsed: float = 0.0
 var _detonated: bool = false
+var _telegraph: AnimatedSprite2D
+
+
+func _ready() -> void:
+	if ability.telegraph_frames != null:
+		_telegraph = AnimatedSprite2D.new()
+		_telegraph.sprite_frames = ability.telegraph_frames
+		_telegraph.scale = Vector2.ONE * _vfx_scale()
+		_telegraph.modulate.a = 0.85
+		add_child(_telegraph)
+		_telegraph.play(&"default")
 
 
 func _process(delta: float) -> void:
@@ -41,6 +55,9 @@ func _draw() -> void:
 
 func _detonate() -> void:
 	_detonated = true
+	if _telegraph != null:
+		_telegraph.hide()
+	VfxBurst.spawn(get_parent(), ability.impact_frames, global_position, _vfx_scale(), 0.0, -1)
 	if not is_instance_valid(source):
 		return
 	for node in get_tree().get_nodes_in_group("combatants"):
@@ -53,3 +70,7 @@ func _detonate() -> void:
 			combatant.effects.apply(ability.status_effect)
 		if ability.damage > 0:
 			combatant.take_damage(ability.damage)
+
+
+func _vfx_scale() -> float:
+	return maxf(ability.area_radius, 1.0) / VFX_ART_RADIUS

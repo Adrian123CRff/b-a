@@ -16,10 +16,12 @@ const RESULT_DELAY_SECONDS: float = 1.1
 const PLAYER_DAMAGE_COLOR: Color = Color(1.0, 0.45, 0.45)
 const ENEMY_DAMAGE_COLOR: Color = Color(1.0, 0.9, 0.45)
 const PVP_BOT_COLOR: Color = Color(0.898039, 0.352941, 0.380392)
-const PVP_BOT_POSITION: Vector2 = Vector2(920, 280)
-## Zona de aparicion de enemigos PvE (mitad derecha de la arena).
-const SPAWN_AREA: Rect2 = Rect2(760, 140, 340, 440)
+## Dispersion alrededor de un punto de aparicion cuando salen varios
+## enemigos PvE del mismo punto.
+const SPAWN_JITTER: float = 48.0
 
+@onready var _map: ArenaMap = %Map
+@onready var _camera: ArenaCamera = %Camera
 @onready var _player: Combatant = %Player
 @onready var _enemies: Node2D = %Enemies
 @onready var _effects_layer: Node2D = %Effects
@@ -35,6 +37,8 @@ var _pvp_opponent: Combatant
 
 func _ready() -> void:
 	_player.setup_class(GameState.build_player_class())
+	_player.global_position = _map.get_spawn_position(Combatant.Team.PLAYER, 0)
+	_player.face_towards(_map.get_world_rect().get_center())
 	_player.display_name = "%s  ·  nv. %d" % [_player.class_data.display_name, GameState.get_level(GameState.selected_class_id)]
 	_player.died.connect(_on_player_died)
 	_player.damaged.connect(_on_combatant_damaged.bind(_player))
@@ -51,6 +55,9 @@ func _ready() -> void:
 		_start_pvp()
 	_refresh_enemy_bar()
 
+	_camera.refresh_bounds()
+	_camera.snap_to_target()
+
 
 func _process(_delta: float) -> void:
 	_refresh_enemy_bar()
@@ -60,7 +67,10 @@ func _process(_delta: float) -> void:
 
 func _start_pvp() -> void:
 	var bot_class := GameState.build_bot_class()
-	_pvp_opponent = _spawn_enemy(bot_class, PVP_BOT_POSITION, "Bot (%s)" % bot_class.display_name, false)
+	var spawn := _map.get_spawn_position(Combatant.Team.ENEMY, 0)
+	_pvp_opponent = _spawn_enemy(bot_class, spawn, "Bot (%s)" % bot_class.display_name, false)
+	_pvp_opponent.face_towards(_map.get_world_rect().get_center())
+	_camera.focus = _pvp_opponent
 	_hud.countdown_finished.connect(_hud.show_banner.bind("Duelo: %s" % bot_class.display_name), CONNECT_ONE_SHOT)
 
 
@@ -87,14 +97,21 @@ func _spawn_wave(wave: WaveData) -> void:
 	var waves := GameState.DUNGEON.waves
 	_hud.show_banner("Oleada %d / %d" % [_wave_index + 1, waves.size()])
 	_hud.show_wave(_wave_index + 1, waves.size())
-	var count := wave.enemies.size()
-	for i in count:
+	var spawn_count := maxi(_map.get_spawn_count(Combatant.Team.ENEMY), 1)
+	for i in wave.enemies.size():
 		var data := wave.enemies[i]
-		var spawn := Vector2(
-			SPAWN_AREA.position.x + randf() * SPAWN_AREA.size.x,
-			SPAWN_AREA.position.y + SPAWN_AREA.size.y * (i + 0.5) / count
-		)
-		_spawn_enemy(data, spawn, data.display_name, true)
+		_spawn_enemy(data, _pve_spawn_point(i % spawn_count), data.display_name, true)
+
+
+## Punto de aparicion enemigo con un poco de dispersion, solo sobre suelo
+## transitable para no meter a nadie dentro de un pilar.
+func _pve_spawn_point(index: int) -> Vector2:
+	var base := _map.get_spawn_position(Combatant.Team.ENEMY, index)
+	for _attempt in 6:
+		var candidate := base + Vector2(randf_range(-SPAWN_JITTER, SPAWN_JITTER), randf_range(-SPAWN_JITTER, SPAWN_JITTER))
+		if _map.is_walkable(candidate):
+			return candidate
+	return base
 
 
 func _spawn_enemy(data: ClassData, spawn_position: Vector2, enemy_name: String, use_class_color: bool) -> Combatant:
@@ -146,6 +163,8 @@ func _on_player_died(_combatant: Combatant) -> void:
 
 func _on_combatant_damaged(amount: int, combatant: Combatant) -> void:
 	var color := PLAYER_DAMAGE_COLOR if combatant == _player else ENEMY_DAMAGE_COLOR
+	if combatant == _player:
+		_camera.shake(clampf(amount * 0.35, 3.0, 10.0), 0.2)
 	var jitter := Vector2(randf_range(-14.0, 14.0), 0.0)
 	DamageNumber.spawn(_effects_layer, combatant.get_aim_point() + Vector2(0, -56) + jitter, amount, color)
 

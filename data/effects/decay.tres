@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="StatusEffectData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="StatusEffectData" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/StatusEffectData.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://art/vfx/shadow_mage/decay_mark_frames.tres" id="3_mark"]
 
 [resource]
 script = ExtResource("1")
@@ -12,3 +13,4 @@ tick_interval = 1.0
 damage_taken_multiplier = 1.25
 move_speed_multiplier = 1.0
 vfx_color = Color(0.62, 0.2, 0.8, 1)
+overlay_frames = ExtResource("3_mark")

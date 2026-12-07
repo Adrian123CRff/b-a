@@ -23,6 +23,14 @@ func get_active_count() -> int:
 	return _effects.size()
 
 
+## Datos de los efectos activos; lo usa la capa visual para dibujar sellos.
+func get_active_effects() -> Array[StatusEffectData]:
+	var result: Array[StatusEffectData] = []
+	for state in _effects.values():
+		result.append(state.data)
+	return result
+
+
 ## Los multiplicadores de varios efectos se multiplican entre si, asi un
 ## escudo (0.5) y una marca (1.25) a la vez dan 0.625.
 func get_damage_taken_multiplier() -> float:

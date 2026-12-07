@@ -21,3 +21,9 @@ extends Resource
 @export_range(0.0, 1.0) var ai_aggression: float = 0.45
 ## Experiencia que da derrotar a este combatiente en PvE.
 @export var xp_reward: int = 0
+
+@export_group("Visual")
+## Animaciones del personaje: idle, run, attack, hurt, death y las de
+## lanzamiento que nombre cada AbilityData.cast_animation. Vacio = usa el
+## placeholder de poligonos.
+@export var sprite_frames: SpriteFrames

@@ -109,14 +109,10 @@ func _draw() -> void:
 	var width := right - left
 	var name_size := 18
 	var name_align := HORIZONTAL_ALIGNMENT_LEFT if not mirrored else HORIZONTAL_ALIGNMENT_RIGHT
-	var hp_align := HORIZONTAL_ALIGNMENT_RIGHT if not mirrored else HORIZONTAL_ALIGNMENT_LEFT
 	var text_y := h * 0.42
 	draw_string_outline(font, Vector2(left, text_y), _name, name_align, width, name_size, 4, Color(0, 0, 0, 0.7))
 	draw_string(font, Vector2(left, text_y), _name, name_align, width, name_size, Color.WHITE)
-	var hp_text := "%d / %d" % [_current, _maximum]
-	draw_string(font, Vector2(left, text_y), hp_text, hp_align, width, 15, Color(1, 1, 1, 0.75))
-
-	var bar := Rect2(left, h * 0.56, width, h * 0.22)
+	var bar := Rect2(left, h * 0.52, width, h * 0.3)
 	draw_rect(bar, Color(0.02, 0.02, 0.06, 0.9))
 	var fill := _bar_color()
 	_draw_fill(bar, _ghost, Color(1.0, 0.92, 0.75, 0.85))
@@ -130,6 +126,11 @@ func _draw() -> void:
 		var x := bar.position.x + bar.size.x * k / 4.0
 		draw_line(Vector2(x, bar.position.y), Vector2(x, bar.end.y), Color(0, 0, 0, 0.45), 2.0)
 	draw_rect(bar, Color(1, 1, 1, 0.25), false, 1.5)
+	# Cifra dentro de la barra, legible sobre cualquier color.
+	var hp_text := "%d / %d" % [_current, _maximum]
+	var hp_pos := Vector2(bar.position.x, bar.position.y + bar.size.y * 0.5 + 5.5)
+	draw_string_outline(font, hp_pos, hp_text, HORIZONTAL_ALIGNMENT_CENTER, bar.size.x, 15, 4, Color(0, 0, 0, 0.85))
+	draw_string(font, hp_pos, hp_text, HORIZONTAL_ALIGNMENT_CENTER, bar.size.x, 15, Color.WHITE)
 
 
 func _draw_fill(bar: Rect2, fraction: float, color: Color) -> void:

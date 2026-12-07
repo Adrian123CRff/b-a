@@ -39,7 +39,16 @@ Deuda tecnica conocida:
   conviene pasar a disparos que puedan esquivarse.
 - El dano por tiempo de la Marca tambien se amplifica con su propio
   multiplicador (4 -> 5 por tick). Decidir si es intencionado.
-- No hay camara: la arena cabe en 1280x720.
+- ~~No hay camara~~: resuelto en la feature 003 (camara, arenas, ambiente).
+
+## Arenas y escenarios (feature 003)
+
+- [x] Tileset original del Nexo (suelo, muros, pilares, cristales, braseros, abismo, runas).
+- [x] Dos arenas definidas como datos: Foso del Nexo y Ruinas Gemelas.
+- [x] Colisiones desde el tileset, puntos de aparicion por equipo.
+- [x] Camara que sigue al jugador, limitada al mapa, con temblor.
+- [x] Iluminacion de ambiente, runas animadas y particulas.
+- [x] Prueba de humo `tests/ArenaMapSmokeTest.tscn` y validador de mapas.
 
 ## Interfaz y audio  [IMPLEMENTADO, FALTA PROBAR EN MOVIL]
 
@@ -49,7 +58,7 @@ Deuda tecnica conocida:
 - [x] Tema visual tactil global y transiciones entre pantallas.
 - [x] Buses de audio, SoundManager, efectos y musica originales.
 
-Ver `docs/features/004-interfaz-y-audio.md`.
+Ver `docs/features/005-interfaz-y-audio.md`.
 
 ## Fase 2 - Sistema de Datos y Clases  [IMPLEMENTADA, PENDIENTE DE PRUEBA]
 
@@ -84,3 +93,11 @@ Ver `docs/features/004-interfaz-y-audio.md`.
 ## Fases 6 a 8
 
 Sin comenzar (online, alpha, live ops). Ver el plan de desarrollo.
+
+## Arte y animaciones (feature 004)  [SHADOW MAGE HECHO]
+
+- [x] Sprites originales del Shadow Mage: idle, run, attack, cast_nova,
+      cast_mark, hurt, death.
+- [x] VFX de las 3 habilidades y sello de la Marca.
+- [x] Vitrina `tests/CharacterShowcase.tscn` para revisar animaciones.
+- [ ] Siguiente clase con el mismo pipeline.

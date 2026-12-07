@@ -101,7 +101,7 @@ Ante la duda, busca el nombre en la referencia de clases de la version.
 - Cambios de pantalla siempre con `SceneRouter.goto()`.
 - Sonidos siempre con `SoundManager`; no crear AudioStreamPlayers sueltos.
   Sonido de habilidad = `audio/sfx/cast_<ability_id>.wav`.
-- Ver `docs/features/004-interfaz-y-audio.md`.
+- Ver `docs/features/005-interfaz-y-audio.md`.
 
 ## 8. Commits
 
@@ -119,6 +119,9 @@ godot --headless --import              # reimportar assets sin abrir el editor
 godot --headless --quit-after 120      # arrancar el juego y detectar errores
 godot --headless res://tests/CombatSmokeTest.tscn   # prueba de humo del combate
 godot --headless res://tests/UiFlowSmokeTest.tscn   # menus, pausa y resultados
+godot --headless res://tests/ArenaMapSmokeTest.tscn # prueba de humo de las arenas
+python tools/arena/validate_layouts.py              # valida los mapas sin Godot
+python tools/arena/generate_tileset.py              # regenera el tileset del Nexo
 ```
 
 ## 10. Resolucion base

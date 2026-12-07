@@ -28,3 +28,13 @@ enum Targeting { SELF, TARGET, GROUND }
 @export var status_effect: StatusEffectData
 @export var unlock_level: int = 1
 @export var vfx_color: Color = Color(0.55, 0.3, 0.9)
+
+@export_group("Visual")
+## Animacion del lanzador al usarla. Si la clase no la tiene, usa "attack".
+@export var cast_animation: StringName = &"attack"
+## Sprite del proyectil (animacion "default", mirando a +X).
+@export var projectile_frames: SpriteFrames
+## Efecto de un solo uso al impactar o detonar.
+@export var impact_frames: SpriteFrames
+## Circulo animado bajo el telegrafo de las habilidades GROUND.
+@export var telegraph_frames: SpriteFrames

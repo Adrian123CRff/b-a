@@ -1,0 +1,39 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/arena/ArenaMap.gd" id="1_map"]
+[ext_resource type="TileSet" path="res://art/arena/nexus_tileset.tres" id="2_tiles"]
+[ext_resource type="Resource" path="res://data/arenas/foso_del_nexo.tres" id="3_layout"]
+
+[node name="ArenaMap" type="Node2D"]
+script = ExtResource("1_map")
+layout = ExtResource("3_layout")
+
+[node name="FloorLayer" type="TileMapLayer" parent="."]
+unique_name_in_owner = true
+tile_set = ExtResource("2_tiles")
+collision_enabled = false
+
+[node name="DecorLayer" type="TileMapLayer" parent="."]
+unique_name_in_owner = true
+tile_set = ExtResource("2_tiles")
+collision_enabled = false
+
+[node name="RuneLayer" type="TileMapLayer" parent="."]
+unique_name_in_owner = true
+tile_set = ExtResource("2_tiles")
+collision_enabled = false
+
+[node name="SolidLayer" type="TileMapLayer" parent="."]
+unique_name_in_owner = true
+tile_set = ExtResource("2_tiles")
+
+[node name="Lights" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Ambient" type="CanvasModulate" parent="."]
+unique_name_in_owner = true
+color = Color(0.68, 0.7, 0.86, 1)
+
+[node name="Motes" type="CPUParticles2D" parent="."]
+unique_name_in_owner = true
+emitting = false
